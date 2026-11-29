@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Case Study</title>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/casestudy.css">
+  <link rel="stylesheet" href="/css/design-system.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+</head>
+<body>
+  <div data-include="/components/nav.html"></div>
+  <main>
+    <div class="project ds-page">
+
+      <section class="project-hero">
+        <div class="project-hero__header">
+          <div class="project-hero__meta">
+            <time class="project-hero__date" datetime="2026">2026</time>
+            <div class="project-hero__tags">
+              <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
+              <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>Design System</span>
+            </div>
+          </div>
+          <div class="project-hero__intro">
+            <h1 class="project-hero__title">Portfolio Design System</h1>
+            <p class="project-hero__subtitle">One set of colours, type and components behind this website</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero visual, built from the real components -->
+      <div class="ds-board" aria-hidden="true">
+        <div class="ds-board__tile ds-board__tile--type">
+          <span class="ds-board__aa">Aa</span>
+          <span class="ds-board__font">Sora + DM Sans</span>
+        </div>
+        <div class="ds-board__tile ds-board__tile--colors">
+          <i style="--swatch: var(--color-green-500)"></i>
+          <i style="--swatch: var(--color-blue-500)"></i>
+          <i style="--swatch: var(--color-orange-500)"></i>
+          <i style="--swatch: var(--color-dark-blue-900)"></i>
+          <i style="--swatch: var(--color-grey-300)"></i>
+        </div>
+        <div class="ds-board__tile ds-board__tile--tags">
+          <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
+          <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>UI Design</span>
+        </div>
+        <div class="ds-board__tile ds-board__tile--tabs">
+          <div class="project-tabs"><span class="project-tabs__tab" aria-selected="true">Case study</span><span class="project-tabs__tab">Prototype</span></div>
+        </div>
+        <div class="ds-board__tile ds-board__tile--buttons">
+          <span class="button">Let's Talk</span>
+          <span class="contact-submit">Submit</span>
+        </div>
+        <div class="ds-board__tile ds-board__tile--card insight-card insight-card--orange">
+          <span class="insight-card__label">Insight card</span>
+          <p class="ds-board__card-title">One system, many pages</p>
+        </div>
+      </div>
+
+      <section class="project-details" aria-label="Project details">
+        <div class="project-details__item"><h3>Role</h3><p>Product Designer</p></div>
+        <div class="project-details__item"><h3>Project</h3><p>Design system<br>Component library</p></div>
+        <div class="project-details__item"><h3>Used in</h3><p>This portfolio<br>Pulse dashboard</p></div>
+        <div class="project-details__item"><h3>Tools</h3><p>Figma variables<br>HTML, CSS</p></div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Why I created it</h2>
+        <div class="section-block__content">
+          <p>A portfolio grows one page at a time. Without shared rules, each new case study invents its own greens, text sizes and corners. I defined the basics once as Figma variables, carried them into CSS, and built every page from the same parts.</p>
+        </div>
+        <ul class="insight-grid insight-grid--three">
+          <li class="insight-card insight-card--green"><h3>Consistent</h3><p>A colour or text style means the same thing on every page.</p></li>
+          <li class="insight-card insight-card--blue"><h3>Reusable</h3><p>New pages start from existing components, not a blank file.</p></li>
+          <li class="insight-card insight-card--orange"><h3>Lean</h3><p>Only what the work needs. Two typefaces and one set of ramps.</p></li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">The foundations</h2>
+        <div class="section-block__content">
+          <p>Everything on the site rests on a short list of tokens. They were exported from Figma and map directly to CSS custom properties.</p>
+        </div>
+        <ul class="ds-stats">
+          <li><strong>47</strong><span>Colour tokens</span></li>
+          <li><strong>2</strong><span>Font families</span></li>
+          <li><strong>10</strong><span>Text styles</span></li>
+          <li><strong>2</strong><span>Type scales</span></li>
+        </ul>
+        <div class="research-table" role="region" aria-label="How Figma variables become CSS tokens" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Figma variable</th><th scope="col">CSS token</th><th scope="col">Value</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">green / 500</th><td><code>--color-green-500</code></td><td>#90F02A</td></tr>
+              <tr><th scope="row">foundation / black</th><td><code>--color-foundation-black</code></td><td>#161616</td></tr>
+              <tr><th scope="row">Heading</th><td><code>--font-heading</code></td><td>Sora</td></tr>
+              <tr><th scope="row">H4, Regular</th><td><code>--type-desktop-h4-regular</code></td><td>400 40px / 48px Sora</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Colour</h2>
+        <div class="section-block__content">
+          <p>Five ramps of nine steps, plus black and white. Light steps work as surfaces, 500 carries the brand, and dark steps hold text.</p>
+        </div>
+        <div class="ds-ramps">
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Dark blue</h3><p>Headings and the scroll-to-top button</p></div>
+            <ul class="ds-ramp__scale">
+              <li style="background: var(--color-dark-blue-100); color: var(--color-foundation-black)"><span>100</span><code>#CFD7E5</code></li>
+              <li style="background: var(--color-dark-blue-200); color: var(--color-foundation-black)"><span>200</span><code>#9FAFCB</code></li>
+              <li style="background: var(--color-dark-blue-300); color: var(--color-foundation-black)"><span>300</span><code>#7086B1</code></li>
+              <li style="background: var(--color-dark-blue-400); color: var(--color-foundation-white)"><span>400</span><code>#405E97</code></li>
+              <li style="background: var(--color-dark-blue-500); color: var(--color-foundation-white)"><span>500</span><code>#10367D</code></li>
+              <li style="background: var(--color-dark-blue-600); color: var(--color-foundation-white)"><span>600</span><code>#0D2B64</code></li>
+              <li style="background: var(--color-dark-blue-700); color: var(--color-foundation-white)"><span>700</span><code>#0A204B</code></li>
+              <li style="background: var(--color-dark-blue-800); color: var(--color-foundation-white)"><span>800</span><code>#061632</code></li>
+              <li style="background: var(--color-dark-blue-900); color: var(--color-foundation-white)"><span>900</span><code>#030B19</code></li>
+            </ul>
+          </div>
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Green</h3><p>Primary actions, active states, healthy status</p></div>
+            <ul class="ds-ramp__scale">
+              <li style="background: var(--color-green-100); color: var(--color-foundation-black)"><span>100</span><code>#E9FCD4</code></li>
+              <li style="background: var(--color-green-200); color: var(--color-foundation-black)"><span>200</span><code>#D3F9AA</code></li>
+              <li style="background: var(--color-green-300); color: var(--color-foundation-black)"><span>300</span><code>#BDF67F</code></li>
+              <li style="background: var(--color-green-400); color: var(--color-foundation-black)"><span>400</span><code>#A6F355</code></li>
+              <li style="background: var(--color-green-500); color: var(--color-foundation-black)"><span>500</span><code>#90F02A</code></li>
+              <li style="background: var(--color-green-600); color: var(--color-foundation-black)"><span>600</span><code>#73C022</code></li>
+              <li style="background: var(--color-green-700); color: var(--color-foundation-black)"><span>700</span><code>#579019</code></li>
+              <li style="background: var(--color-green-800); color: var(--color-foundation-white)"><span>800</span><code>#3A6011</code></li>
+              <li style="background: var(--color-green-900); color: var(--color-foundation-white)"><span>900</span><code>#1D3008</code></li>
+            </ul>
+          </div>
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Blue</h3><p>Card borders, soft surfaces, the CV badge</p></div>
+            <ul class="ds-ramp__scale">
+              <li style="background: var(--color-blue-100); color: var(--color-foundation-black)"><span>100</span><code>#D2DCFC</code></li>
+              <li style="background: var(--color-blue-200); color: var(--color-foundation-black)"><span>200</span><code>#A5B9F9</code></li>
+              <li style="background: var(--color-blue-300); color: var(--color-foundation-black)"><span>300</span><code>#7996F7</code></li>
+              <li style="background: var(--color-blue-400); color: var(--color-foundation-black)"><span>400</span><code>#4C73F4</code></li>
+              <li style="background: var(--color-blue-500); color: var(--color-foundation-white)"><span>500</span><code>#1F50F1</code></li>
+              <li style="background: var(--color-blue-600); color: var(--color-foundation-white)"><span>600</span><code>#1940C1</code></li>
+              <li style="background: var(--color-blue-700); color: var(--color-foundation-white)"><span>700</span><code>#133091</code></li>
+              <li style="background: var(--color-blue-800); color: var(--color-foundation-white)"><span>800</span><code>#0C2060</code></li>
+              <li style="background: var(--color-blue-900); color: var(--color-foundation-white)"><span>900</span><code>#061030</code></li>
+            </ul>
+          </div>
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Orange</h3><p>Emphasis and items that need attention</p></div>
+            <ul class="ds-ramp__scale">
+              <li style="background: var(--color-orange-100); color: var(--color-foundation-black)"><span>100</span><code>#FEE0CD</code></li>
+              <li style="background: var(--color-orange-200); color: var(--color-foundation-black)"><span>200</span><code>#FDC19B</code></li>
+              <li style="background: var(--color-orange-300); color: var(--color-foundation-black)"><span>300</span><code>#FDA168</code></li>
+              <li style="background: var(--color-orange-400); color: var(--color-foundation-black)"><span>400</span><code>#FC8236</code></li>
+              <li style="background: var(--color-orange-500); color: var(--color-foundation-black)"><span>500</span><code>#FB6304</code></li>
+              <li style="background: var(--color-orange-600); color: var(--color-foundation-white)"><span>600</span><code>#C94F03</code></li>
+              <li style="background: var(--color-orange-700); color: var(--color-foundation-white)"><span>700</span><code>#973B02</code></li>
+              <li style="background: var(--color-orange-800); color: var(--color-foundation-white)"><span>800</span><code>#642802</code></li>
+              <li style="background: var(--color-orange-900); color: var(--color-foundation-white)"><span>900</span><code>#321401</code></li>
+            </ul>
+          </div>
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Grey</h3><p>Body text, dividers and neutral surfaces</p></div>
+            <ul class="ds-ramp__scale">
+              <li style="background: var(--color-grey-100); color: var(--color-foundation-black)"><span>100</span><code>#F5F5F5</code></li>
+              <li style="background: var(--color-grey-200); color: var(--color-foundation-black)"><span>200</span><code>#EBEBEB</code></li>
+              <li style="background: var(--color-grey-300); color: var(--color-foundation-black)"><span>300</span><code>#E2E2E2</code></li>
+              <li style="background: var(--color-grey-400); color: var(--color-foundation-black)"><span>400</span><code>#D8D8D8</code></li>
+              <li style="background: var(--color-grey-500); color: var(--color-foundation-black)"><span>500</span><code>#CECECE</code></li>
+              <li style="background: var(--color-grey-600); color: var(--color-foundation-black)"><span>600</span><code>#A5A5A5</code></li>
+              <li style="background: var(--color-grey-700); color: var(--color-foundation-black)"><span>700</span><code>#7C7C7C</code></li>
+              <li style="background: var(--color-grey-800); color: var(--color-foundation-white)"><span>800</span><code>#525252</code></li>
+              <li style="background: var(--color-grey-900); color: var(--color-foundation-white)"><span>900</span><code>#292929</code></li>
+            </ul>
+          </div>
+          <div class="ds-ramp">
+            <div class="ds-ramp__head"><h3>Foundation</h3><p>Page background and primary text</p></div>
+            <ul class="ds-ramp__scale ds-ramp__scale--two">
+              <li style="background: var(--color-foundation-black); color: var(--color-foundation-white)"><span>Black</span><code>#161616</code></li>
+              <li style="background: var(--color-foundation-white); color: var(--color-foundation-black)"><span>White</span><code>#FFFFFF</code></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="ds-subtitle">Checking contrast</h3>
+        <div class="section-block__content">
+          <p>I measured the pairs the site relies on against WCAG 2.1 AA, which asks for 4.5 : 1 for normal text and 3 : 1 for large text.</p>
+        </div>
+        <ul class="ds-contrast">
+          <li><p class="ds-contrast__sample" style="background: var(--color-foundation-white); color: var(--color-grey-900)">Aa</p><h4>Grey 900 on white</h4><p><strong>14.55 : 1</strong> Body text</p></li>
+          <li><p class="ds-contrast__sample" style="background: var(--color-green-500); color: var(--color-foundation-black)">Aa</p><h4>Black on green 500</h4><p><strong>12.65 : 1</strong> Primary actions</p></li>
+          <li><p class="ds-contrast__sample" style="background: var(--color-blue-100); color: var(--color-grey-900)">Aa</p><h4>Grey 900 on blue 100</h4><p><strong>10.66 : 1</strong> Tags and cards</p></li>
+          <li><p class="ds-contrast__sample" style="background: var(--color-blue-500); color: var(--color-foundation-white)">Aa</p><h4>White on blue 500</h4><p><strong>6.04 : 1</strong> CV badge</p></li>
+          <li><p class="ds-contrast__sample" style="background: var(--color-foundation-white); color: var(--color-grey-700)">Aa</p><h4>Grey 700 on white</h4><p><strong>4.17 : 1</strong> Large text only. Use grey 800 for small text.</p></li>
+          <li><p class="ds-contrast__sample" style="background: var(--color-green-500); color: var(--color-foundation-white)">Aa</p><h4>White on green 500</h4><p><strong>1.43 : 1</strong> Fails. Green always takes dark text.</p></li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Typography</h2>
+        <div class="section-block__content">
+          <p>Sora gives headings their character. DM Sans keeps longer reading calm. Each style comes in six weights, from extra light to extra bold.</p>
+        </div>
+        <ul class="insight-grid insight-grid--two">
+          <li class="insight-card ds-family"><span class="insight-card__label">Heading</span><p class="ds-family__glyph" style="font-family: var(--font-heading)">Sora</p><p style="font-family: var(--font-heading)">ABCDEFGHIJKLM<br>abcdefghijklm 0123456789</p></li>
+          <li class="insight-card ds-family"><span class="insight-card__label">Body</span><p class="ds-family__glyph" style="font-family: var(--font-body)">DM Sans</p><p>ABCDEFGHIJKLM<br>abcdefghijklm 0123456789</p></li>
+        </ul>
+
+        <h3 class="ds-subtitle">Two scales, one set of names</h3>
+        <div class="section-block__content">
+          <p>Desktop and mobile share the same style names. At 500px and below the values switch, so components never need a second class. The samples below use the live tokens. Sizes are font size / line height in pixels.</p>
+        </div>
+        <ul class="ds-type">
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h1-extra-bold)">H1</p>
+              <dl><div><dt>Desktop</dt><dd>76 / 92</dd></div><div><dt>Mobile</dt><dd>40 / 48</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h2-bold)">H2</p>
+              <dl><div><dt>Desktop</dt><dd>60 / 72</dd></div><div><dt>Mobile</dt><dd>32 / 40</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h3-extra-bold)">H3</p>
+              <dl><div><dt>Desktop</dt><dd>48 / 56</dd></div><div><dt>Mobile</dt><dd>28 / 36</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h4-regular)">H4</p>
+              <dl><div><dt>Desktop</dt><dd>40 / 48</dd></div><div><dt>Mobile</dt><dd>24 / 28</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h5-medium)">H5</p>
+              <dl><div><dt>Desktop</dt><dd>32 / 40</dd></div><div><dt>Mobile</dt><dd>20 / 24</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-h6-regular)">H6</p>
+              <dl><div><dt>Desktop</dt><dd>24 / 28</dd></div><div><dt>Mobile</dt><dd>18 / 24</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-paragraph-large-regular)">Paragraph Large</p>
+              <dl><div><dt>Desktop</dt><dd>20 / 24</dd></div><div><dt>Mobile</dt><dd>18 / 24</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-paragraph-medium-regular)">Paragraph Medium</p>
+              <dl><div><dt>Desktop</dt><dd>16 / 20</dd></div><div><dt>Mobile</dt><dd>16 / 20</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-paragraph-small-regular)">Paragraph Small</p>
+              <dl><div><dt>Desktop</dt><dd>14 / 16</dd></div><div><dt>Mobile</dt><dd>14 / 16</dd></div></dl>
+            </li>
+            <li class="ds-type__row">
+              <p class="ds-type__sample" style="font: var(--type-desktop-caption-regular)">Caption</p>
+              <dl><div><dt>Desktop</dt><dd>12 / 16</dd></div><div><dt>Mobile</dt><dd>12 / 16</dd></div></dl>
+            </li>
+        </ul>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Spacing and layout</h2>
+        <div class="section-block__content">
+          <p>Spacing moves mostly in steps of four. Small steps sit inside components, large steps separate ideas.</p>
+        </div>
+        <ul class="ds-spacing">
+          <li><code>4</code><i style="--size: 4px"></i><span>Tab inset</span></li>
+          <li><code>8</code><i style="--size: 8px"></i><span>Image frames, tag icon gap</span></li>
+          <li><code>12</code><i style="--size: 12px"></i><span>Card grid gap</span></li>
+          <li><code>16</code><i style="--size: 16px"></i><span>Table cells, tag padding</span></li>
+          <li><code>20</code><i style="--size: 20px"></i><span>Page margin, project grid gap</span></li>
+          <li><code>24</code><i style="--size: 24px"></i><span>Card padding</span></li>
+          <li><code>32</code><i style="--size: 32px"></i><span>Details card padding</span></li>
+          <li><code>40</code><i style="--size: 40px"></i><span>Heading to content</span></li>
+          <li><code>52</code><i style="--size: 52px"></i><span>Between design decisions</span></li>
+          <li><code>80</code><i style="--size: 80px"></i><span>Between page sections</span></li>
+          <li><code>120</code><i style="--size: 120px"></i><span>About page sections</span></li>
+        </ul>
+        <dl class="focus-list">
+          <div><dt>Reading column</dt><dd>820px for case studies, projects, blog and contact.</dd></div>
+          <div><dt>Wide container</dt><dd>1240px maximum, used by the home page and the live prototype.</dd></div>
+          <div><dt>Page margin</dt><dd>20px on each side on small screens.</dd></div>
+          <div><dt>Breakpoints</dt><dd>1080px stacks the hero. 600px moves grids to one column. 500px switches to the mobile type scale.</dd></div>
+        </dl>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Roundness and depth</h2>
+        <div class="section-block__content">
+          <p>Corners signal what something is. Interactive things are the roundest, containers are soft, and project artwork stays square.</p>
+        </div>
+        <ul class="ds-radius">
+          <li><i style="border-radius: 0"></i><strong>0</strong><span>Artwork, form fields</span></li>
+          <li><i style="border-radius: 8px"></i><strong>8px</strong><span>Tooltip, CV card</span></li>
+          <li><i style="border-radius: 14px"></i><strong>14px</strong><span>Active nav link</span></li>
+          <li><i style="border-radius: 16px"></i><strong>16px</strong><span>Cards, tables</span></li>
+          <li><i style="border-radius: 20px"></i><strong>20px</strong><span>Outline button</span></li>
+          <li><i style="border-radius: 24px"></i><strong>24px</strong><span>Submit button, frames</span></li>
+          <li><i style="border-radius: 40px"></i><strong>40px</strong><span>Navigation bar</span></li>
+          <li><i class="ds-radius__pill"></i><strong>100px</strong><span>Tags, tabs</span></li>
+        </ul>
+
+        <h3 class="ds-subtitle">Elevation</h3>
+        <div class="section-block__content">
+          <p>Shadows are soft and used sparingly. The more something floats or reacts, the deeper its shadow.</p>
+        </div>
+        <ul class="ds-elevation">
+          <li style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06)"><strong>Resting</strong><code>0 2px 8px · 6%</code><span>Details card, tabs</span></li>
+          <li style="box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10)"><strong>Floating</strong><code>0 3px 12px · 10%</code><span>Navigation bar</span></li>
+          <li style="box-shadow: 0 6px 18px rgba(3, 11, 25, 0.16)"><strong>Overlay</strong><code>0 6px 18px · 16%</code><span>CV card</span></li>
+          <li style="box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18)"><strong>Hover</strong><code>0 12px 32px · 18%</code><span>Project card</span></li>
+        </ul>
+      </section>
+
+      <section class="section-block" id="components">
+        <h2 class="section-block__title">Components</h2>
+        <div class="section-block__content">
+          <p>These are not screenshots. Each one below is the same component the site uses, styled by the same CSS. Hover, tab through and try them.</p>
+        </div>
+
+        <h3 class="ds-subtitle">Navigation</h3>
+        <div class="ds-stage">
+          <div class="navbar ds-navbar">
+            <nav aria-label="Navigation example">
+              <a class="nav-home">JT</a>
+              <a class="active">Projects</a>
+              <a>About</a>
+              <a>Contact</a>
+              <a>Blog</a>
+            </nav>
+          </div>
+        </div>
+
+        <h3 class="ds-subtitle">Buttons</h3>
+        <div class="ds-stage ds-stage--grid">
+          <figure><button type="button" class="button">Let's Talk</button><figcaption>Outline</figcaption></figure>
+          <figure><button type="button" class="contact-submit"><span>Submit</span></button><figcaption>Primary</figcaption></figure>
+          <figure><button type="button" class="prototype__action prototype__action--primary">Open full screen ↗</button><figcaption>Compact primary</figcaption></figure>
+          <figure><button type="button" class="prototype__action ds-outlined">Restart</button><figcaption>Compact secondary</figcaption></figure>
+          <figure>
+            <button type="button" class="resume-button" aria-label="Download resume (example)" data-tooltip="Download Resume">
+              <svg class="resume-icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+                <use href="/assets/images/download.svg#download-document"/>
+                <use class="resume-arrow" href="/assets/images/download.svg#download-arrow"/>
+              </svg>
+            </button>
+            <figcaption>Icon with tooltip</figcaption>
+          </figure>
+          <figure><span class="scroll-to-top ds-static" aria-hidden="true">↑</span><figcaption>Scroll to top</figcaption></figure>
+        </div>
+
+        <h3 class="ds-subtitle">Tags and labels</h3>
+        <div class="ds-stage ds-stage--grid">
+          <figure><span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span><figcaption>Green tag</figcaption></figure>
+          <figure><span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>UI Design</span><figcaption>Blue tag</figcaption></figure>
+          <figure><span class="project-current-label ds-static">Currently viewing</span><figcaption>Status label</figcaption></figure>
+          <figure><span class="insight-card__label">Team Lead</span><figcaption>Eyebrow label</figcaption></figure>
+        </div>
+
+        <h3 class="ds-subtitle">Tabs</h3>
+        <div class="ds-stage">
+          <div class="project-tabs" data-ds-toggle role="group" aria-label="Tabs example">
+            <button type="button" class="project-tabs__tab" aria-selected="true" aria-pressed="true">Case study</button>
+            <button type="button" class="project-tabs__tab" aria-selected="false" aria-pressed="false">Live prototype</button>
+          </div>
+        </div>
+
+        <h3 class="ds-subtitle">Form fields</h3>
+        <div class="ds-stage">
+          <div class="contact-form ds-form">
+            <div class="contact-form-row">
+              <div class="form-field"><label for="ds-name">Name</label><input type="text" id="ds-name" autocomplete="off"></div>
+              <div class="form-field"><label for="ds-type">You're Interested In</label><select id="ds-type"><option>Website Design</option><option>Mobile App Design</option></select></div>
+            </div>
+            <div class="form-field"><label for="ds-message">More about the project</label><textarea id="ds-message" rows="3" placeholder="Example field. Nothing is sent."></textarea></div>
+          </div>
+        </div>
+
+        <h3 class="ds-subtitle">Cards</h3>
+        <ul class="insight-grid insight-grid--two">
+          <li class="insight-card"><h3>Plain card</h3><p>The default container for grouped information.</p><span class="insight-card__access">Footnote</span></li>
+          <li class="insight-card insight-card--green"><h3>Green card</h3><p>Healthy, positive or primary points.</p></li>
+          <li class="insight-card insight-card--blue"><h3>Blue card</h3><p>Neutral information that deserves attention.</p></li>
+          <li class="insight-card insight-card--orange"><h3>Orange card</h3><p>Open problems and things to watch.</p></li>
+        </ul>
+        <div class="ds-stage">
+          <div class="ds-project-card">
+            <a href="/projects/pulse-dashboard/" class="project-card">
+              <img src="/assets/images/pulse_mobile.webp" alt="Pulse dashboard preview" class="project-image" loading="lazy">
+              <span class="project-view-cursor" aria-hidden="true"><span class="cursor-text">View</span></span>
+              <div class="project-info">
+                <h3 class="project-title">Pulse <span class="project-subtitle">[Dashboard]</span></h3>
+                <div class="project-meta"><span class="project-category">Case study</span><span class="project-category">UX Design</span></div>
+              </div>
+            </a>
+          </div>
+          <p class="ds-caption">Project card: the details slide up and a “View” button follows the cursor.</p>
+        </div>
+
+        <h3 class="ds-subtitle">Interaction states</h3>
+        <div class="section-block__content">
+          <p>Hover leans on green. Keyboard focus always draws a visible outline, offset from the component so it never hides the label.</p>
+        </div>
+        <div class="research-table" role="region" aria-label="Component interaction states" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Component</th><th scope="col">Default</th><th scope="col">Hover</th><th scope="col">Focus</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Outline button</th><td><span class="button ds-chip">Button</span></td><td><span class="button ds-chip ds-is-hover">Button</span></td><td><span class="button ds-chip ds-is-focus">Button</span></td></tr>
+              <tr><th scope="row">Primary button</th><td><span class="contact-submit ds-chip">Submit</span></td><td><span class="contact-submit ds-chip ds-is-hover">Submit</span></td><td><span class="contact-submit ds-chip ds-is-focus">Submit</span></td></tr>
+              <tr><th scope="row">Tab</th><td><span class="project-tabs__tab ds-chip">Tab</span></td><td><span class="project-tabs__tab ds-chip ds-is-hover">Tab</span></td><td><span class="project-tabs__tab ds-chip ds-is-focus">Tab</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section-block">
+        <h2 class="section-block__title">Built with it</h2>
+        <div class="section-block__content">
+          <p>The Pulse dashboard uses the same colour ramps and typefaces in a denser product interface. This page is also assembled from the system: its tags, details card, tables and cards are the components shown above.</p>
+        </div>
+        <figure class="decision__figure">
+          <img src="/assets/images/projects/pulse/hero.webp" alt="Pulse dashboard built with the same colours and typefaces" loading="lazy">
+        </figure>
+      </section>
+
+      <section class="project-payoff">
+        <h2 class="project-payoff__title">What comes next</h2>
+        <div class="project-payoff__content">
+          <p>The system already keeps new pages consistent. The next improvements are to turn spacing, roundness and shadows into named tokens like colour and type, replace the remaining hard-coded values, and design a dark mode.</p>
+        </div>
+        <a href="/projects/pulse-dashboard/" class="button project-cta">See it in Pulse</a>
+      </section>
+
+      <div data-include="/components/projects.html" data-current-project="design-system"></div>
+    </div>
+  </main>
+  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+  <div data-include="/components/footer.html"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="/script.js" defer></script>
+  <script src="/js/design-system.js" defer></script>
+</body>
+</html>
