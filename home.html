@@ -11,12 +11,13 @@ permalink: /home.html
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 <link
-  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&display=swap"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&family=Pixelify+Sans:wght@500&display=swap"
   rel="stylesheet"
 />
 
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/hero-pixel.css">
     <link
   rel="stylesheet"
   href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"
@@ -27,14 +28,48 @@ permalink: /home.html
 <div data-include="{{root}}components/nav.html"></div>
 
 <main>
-  <section class="hero container grid-12" id="hero">
+  <!-- is-showing-pixel: the card opens as the 8-bit avatar (see js/hero-pixel.js) -->
+  <section class="hero container grid-12 is-showing-pixel" id="hero">
+
+    <!-- 8-bit mode pieces: burst out from behind the ID card across the hero -->
+    <div class="pixel-bits" aria-hidden="true">
+      <div class="pixel-bit" style="--x: 4%; --y: 34%; --mx: 15%; --my: 40%; --r: -6deg; --delay: 0.00s"><span class="bit-code">&lt;design /&gt;</span></div>
+      <div class="pixel-bit" style="--x: 72%; --y: 21%; --mx: 85%; --my: 31%; --r: 5deg; --delay: 0.05s"><span class="bit-swatches"><i style="--swatch: var(--color-green-500)"></i><i style="--swatch: var(--color-blue-500)"></i><i style="--swatch: var(--color-orange-500)"></i><i style="--swatch: var(--color-dark-blue-900)"></i></span></div>
+      <div class="pixel-bit" style="--x: 5%; --y: 59%; --mx: 13%; --my: 56%; --r: 4deg; --delay: 0.10s"><span class="bit-frame">Aa</span></div>
+      <div class="pixel-bit pixel-bit--wide" style="--x: 92%; --y: 59%; --mx: 85%; --my: 45%; --r: -4deg; --delay: 0.15s"><span class="bit-code">{ flex: 1; }</span></div>
+      <div class="pixel-bit" style="--x: 80%; --y: 83%; --mx: 14%; --my: 73%; --r: -3deg; --delay: 0.20s"><span class="bit-green">Auto layout</span></div>
+      <div class="pixel-bit pixel-bit--wide" style="--x: 39%; --y: 23%; --mx: 50%; --my: 100%; --r: -5deg; --delay: 0.25s"><span class="bit-icon"><svg viewBox="0 0 56 40" fill="none"><path d="M6 32C14 2 42 2 50 32" stroke="#161616" stroke-width="3"/><path d="M12 9H44" stroke="#1f50f1" stroke-width="2"/><g fill="#fff" stroke="#1f50f1" stroke-width="2"><path d="M2 28h8v8H2zM46 28h8v8h-8zM24 5h8v8h-8z"/></g><g fill="#1f50f1"><circle cx="12" cy="9" r="3"/><circle cx="44" cy="9" r="3"/></g></svg></span></div>
+      <div class="pixel-bit" style="--x: 7%; --y: 84%; --mx: 20%; --my: 97%; --r: 5deg; --delay: 0.30s"><span class="bit-code">&gt;_ npm run build</span></div>
+      <div class="pixel-bit" style="--x: 54%; --y: 89%; --mx: 82%; --my: 98%; --r: 6deg; --delay: 0.35s"><span class="bit-blue">git push</span></div>
+      <div class="pixel-bit pixel-bit--wide" style="--x: 92%; --y: 34%; --mx: 86%; --my: 59%; --r: 3deg; --delay: 0.40s"><span>#90F02A</span></div>
+    </div>
 
     <div class="hero-visual">
-      <img
-        src="assets/images/id_card.webp"
-        alt="Joseph Thomas designer ID card"
-        fetchpriority="high"
-      />
+      <div class="id-card">
+        <img
+          src="assets/images/id_card.webp"
+          alt="Joseph Thomas designer ID card"
+          fetchpriority="high"
+        />
+
+        <!-- Matrix maps the square avatar onto the tilted photo on the card -->
+        <svg class="id-card-avatar" viewBox="0 0 1050 1414" aria-hidden="true">
+          <defs>
+            <clipPath id="avatar-clip" clipPathUnits="userSpaceOnUse">
+              <rect width="480" height="480" rx="20" />
+            </clipPath>
+          </defs>
+          <g transform="matrix(0.758 -0.0567 0.151 0.721 437.5 673.5)">
+            <image
+              href="assets/images/avatar-8bit.png"
+              width="480"
+              height="480"
+              preserveAspectRatio="none"
+              clip-path="url(#avatar-clip)"
+            />
+          </g>
+        </svg>
+      </div>
     </div>
 
     <div class="hero-content">
@@ -388,6 +423,7 @@ permalink: /home.html
   ></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
     <script src="script.js" defer></script>
+    <script src="js/hero-pixel.js" defer></script>
     
     
 </body>

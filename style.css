@@ -218,9 +218,6 @@ a {
   height: 100%;
   max-width: none;
   object-fit: contain;
-
-  transform-origin: 40% 3%;
-  animation:  card-swing 3s ease-in-out infinite alternate;
 }
 
 
@@ -515,10 +512,6 @@ a {
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-visual img {
-    animation: none;
-  }
-
   html {
     scroll-behavior: auto;
   }
