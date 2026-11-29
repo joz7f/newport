@@ -1,6 +1,7 @@
 module.exports = function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy("assets");
+  eleventyConfig.addPassthroughCopy("favicon.ico");
   eleventyConfig.addPassthroughCopy("components");
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("tokens.css");
