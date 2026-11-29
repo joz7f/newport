@@ -198,6 +198,29 @@ document.addEventListener("DOMContentLoaded", loadComponents, { once: true });
 
 
 /* =========================================
+   FLOATING CV CARD (every page)
+========================================= */
+
+function addCvCard() {
+  const link = document.createElement("a");
+  link.className = "cv-card";
+  link.href = "/assets/resume/Joseph_Thomas_Resume.pdf";
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.setAttribute("aria-label", "JT CV (opens in a new tab)");
+  link.innerHTML = `
+    <span class="cv-card__paper">
+      <span class="cv-card__badge">JT</span>
+      <span class="cv-card__title">CV <span class="cv-card__arrow" aria-hidden="true">↗</span></span>
+      <span class="cv-card__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </span>`;
+  document.body.append(link);
+}
+
+addCvCard();
+
+
+/* =========================================
    CONTACT FORM
 ========================================= */
 

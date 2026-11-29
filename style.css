@@ -1495,6 +1495,136 @@ a {
 
 }
 
+/* =========================================
+   FLOATING CV CARD
+   Added to every page by script.js
+========================================= */
+
+/* The link is a still hit area; only the paper inside moves,
+   so hovering near its edge never makes it flicker. */
+.cv-card {
+  position: fixed;
+  top: 26%;
+  right: 0;
+  z-index: 900; /* under the navbar, over the top fade */
+  display: block;
+  padding: 8px 0 8px 12px;
+  outline: none;
+}
+
+.cv-card__paper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 84px;
+  height: 108px;
+  padding: 14px 12px;
+
+  background: var(--color-foundation-white, #ffffff);
+  color: var(--color-foundation-black, #161616);
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(3, 11, 25, 0.16);
+
+  transform: translateX(18px) rotate(-7deg);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease;
+}
+
+.cv-card__badge {
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--color-blue-500, #1f50f1);
+  color: var(--color-foundation-white, #ffffff);
+  font: 800 11px/1 var(--font-heading);
+}
+
+.cv-card__title {
+  margin-top: 10px;
+  font: 700 20px/1 var(--font-heading);
+}
+
+.cv-card__arrow {
+  display: inline-block;
+  font-size: 15px;
+  color: var(--color-blue-500, #1f50f1);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cv-card__lines {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.cv-card__lines i {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-grey-300, #cccccc);
+  transform-origin: left;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cv-card__lines i:nth-child(1) { transform: scaleX(0.8); }
+.cv-card__lines i:nth-child(2) { transform: scaleX(0.95); transition-delay: 0.05s; }
+.cv-card__lines i:nth-child(3) { transform: scaleX(0.6);  transition-delay: 0.1s; }
+
+.cv-card:hover .cv-card__paper,
+.cv-card:focus-visible .cv-card__paper {
+  transform: translateX(-12px) rotate(0deg) scale(1.06);
+  box-shadow: 0 14px 30px rgba(3, 11, 25, 0.22);
+}
+
+.cv-card:active .cv-card__paper {
+  transform: translateX(-12px) rotate(0deg) scale(0.98);
+}
+
+.cv-card:focus-visible .cv-card__paper {
+  outline: 2px solid var(--color-blue-500, #1f50f1);
+  outline-offset: 3px;
+}
+
+.cv-card:hover .cv-card__arrow,
+.cv-card:focus-visible .cv-card__arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.cv-card:hover .cv-card__lines i,
+.cv-card:focus-visible .cv-card__lines i {
+  background: var(--color-blue-200, #a5b9f9);
+  transform: scaleX(1);
+}
+
+@media (max-width: 600px) {
+  .cv-card { top: auto; bottom: 84px; } /* clear of the scroll-to-top button */
+
+  .cv-card__paper {
+    width: 58px;
+    height: 72px;
+    padding: 9px 8px;
+    transform: translateX(10px) rotate(-7deg);
+  }
+
+  .cv-card__badge { font-size: 9px; }
+  .cv-card__title { margin-top: 6px; font-size: 14px; }
+  .cv-card__arrow { font-size: 11px; }
+  .cv-card__lines { gap: 4px; margin-top: 7px; }
+  .cv-card__lines i { height: 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-card__paper,
+  .cv-card__arrow,
+  .cv-card__lines i { transition: none; }
+}
+
+@media print {
+  .cv-card { display: none; }
+}
+
 /* Top fade */
 
 body::before {
