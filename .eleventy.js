@@ -7,6 +7,14 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("style.css");
   eleventyConfig.addPassthroughCopy("about.css");
   eleventyConfig.addPassthroughCopy("script.js");
+  eleventyConfig.addPassthroughCopy("js");
+  // Live prototype embedded in the Pulse case study
+  eleventyConfig.addPassthroughCopy("pulse-dashboard/index.html");
+  eleventyConfig.addPassthroughCopy("pulse-dashboard/src");
+  eleventyConfig.addPassthroughCopy("pulse-dashboard/tokens");
+  // Re-copy the prototype while `npm start` is running
+  eleventyConfig.addWatchTarget("pulse-dashboard/index.html");
+  eleventyConfig.addWatchTarget("pulse-dashboard/src");
 
  eleventyConfig.addFilter("readableDate", function (value) {
     return new Intl.DateTimeFormat("en-GB", {

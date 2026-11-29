@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Team Performance Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/css/casestudy.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+</head>
+<body>
+  <div data-include="/components/nav.html"></div>
+  <main>
+    <div class="project">
+      <section class="project-hero">
+        <div class="project-hero__header">
+          <div class="project-hero__meta">
+            <time class="project-hero__date" datetime="2026">2026</time>
+            <div class="project-hero__tags">
+              <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
+              <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>Dashboard Design</span>
+            </div>
+          </div>
+          <div class="project-hero__intro">
+            <h1 class="project-hero__title">Pulse Dashboard</h1>
+            <p class="project-hero__subtitle">Team performance, pending work and project progress in one place</p>
+          </div>
+        </div>
+
+        <div class="project-tabs" role="tablist" aria-label="Project views">
+          <button type="button" class="project-tabs__tab" role="tab" id="tab-case-study" aria-controls="panel-case-study" aria-selected="true">Case study</button>
+          <button type="button" class="project-tabs__tab" role="tab" id="tab-prototype" aria-controls="panel-prototype" aria-selected="false" tabindex="-1">Live prototype</button>
+        </div>
+      </section>
+
+      <!-- =========================================
+           TAB 1 — CASE STUDY
+      ========================================== -->
+      <div class="project-panel" role="tabpanel" id="panel-case-study" aria-labelledby="tab-case-study">
+
+        <div class="project-hero__visual">
+          <img
+            src="/assets/images/projects/pulse/hero.webp"
+            alt="Pulse organization overview showing key numbers and the projects that need attention"
+            class="project-hero__image"
+          >
+        </div>
+
+        <section class="project-details" aria-label="Project details">
+          <div class="project-details__item"><h3>Role</h3><p>Product &amp; UX Designer</p></div>
+          <div class="project-details__item"><h3>Project</h3><p>Dashboard design<br>Interactive prototype</p></div>
+          <div class="project-details__item"><h3>Users</h3><p>Team leads<br>Project managers<br>Business owners</p></div>
+          <div class="project-details__item"><h3>Tools</h3><p>Figma<br>HTML, CSS, JavaScript</p></div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-block__title">The problem</h2>
+          <div class="section-block__content">
+            <p>Help users understand team performance, identify pending tasks and track project progress <strong>without having to navigate through multiple pages.</strong></p>
+          </div>
+          <ul class="insight-grid insight-grid--three">
+            <li class="insight-card insight-card--green"><h3>How is the team doing?</h3><p>Understand performance at a glance.</p></li>
+            <li class="insight-card insight-card--orange"><h3>What is still pending?</h3><p>Find open, overdue and blocked tasks.</p></li>
+            <li class="insight-card insight-card--blue"><h3>Are projects on track?</h3><p>Follow progress before deadlines slip.</p></li>
+          </ul>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-block__title">Three people, three altitudes</h2>
+          <div class="section-block__content">
+            <p>I built a persona for each type of user. They look at the same work, but from very different heights.</p>
+          </div>
+          <ul class="insight-grid insight-grid--three">
+            <li class="insight-card insight-card--green">
+              <span class="insight-card__label">Team Lead</span>
+              <h3>Arjun Menon</h3>
+              <blockquote>“I want to know what's happening with my team without having to check everyone's individual task boards.”</blockquote>
+              <p><strong>Struggles with:</strong> pending tasks buried in long lists and uneven workloads.</p>
+            </li>
+            <li class="insight-card insight-card--blue">
+              <span class="insight-card__label">Project Manager</span>
+              <h3>Priya Nair</h3>
+              <blockquote>“I need to identify project risks early and understand exactly where things stand before deadlines become a problem.”</blockquote>
+              <p><strong>Struggles with:</strong> scattered information and constant status follow-ups.</p>
+            </li>
+            <li class="insight-card insight-card--orange">
+              <span class="insight-card__label">Business Owner</span>
+              <h3>Rahul Varma</h3>
+              <blockquote>“I don't need to know every task. I need to know whether the business is moving in the right direction.”</blockquote>
+              <p><strong>Struggles with:</strong> outdated reports and too much operational detail.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-block__title">Finding the common ground</h2>
+          <div class="section-block__content">
+            <p>I listed every job each persona needs to get done, then compared the three lists. The wording differed, but the same needs kept coming back. These became the backbone of the dashboard.</p>
+          </div>
+          <div class="research-table" role="region" aria-label="Shared needs across the three personas" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Shared need</th><th scope="col">Team Lead</th><th scope="col">Project Manager</th><th scope="col">Business Owner</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Spot trouble early</th><td>Overdue and blocked tasks</td><td>Delayed tasks and risks</td><td>Critical alerts and potential delays</td></tr>
+                <tr><th scope="row">Track progress</th><td>Daily and weekly progress</td><td>Milestones and completion %</td><td>Major project progress</td></tr>
+                <tr><th scope="row">Judge performance</th><td>Individuals and the team</td><td>Teams on assigned projects</td><td>Departments and the organization</td></tr>
+                <tr><th scope="row">Balance the work</th><td>Workload and support needed</td><td>Resource coordination</td><td>Resource allocation</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-block__title">Structuring the product</h2>
+          <div class="section-block__content">
+            <p>I grouped all those jobs into seven sections and decided who can reach each one. Everyone shares one structure, so nobody has to learn a different product.</p>
+          </div>
+          <ol class="insight-grid insight-grid--two">
+            <li class="insight-card"><h3>Dashboard &amp; Performance</h3><p>Role-specific overview of projects, tasks and updates.</p><span class="insight-card__access">Owner · Project Manager · Team Lead</span></li>
+            <li class="insight-card"><h3>Project Management</h3><p>Assignments, milestones, timelines, dependencies and health.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (assigned)</span></li>
+            <li class="insight-card"><h3>Task Management</h3><p>Assignment, priorities, status, pending and overdue work.</p><span class="insight-card__access">Owner · Project Manager · Team Lead · Team Member</span></li>
+            <li class="insight-card"><h3>Team &amp; Resources</h3><p>Team performance, workload, departments and allocation.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (scoped)</span></li>
+            <li class="insight-card"><h3>Reports &amp; Analytics</h3><p>Performance, productivity trends, KPIs and insights.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (scoped)</span></li>
+            <li class="insight-card"><h3>Notifications &amp; Communication</h3><p>Critical alerts, delays, risks and activity updates.</p><span class="insight-card__access">All roles</span></li>
+            <li class="insight-card"><h3>Organization &amp; Access</h3><p>Departments, user accounts, roles and permissions.</p><span class="insight-card__access">Owner · Admin</span></li>
+          </ol>
+
+          <div class="section-block__content">
+            <p>Within those sections, each role has its own focus. This told me what deserves space on screen and what can stay one click away.</p>
+          </div>
+          <dl class="focus-list">
+            <div><dt>Business Owner</dt><dd>Organizational health, business performance, project status and department productivity.</dd></div>
+            <div><dt>Project Manager</dt><dd>Project progress, deadlines, milestones, task status and project risks.</dd></div>
+            <div><dt>Team Lead</dt><dd>Team performance, task completion, pending work, workload and individual productivity.</dd></div>
+          </dl>
+        </section>
+
+        <section class="section-block decision">
+          <h2 class="section-block__title">Design decisions</h2>
+          <div class="section-block__content">
+            <p>Every major choice on screen traces back to a need or a pain point from the research.</p>
+          </div>
+
+          <article class="decision__item">
+            <h3>1. Four numbers answer “how are we doing?”</h3>
+            <p><strong>Need:</strong> Rahul wants direction, not detail.</p>
+            <p><strong>Decision:</strong> The overview opens with productivity, active projects, on-time delivery and employees. Each number carries context, such as a target or last month's change, and each card opens the page behind it.</p>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/metrics.webp" alt="Four summary cards for productivity, active projects, on-time delivery and employees" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="decision__item">
+            <h3>2. Problems come before charts</h3>
+            <p><strong>Need:</strong> Priya struggles to tell which projects need immediate attention.</p>
+            <p><strong>Decision:</strong> “Needs attention” sits directly under the numbers. It surfaces the most urgent projects with their status, owner, overdue tasks and the reason they are stuck, so nobody has to ask for an update first.</p>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/attention.webp" alt="Needs attention panel showing a delayed project and an at-risk project with reasons" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="decision__item">
+            <h3>3. Progress is compared with the plan</h3>
+            <p><strong>Need:</strong> “45% complete” does not say whether a project is late.</p>
+            <p><strong>Decision:</strong> The project list shows actual against expected progress, then health, overdue tasks and a next step. The rules behind On track, At risk and Delayed are explained inside the product.</p>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/projects.webp" alt="Project table comparing actual and expected progress with health and next step" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="decision__item">
+            <h3>4. Departments are compared side by side</h3>
+            <p><strong>Need:</strong> Rahul finds it difficult to compare department performance.</p>
+            <p><strong>Decision:</strong> Every department card follows the same layout: productivity, overdue tasks, capacity used, a plain-language summary and a link to act on it.</p>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/departments.webp" alt="Four department cards with productivity, overdue tasks and capacity used" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="decision__item">
+            <h3>5. Overload is visible, with a way to fix it</h3>
+            <p><strong>Need:</strong> Arjun cannot quickly identify workload imbalances.</p>
+            <p><strong>Decision:</strong> Capacity is charted by department, the stretched teams are called out in words, and “Reassign work” sits right beside the warning.</p>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/workload.webp" alt="Capacity utilization by department with a warning and a reassign work action" loading="lazy">
+            </figure>
+          </article>
+
+          <article class="decision__item">
+            <h3>6. One product, a view for each role</h3>
+            <p><strong>Need:</strong> Too much operational detail slows an owner down, while a team lead depends on it.</p>
+            <p><strong>Decision:</strong> The navigation adapts to the role. In the prototype, open the profile menu and change “View as”.</p>
+            <div class="research-table" role="region" aria-label="Pages available to each role in the prototype" tabindex="0">
+              <table>
+                <thead><tr><th scope="col">Role</th><th scope="col">Pages in the prototype</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Owner</th><td>Overview, Projects, Tasks, Departments, Workforce, Reports</td></tr>
+                  <tr><th scope="row">Project Manager</th><td>Overview, Projects, Tasks, Reports</td></tr>
+                  <tr><th scope="row">Team Lead</th><td>Overview, Tasks, Departments, Workforce, Reports</td></tr>
+                  <tr><th scope="row">Team Member</th><td>Tasks</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="project-contributions">
+          <h2 class="project-contributions__title">Keeping it easy to read</h2>
+          <ul class="project-contributions__list">
+            <li><strong>Colour means status.</strong> Green is healthy and orange needs attention, always paired with a text label.</li>
+            <li><strong>One consistent system.</strong> Sora for headings, DM Sans for reading, and the same cards, chips and progress bars on every page.</li>
+            <li><strong>Definitions where they are needed.</strong> Health and productivity rules can be opened next to the numbers they explain.</li>
+            <li><strong>Works on smaller screens.</strong> The side navigation moves to the bottom and layouts stack into a single column.</li>
+          </ul>
+        </section>
+
+        <section class="project-payoff">
+          <h2 class="project-payoff__title">The outcome</h2>
+          <div class="project-payoff__content">
+            <p>Pulse starts each person with the answer they came for: how things are going, what needs attention, and where to act next. The detail is still there, one step deeper.</p>
+            <p>The prototype runs on sample data, and some areas, such as settings and access management, are still to be designed. The next step is to put it in front of team leads, project managers and owners and learn what they reach for first.</p>
+          </div>
+          <button type="button" class="button project-cta" data-open-tab="tab-prototype">Try the prototype</button>
+        </section>
+      </div>
+
+      <!-- =========================================
+           TAB 2 — LIVE PROTOTYPE
+      ========================================== -->
+      <div class="project-panel" role="tabpanel" id="panel-prototype" aria-labelledby="tab-prototype" hidden>
+
+        <section class="section-block">
+          <h2 class="section-block__title">Try it yourself</h2>
+          <div class="section-block__content">
+            <p>This is the working dashboard. Click around inside the frame.</p>
+          </div>
+          <ul class="project-contributions__list">
+            <li>Open a project under <strong>Needs attention</strong>.</li>
+            <li>Go to <strong>Projects</strong>, filter by status, or switch between List, Board and Timeline.</li>
+            <li>Tick off a task, or add a new one under <strong>Tasks</strong>.</li>
+            <li>Click the profile name and change <strong>View as</strong> to see another role.</li>
+          </ul>
+        </section>
+
+        <section class="prototype project-wide" aria-label="Interactive Pulse dashboard">
+          <div class="prototype__bar">
+            <span class="prototype__note">Sample data. Changes reset when you restart.</span>
+            <div class="prototype__actions">
+              <button type="button" class="prototype__action" id="prototype-restart">Restart</button>
+              <a class="prototype__action prototype__action--primary" href="/pulse-dashboard/index.html" target="_blank" rel="noopener">Open full screen ↗</a>
+            </div>
+          </div>
+          <div class="prototype__stage" data-lenis-prevent>
+            <iframe
+              id="prototype-frame"
+              class="prototype__frame"
+              title="Pulse dashboard interactive prototype"
+              data-src="/pulse-dashboard/index.html"
+            ></iframe>
+          </div>
+        </section>
+      </div>
+
+      <div data-include="/components/projects.html" data-current-project="pulse-dashboard"></div>
+    </div>
+  </main>
+  <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">↑</button>
+  <div data-include="/components/footer.html"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js"></script>
+  <script src="/script.js" defer></script>
+  <script src="/js/project-tabs.js" defer></script>
+</body>
+</html>
