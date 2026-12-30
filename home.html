@@ -25,7 +25,7 @@ permalink: /home.html
 
 <link
   href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&display=swap"
-  rel="stylesheet"
+  rel="stylesheet" media="print" onload="this.media='all'"
 />
 
     <script src="/js/theme.js"></script>
@@ -34,7 +34,7 @@ permalink: /home.html
     <link rel="stylesheet" href="css/hero-pixel.css">
     <link rel="stylesheet" href="css/motion.css">
     <link
-  rel="stylesheet"
+  rel="stylesheet" media="print" onload="this.media='all'"
   href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"
 />
 </head>
@@ -63,7 +63,7 @@ permalink: /home.html
     <div class="hero-visual">
       <div class="id-card">
         <img
-          src="assets/images/id_card.webp?v=2"
+          src="assets/images/id_card.webp?v=2" srcset="assets/images/id_card-700.webp 700w, assets/images/id_card.webp?v=2 1050w" sizes="(max-width: 580px) 90vw, 525px" width="1050" height="1414"
           alt="ID card: Joseph Thomas, UI/UX &amp; Motion Designer"
           fetchpriority="high"
         />
@@ -167,7 +167,7 @@ permalink: /home.html
 
     <!-- Desktop image -->
     <img
-      src="/assets/images/design-system.webp" loading="lazy" decoding="async"
+      src="/assets/images/design-system.webp" loading="lazy" fetchpriority="low" decoding="async"
       alt="Design system preview showing type, colours and components"
       class="project-image"
     >
@@ -200,7 +200,7 @@ permalink: /home.html
 
     <!-- Desktop image -->
     <img
-      src="/assets/images/pulse.webp" loading="lazy" decoding="async"
+      src="/assets/images/pulse.webp" loading="lazy" fetchpriority="low" decoding="async"
       alt="Pulse dashboard showing productivity and project status"
       class="project-image"
     >
@@ -226,11 +226,19 @@ permalink: /home.html
   <!-- LEFT: stretches to match the right column -->
   <div class="projects-column">
     <a href="/projects/scanx/" class="project-card project-card--two">
-      <img
-        src="/assets/images/card_2.webp" loading="lazy" decoding="async"
-        alt="Scan.X app open on a phone held in one hand"
+      <!-- Loop of the app in use; js/smart-video.js plays it on screen -->
+      <video
         class="project-image"
-      >
+        data-poster="/assets/images/scanx-card.webp"
+        width="1080"
+        height="1840"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="scanx-card"
+        aria-label="The Scan.X app: two items are scanned, the total adds up, and the cart is paid with no queue"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
@@ -253,11 +261,19 @@ permalink: /home.html
   <!-- RIGHT -->
   <div class="projects-column">
     <a href="/projects/newagesysit/" class="project-card">
-      <img
-        src="/assets/images/card_1.webp" loading="lazy" decoding="async"
-        alt="NewAgeSysIT homepage on a desktop monitor"
+      <!-- Loop from the case study film; js/smart-video.js plays it on screen -->
+      <video
         class="project-image"
-      >
+        data-poster="/assets/images/newagesysit-card.webp"
+        width="1080"
+        height="1080"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="newagesysit-card"
+        aria-label="The new NewAgeSysIT homepage, scrolling slowly"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
@@ -307,7 +323,7 @@ permalink: /home.html
     <div class="motion-stage">
       <div class="motion-slide">
         <button type="button" class="motion-card" data-video-id="xkRD7j1A7Yk" data-title="Learnly" data-kind="SaaS Animation" data-preview="learnly" aria-label="Play Learnly">
-          <img class="motion-thumb" src="https://i.ytimg.com/vi/xkRD7j1A7Yk/maxresdefault.jpg" alt="" loading="lazy" draggable="false">
+          <img class="motion-thumb" src="https://i.ytimg.com/vi/xkRD7j1A7Yk/maxresdefault.jpg" alt="" loading="lazy" fetchpriority="low" draggable="false">
           <span class="motion-preview" aria-hidden="true"></span>
           <span class="motion-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
           <span class="motion-duration">0:38</span>
@@ -315,7 +331,7 @@ permalink: /home.html
       </div>
       <div class="motion-slide">
         <button type="button" class="motion-card" data-video-id="C_zMuqFQ4Ek" data-title="ReplyFlow" data-kind="Product Launch" data-preview="replyflow" aria-label="Play ReplyFlow">
-          <img class="motion-thumb" src="https://i.ytimg.com/vi/C_zMuqFQ4Ek/maxresdefault.jpg" alt="" loading="lazy" draggable="false">
+          <img class="motion-thumb" src="https://i.ytimg.com/vi/C_zMuqFQ4Ek/maxresdefault.jpg" alt="" loading="lazy" fetchpriority="low" draggable="false">
           <span class="motion-preview" aria-hidden="true"></span>
           <span class="motion-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
           <span class="motion-duration">0:33</span>
@@ -323,7 +339,7 @@ permalink: /home.html
       </div>
       <div class="motion-slide">
         <button type="button" class="motion-card" data-video-id="X1cWZEuxToI" data-title="Webora" data-kind="Product Video" data-preview="webora" aria-label="Play Webora">
-          <img class="motion-thumb" src="https://i.ytimg.com/vi/X1cWZEuxToI/maxresdefault.jpg" alt="" loading="lazy" draggable="false">
+          <img class="motion-thumb" src="https://i.ytimg.com/vi/X1cWZEuxToI/maxresdefault.jpg" alt="" loading="lazy" fetchpriority="low" draggable="false">
           <span class="motion-preview" aria-hidden="true"></span>
           <span class="motion-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
           <span class="motion-duration">0:32</span>
@@ -331,7 +347,7 @@ permalink: /home.html
       </div>
       <div class="motion-slide">
         <button type="button" class="motion-card" data-video-id="g3Y7kSCDjIE" data-title="ComplyNote" data-kind="SaaS Animation" data-preview="complynote" aria-label="Play ComplyNote">
-          <img class="motion-thumb" src="https://i.ytimg.com/vi/g3Y7kSCDjIE/maxresdefault.jpg" alt="" loading="lazy" draggable="false">
+          <img class="motion-thumb" src="https://i.ytimg.com/vi/g3Y7kSCDjIE/maxresdefault.jpg" alt="" loading="lazy" fetchpriority="low" draggable="false">
           <span class="motion-preview" aria-hidden="true"></span>
           <span class="motion-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>
           <span class="motion-duration">0:53</span>
@@ -469,6 +485,7 @@ permalink: /home.html
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
     <script src="script.js" defer></script>
     <script src="js/hero-pixel.js" defer></script>
+    <script src="js/smart-video.js" defer></script>
     <!-- Carousel first: it repeats the cards, then motion.js wires them all up -->
     <script src="js/motion-carousel.js" defer></script>
     <script src="js/motion.js" defer></script>

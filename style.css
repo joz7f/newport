@@ -1454,6 +1454,7 @@ a {
 .project-card--two .project-image {
   position: absolute;
   inset: 0;
+  object-position: 50% 35%; /* square on phones: keeps the scan area above the name panel */
 }
 
 /* Text box */

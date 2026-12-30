@@ -16,7 +16,7 @@
 
   <link
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;700;800;900&family=Sora:wght@200;300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet"
+    rel="stylesheet" media="print" onload="this.media='all'"
   >
 
   <!-- CSS files: load in this order -->
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="/css/casestudy.css">
 
   <link
-    rel="stylesheet"
+    rel="stylesheet" media="print" onload="this.media='all'"
     href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css"
   >
 </head>
@@ -42,44 +42,27 @@
 
       <!-- Project Hero -->
 
-      <section class="project-hero">
+      <section class="project-hero project-hero--intro">
 
-        <div class="project-hero__header">
+        <h1 class="project-intro__title">
+          Scan.X <span>[Mobile App]</span>
+        </h1>
 
-          <div class="project-hero__meta">
-
-            <time class="project-hero__date">
-              20 September 2023
-            </time>
-
-            <div class="project-hero__tags">
-
-              <span class="project-tag project-tag--case-study">
-                <span class="project-tag__dot"></span>
-                Case Study
-              </span>
-
-              <span class="project-tag project-tag--ui">
-                <span class="project-tag__dot"></span>
-                UI Design
-              </span>
-
-            </div>
-
-          </div>
-
-          <div class="project-hero__intro">
-
-            <h1 class="project-hero__title">
-              Mobile App UI
-            </h1>
-
-            <p class="project-hero__subtitle">
-               to improve shopping experience.
+        <div class="project-intro__row">
+          <div>
+            <p class="project-intro__lead">
+              Shopping took me 15 minutes. Paying took 30.
+              So I designed an app that skips the queue.
             </p>
-
+            <p class="project-intro__meta">
+              UX Design case study, <time datetime="2023-09-20">September 2023</time>
+            </p>
           </div>
 
+          <p class="film-note">
+            <span class="film-note__tag">Too lazy to scroll? Watch this.</span>
+            <svg class="film-note__cursor" viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5 16 8.5 9.5 11 6.5 18z"/></svg>
+          </p>
         </div>
 
 
@@ -87,11 +70,29 @@
 
         <div class="project-hero__visual">
 
-          <img
-            src="/assets/images/projects/scanx/hero.webp"
-            alt="NewAgeSysIT homepage redesign displayed on a laptop"
-            class="project-hero__image"
-          >
+          <!-- Case study film: silent, the text tells the story. Built in After Effects -->
+          <div class="project-film" data-film="scanx-film">
+
+            <video
+              class="project-film__video"
+              poster="/assets/images/projects/scanx/film-poster.webp"
+              width="1920"
+              height="1080"
+              preload="none"
+              muted
+              loop
+              playsinline
+              aria-label="Silent video about the project. Shopping took me 15 minutes and paying took 30, so I missed the event. I asked around and got 35+ survey replies. Scan.X went from a sketch to a wireframe to the finished app: scan it yourself, see the total as you go, never miss a deal, show a QR and walk out. Verified shoppers and 3 random items checked at the door keep stores safe. 12 weeks, 20+ screens, 1 designer."
+            ></video>
+
+            <button type="button" class="project-film__toggle" aria-label="Play video">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="project-film__play" d="M8 5l11 7-11 7z"/>
+                <path class="project-film__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+              </svg>
+            </button>
+
+          </div>
 
         </div>
 
@@ -157,7 +158,7 @@
         <div class="project-story__visual">
 
           <img
-            src="/assets/images/projects/scanx/me.webp"
+            src="/assets/images/projects/scanx/me.webp" decoding="async" width="732" height="724"
             alt="Joseph working on the Scan.X project"
             class="project-story__image"
             loading="lazy"
@@ -193,7 +194,7 @@
         <div class="scanx-image">
 
           <img
-              src="/assets/images/projects/scanx/user_journey.webp"
+              src="/assets/images/projects/scanx/user_journey.webp" loading="lazy" decoding="async" width="1640" height="812"
               alt="Old homepage section 1"
             >
 
@@ -227,7 +228,7 @@
         <div class="scanx-image">
 
           <img
-              src="/assets/images/projects/scanx/interview.webp"
+              src="/assets/images/projects/scanx/interview.webp" loading="lazy" decoding="async" width="2010" height="908"
               alt="Old homepage section 1"
             >
 
@@ -256,7 +257,7 @@
         <div class="scanx-image">
 
           <img
-              src="/assets/images/projects/scanx/swot.webp"
+              src="/assets/images/projects/scanx/swot.webp" loading="lazy" decoding="async" width="1740" height="1220"
               alt="Old homepage section 1"
             >
 
@@ -269,7 +270,7 @@
          <div class="scanx-image">
 
           <img
-              src="/assets/images/projects/scanx/persona.webp"
+              src="/assets/images/projects/scanx/persona.webp" loading="lazy" decoding="async" width="1680" height="1150"
               alt="Old homepage section 1"
             >
 
@@ -305,7 +306,7 @@
         <div class="scanx-image">
 
           <img
-              src="/assets/images/projects/scanx/sitemap.webp"
+              src="/assets/images/projects/scanx/sitemap.webp" loading="lazy" decoding="async" width="1680" height="646"
               alt="Old homepage section 1"
             >
 
@@ -370,7 +371,7 @@
     <!-- ROW 1 -->
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-01.webp"
+        src="/assets/images/projects/scanx/screen-01.webp" decoding="async" width="739" height="740"
         alt="Mobile app wireframe and final design"
         loading="lazy"
       >
@@ -378,7 +379,7 @@
 
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-02.webp"
+        src="/assets/images/projects/scanx/screen-02.webp" decoding="async" width="740" height="742"
         alt="Mobile app wireframe and final design"
         loading="lazy"
       >
@@ -388,7 +389,7 @@
     <!-- ROW 2 -->
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-03.webp"
+        src="/assets/images/projects/scanx/screen-03.webp" decoding="async" width="756" height="756"
         alt="Mobile app wireframe and final design"
         loading="lazy"
       >
@@ -396,7 +397,7 @@
 
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-04.webp"
+        src="/assets/images/projects/scanx/screen-04.webp" decoding="async" width="741" height="736"
         alt="Mobile app wireframe and final design"
         loading="lazy"
       >
@@ -406,7 +407,7 @@
     <!-- ROW 3 -->
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-05.webp"
+        src="/assets/images/projects/scanx/screen-05.webp" decoding="async" width="756" height="752"
         alt="Mobile app screen"
         loading="lazy"
       >
@@ -414,7 +415,7 @@
 
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-06.webp"
+        src="/assets/images/projects/scanx/screen-06.webp" decoding="async" width="764" height="752"
         alt="Mobile app screen"
         loading="lazy"
       >
@@ -424,7 +425,7 @@
     <!-- ROW 4 -->
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-07.webp"
+        src="/assets/images/projects/scanx/screen-07.webp" decoding="async" width="754" height="744"
         alt="Mobile app screen"
         loading="lazy"
       >
@@ -432,7 +433,7 @@
 
     <div class="app-screen">
       <img
-        src="/assets/images/projects/scanx/screen-08.webp"
+        src="/assets/images/projects/scanx/screen-08.webp" decoding="async" width="726" height="726"
         alt="Mobile app screen"
         loading="lazy"
       >
@@ -485,6 +486,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.min.js" defer></script>
   <script src="/script.js" defer></script>
+  <script src="/js/smart-video.js" defer></script>
 
 </body>
 

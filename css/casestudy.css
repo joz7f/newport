@@ -1,3 +1,8 @@
+/* Images carry their real size, so the page never jumps as they load */
+:where(.project img) {
+  height: auto;
+}
+
 .project {
   display: flex;
   flex-direction: column;
@@ -107,6 +112,168 @@
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* Project page title: the same "Name [Type]" people click on the homepage
+   cards, enlarged. The big green word belongs to the motion page only. */
+
+.project-hero--intro {
+  padding-top: 176px;
+}
+
+.project-intro__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 12px;
+  margin: 0 0 0 -0.05em; /* lines the N up with the text below */
+  font: var(--type-desktop-h1-medium);
+  letter-spacing: -0.04em;
+  color: var(--color-dark-blue-900);
+}
+
+.project-intro__title span {
+  font: var(--type-desktop-paragraph-large-regular);
+  letter-spacing: 0;
+  color: var(--color-grey-700);
+}
+
+.project-intro__row {
+  position: relative;
+  z-index: 1; /* the tag overlaps the film */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 16px 0 32px;
+}
+
+.project-intro__lead {
+  max-width: 400px;
+  margin: 0;
+  text-wrap: balance;
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--text-primary);
+}
+
+/* Tablets: keep the tag clear of the floating CV card */
+@media (601px <= width <= 960px) {
+  .project-intro__row .film-note { margin-right: 80px; }
+}
+
+.project-intro__meta {
+  margin: 12px 0 0;
+  font: var(--type-desktop-paragraph-small-regular);
+  color: var(--color-grey-700);
+}
+
+.project-intro__row .film-note {
+  flex-shrink: 0;
+  margin-bottom: -40px;
+}
+
+/* Cursor tag pointing at the film, same style as the homepage hero */
+
+.film-note {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 20px -14px 0; /* the arrow touches the film */
+  padding-left: 16px;
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
+  animation: film-note-nudge 2.8s ease-in-out infinite;
+}
+
+.film-note__tag {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 12px 12px 12px 4px;
+  background: var(--color-blue-500);
+  color: var(--color-on-dark);
+  font: var(--type-desktop-paragraph-small-medium);
+  white-space: nowrap;
+}
+
+.film-note__cursor {
+  display: block;
+  width: 20px;
+  height: 22px;
+  margin-left: -16px;
+  transform: scaleY(-1); /* points down at the film */
+  fill: var(--color-blue-500);
+  stroke: var(--color-foundation-white);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+@keyframes film-note-nudge {
+  0%, 60%, 100% { transform: rotate(-3deg); }
+  70% { transform: rotate(-3deg) translate(-3px, 5px); }
+  80% { transform: rotate(-3deg); }
+  90% { transform: rotate(-3deg) translate(-3px, 5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-note { animation: none; }
+}
+
+/* Hero film: the video is white in both themes, so its button is too */
+
+.project-film {
+  position: relative;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid var(--color-blue-100);
+  border-radius: 16px;
+}
+
+.project-film__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.project-film__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #F5F5F5;
+  color: #292929;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.project-film__toggle:hover {
+  background: #E2E2E2;
+}
+
+.project-film__toggle:focus-visible {
+  outline: 2px solid var(--color-blue-500);
+  outline-offset: 2px;
+}
+
+.project-film__toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.project-film__pause,
+.project-film.is-playing .project-film__play {
+  display: none;
+}
+
+.project-film.is-playing .project-film__pause {
+  display: inline;
 }
 
 
@@ -558,6 +725,22 @@
   .project-hero__header {
   margin-bottom: 40px;
 }
+
+  .project-hero--intro {
+    padding-top: 180px; /* clear of the floating CV card */
+  }
+
+  .project-intro__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    margin: 16px 0 32px;
+  }
+
+  .project-intro__row .film-note {
+    align-self: flex-end;
+    margin-right: 8px;
+  }
 
   .project-hero__meta {
     align-items: flex-start;
