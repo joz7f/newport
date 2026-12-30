@@ -47,6 +47,7 @@ async function loadComponents() {
 
 function initializeSite() {
   window.syncThemeButtons?.();
+  window.initCardVideos?.();
 
   document.querySelectorAll(".project-card").forEach((card) => {
     const cursor = card.querySelector(".project-view-cursor");

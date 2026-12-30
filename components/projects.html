@@ -46,20 +46,21 @@
     </a>
 
     <a href="/projects/pulse-dashboard/" class="project-card project-card--five">
-         <picture>
-    <!-- Mobile image (500px and below) -->
-    <source
-      media="(max-width: 600px)"
-      srcset="/assets/images/pulse_mobile.webp"
-    >
-
-    <!-- Desktop image -->
-    <img
-      src="/assets/images/pulse.webp" loading="lazy" decoding="async" width="3200" height="1170"
-      alt="Pulse dashboard showing productivity and project status"
-      class="project-image"
-    >
-  </picture>
+      <!-- Loop of the dashboard; js/smart-video.js plays it on screen, square on phones -->
+      <video
+        class="project-image"
+        data-poster="/assets/images/pulse-card.webp"
+        data-poster-mobile="/assets/images/pulse-card-square.webp"
+        width="2200"
+        height="1000"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="pulse-card"
+        data-card-video-mobile="pulse-card-square"
+        aria-label="The Pulse dashboard on a screen. The trend chart, department bars, on-time delivery and logo lift off, float, and settle back"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
@@ -81,11 +82,19 @@
   <!-- LEFT: stretches to match the right column -->
   <div class="projects-column">
     <a href="/projects/scanx/" class="project-card project-card--two">
-      <img
-        src="/assets/images/card_2.webp" loading="lazy" decoding="async" width="1600" height="2002"
-        alt="Scan.X app open on a phone held in one hand"
+      <!-- Loop of the app in use; js/smart-video.js plays it on screen -->
+      <video
         class="project-image"
-      >
+        data-poster="/assets/images/scanx-card.webp"
+        width="1080"
+        height="1840"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="scanx-card"
+        aria-label="The Scan.X cart on a phone. The items, the bill and a tick lift off the screen, float, and settle back"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
@@ -108,11 +117,19 @@
   <!-- RIGHT -->
   <div class="projects-column">
     <a href="/projects/newagesysit/" class="project-card">
-      <img
-        src="/assets/images/card_1.webp" loading="lazy" decoding="async" width="1600" height="1600"
-        alt="NewAgeSysIT homepage on a desktop monitor"
+      <!-- Loop from the case study film; js/smart-video.js plays it on screen -->
+      <video
         class="project-image"
-      >
+        data-poster="/assets/images/newagesysit-card.webp"
+        width="1080"
+        height="1080"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="newagesysit-card"
+        aria-label="The new NewAgeSysIT homepage, scrolling slowly"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>

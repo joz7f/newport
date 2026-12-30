@@ -4,6 +4,7 @@
            -1080 for large sharp screens, -720 for the rest, -lite on slow connections
    Cards:  <video data-card-video="scanx-card" data-poster="...">
            the full loop, or -lite on slow connections
+           wide cards also have data-card-video-mobile and data-poster-mobile (square, 600px and below)
 
    Slow connection:       the light version plays, and nothing loads until it is nearly on screen
    Data saver or 2G:      no video is downloaded; the still image shows, and films play on request
@@ -59,14 +60,18 @@
     observer.observe(element);
   }
 
-  /* ---------- Homepage cards ---------- */
+  /* ---------- Project cards ---------- */
 
-  document.querySelectorAll("video[data-card-video]").forEach((video) => {
-    const name = video.dataset.cardVideo;
+  // Also called by script.js, for cards inside sections that are included later
+  window.initCardVideos = () => document.querySelectorAll("video[data-card-video]:not([data-ready])").forEach((video) => {
+    video.dataset.ready = "";
+    const small = video.dataset.cardVideoMobile && window.matchMedia("(max-width: 600px)").matches;
+    const name = small ? video.dataset.cardVideoMobile : video.dataset.cardVideo;
+    const poster = small ? video.dataset.posterMobile : video.dataset.poster;
     const load = prepare(video, () => name, `${name}-lite`);
 
     whenNear(video, () => {
-      video.poster = video.dataset.poster;
+      video.poster = poster;
       if (AUTOPLAY) load();
     });
     if (!AUTOPLAY) return;
@@ -78,6 +83,7 @@
       } else video.pause();
     }, { threshold: 0.2 }).observe(video);
   });
+  window.initCardVideos();
 
   /* ---------- Case study film ---------- */
 

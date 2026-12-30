@@ -191,20 +191,21 @@ permalink: /home.html
     </a>
 
     <a href="/projects/pulse-dashboard/" class="project-card project-card--five">
-       <picture>
-    <!-- Mobile image (500px and below) -->
-    <source
-      media="(max-width: 600px)"
-      srcset="/assets/images/pulse_mobile.webp"
-    >
-
-    <!-- Desktop image -->
-    <img
-      src="/assets/images/pulse.webp" loading="lazy" fetchpriority="low" decoding="async"
-      alt="Pulse dashboard showing productivity and project status"
-      class="project-image"
-    >
-  </picture>
+      <!-- Loop of the dashboard; js/smart-video.js plays it on screen, square on phones -->
+      <video
+        class="project-image"
+        data-poster="/assets/images/pulse-card.webp"
+        data-poster-mobile="/assets/images/pulse-card-square.webp"
+        width="2200"
+        height="1000"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="pulse-card"
+        data-card-video-mobile="pulse-card-square"
+        aria-label="The Pulse dashboard on a screen. The trend chart, department bars, on-time delivery and logo lift off, float, and settle back"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
