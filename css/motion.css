@@ -28,7 +28,7 @@
   cursor: pointer;
   text-align: left;
   color: inherit;
-  background: var(--color-dark-blue-900);
+  background: #030B19;
   transition: box-shadow 0.3s ease;
 }
 
@@ -72,8 +72,8 @@
   z-index: 2;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 1) 100%
+    rgb(var(--color-fade) / 0) 0%,
+    rgb(var(--color-fade)) 100%
   );
   opacity: 0.35;
   transition: opacity 0.3s ease;
@@ -139,7 +139,7 @@
 }
 
 .motion-card:hover .motion-play svg {
-  fill: var(--color-foundation-black);
+  fill: var(--color-on-accent);
   filter: none;
 }
 
@@ -157,7 +157,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--color-grey-900);
+  color: var(--color-on-accent);
   font: var(--type-desktop-caption-medium);
 }
 
@@ -314,47 +314,14 @@
 
 /* -----------------------------------------
    6. HOMEPAGE CAROUSEL SECTION
-   Centred intro, then the cards on a concave arc (js/motion-carousel.js).
+   Intro (.section-canvas in style.css), then the cards on a concave arc (js/motion-carousel.js).
 ----------------------------------------- */
 
 .motion-teaser {
   width: 100%;
-  padding-block: 20px 100px;
+  padding-block: 0 100px;
   scroll-margin-top: 100px;
   overflow: clip; /* outer cards run off the screen edges */
-}
-
-.motion-teaser-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  width: min(640px, calc(100% - 40px));
-  margin-inline: auto;
-  text-align: center;
-}
-
-.motion-teaser-header p {
-  margin: 0;
-}
-
-.motion-teaser-heading {
-  margin: 0;
-  font: var(--type-desktop-h3-bold);
-  color: var(--text-primary);
-  text-wrap: balance;
-}
-
-.motion-teaser-text {
-  font: var(--type-desktop-paragraph-medium-regular);
-  color: var(--color-grey-800);
-}
-
-.motion-teaser-header .button {
-  width: auto;
-  gap: 12px;
-  margin-top: 8px;
-  padding: 0 24px;
 }
 
 /* ---------- Arc ---------- */
@@ -438,6 +405,7 @@
 .motion-arrow:hover {
   background: var(--hero-accent);
   border-color: var(--hero-accent);
+  color: var(--color-on-accent);
 }
 
 .motion-arrow:focus-visible {

@@ -46,6 +46,8 @@ async function loadComponents() {
 }
 
 function initializeSite() {
+  window.syncThemeButtons?.();
+
   document.querySelectorAll(".project-card").forEach((card) => {
     const cursor = card.querySelector(".project-view-cursor");
     if (!cursor || card.classList.contains("project-card--current")) return;
@@ -230,6 +232,7 @@ document.addEventListener("DOMContentLoaded", loadComponents, { once: true });
 function addCvCard() {
   const link = document.createElement("a");
   link.className = "cv-card";
+  link.dataset.theme = "light"; // white paper in both themes
   link.href = "/assets/resume/Joseph_Thomas_Resume.pdf";
   link.target = "_blank";
   link.rel = "noopener";

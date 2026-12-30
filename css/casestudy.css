@@ -374,7 +374,7 @@
 .project-final-magic__wrapper {
   width: 100%;
   padding: 12px;
-  background: #d5ddff;
+  background: var(--color-blue-100);
   box-sizing: border-box;
 }
 
@@ -727,7 +727,7 @@
   justify-content: center;
 
   background: var(--color-dark-blue-900);
-  color: #ffffff;
+  color: var(--color-foundation-white);
 
   border: none;
   border-radius: 50%;
@@ -857,7 +857,7 @@
 }
 
 .project-tabs__tab:hover { background: var(--color-green-100); }
-.project-tabs__tab[aria-selected="true"] { background: var(--color-green-500); color: var(--color-foundation-black); }
+.project-tabs__tab[aria-selected="true"] { background: var(--color-green-500); color: var(--color-on-accent); }
 .project-tabs__tab:focus-visible,
 .prototype__action:focus-visible,
 .research-table:focus-visible { outline: 2px solid var(--color-dark-blue-900); outline-offset: 3px; }
@@ -982,7 +982,7 @@
   cursor: pointer;
 }
 
-.prototype__action--primary { background: var(--color-green-500); color: var(--color-foundation-black); }
+.prototype__action--primary { background: var(--color-green-500); color: var(--color-on-accent); }
 
 .prototype__stage {
   position: relative;
@@ -1012,4 +1012,19 @@
   .decision__item h3 { font-size: 18px; line-height: 24px; }
   .project-tabs__tab { padding: 10px 16px; }
   .prototype { width: calc(100% - 16px); }
+}
+
+/* =====================================
+   DARK THEME
+===================================== */
+
+/* Diagrams with transparent backgrounds and black text need white behind them */
+[data-theme="dark"] .scanx-image img {
+  background: var(--color-on-dark);
+}
+
+/* The light blue outlines are too faint on dark */
+[data-theme="dark"] :is(.project-details, .project-tabs, .research-table),
+[data-theme="dark"] .insight-card:not([class*="insight-card--"]) {
+  border-color: var(--color-grey-300);
 }

@@ -102,6 +102,7 @@
 
 .ds-contrast { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .ds-contrast li { overflow: hidden; border: 1px solid var(--color-blue-100); border-radius: 16px; }
+[data-theme="dark"] :is(.ds-stats, .ds-contrast) li { border-color: var(--color-grey-300); }
 .ds-contrast p { margin: 0; padding: 0 16px 16px; font: var(--type-desktop-paragraph-small-regular); color: var(--color-grey-800); }
 .ds-contrast strong { display: block; margin-bottom: 4px; color: var(--color-grey-900); }
 .ds-contrast h4 { margin: 0; padding: 16px 16px 8px; font: var(--type-desktop-paragraph-medium-bold); color: var(--color-grey-900); }
@@ -191,7 +192,9 @@
 /* Fixed or absolute components, shown in the flow */
 .ds-static.scroll-to-top { position: static; opacity: 1; visibility: visible; transform: none; cursor: default; }
 .ds-static.project-current-label { position: static; border: 1px solid var(--color-grey-300); }
-.ds-navbar.navbar { position: static; transform: none; width: min(420px, 100%); z-index: auto; }
+.ds-navbar.navbar { position: relative; top: 0; left: 0; transform: none; z-index: auto; }
+.ds-navbar .nav-toggle { pointer-events: none; }
+.ds-navbar .theme-toggle { view-transition-name: none; } /* the real switch owns the name, which must be unique */
 .ds-navbar a { cursor: default; }
 
 .ds-form { max-width: 620px; }
@@ -201,7 +204,7 @@
 /* Frozen states for the comparison table (mirror :hover and :focus-visible) */
 .ds-chip { display: inline-flex; width: auto; min-width: 96px; min-height: 40px; margin: 0; padding: 8px 16px; align-items: center; justify-content: center; cursor: default; }
 .ds-chip.button:hover { background: var(--surface-primary); border-color: var(--color-grey-800); }
-.ds-chip.button.ds-is-hover { background: var(--hero-accent); border-color: var(--hero-accent); }
+.ds-chip.button.ds-is-hover { color: var(--color-on-accent); background: var(--hero-accent); border-color: var(--hero-accent); }
 .ds-chip.contact-submit:hover { background: var(--color-green-500); }
 .ds-chip.contact-submit.ds-is-hover { background: var(--color-green-600); }
 .ds-chip.project-tabs__tab { border: 1px solid var(--color-grey-300); }
@@ -213,6 +216,11 @@
 .ds-stage button:focus-visible { outline: 2px solid var(--color-dark-blue-900); outline-offset: 3px; }
 
 /* ---------- Responsive ---------- */
+
+/* Narrow tablets: shrink the menu sample to fit its stage */
+@media (601px <= width <= 720px) {
+  .ds-navbar.navbar { zoom: 0.8; }
+}
 
 @media (max-width: 860px) {
   .ds-page .section-block,
@@ -241,11 +249,8 @@
   .ds-spacing li { grid-template-columns: 32px 120px minmax(0, 1fr); gap: 12px; }
   .ds-stage { padding: 32px 12px; }
   .ds-stage:has(.ds-navbar) { padding-inline: 8px; }
-  .ds-navbar.navbar { padding: 12px 0; }
-  .ds-navbar.navbar nav { gap: 0; padding: 0 4px; }
-  .ds-navbar.navbar nav > a { font-size: clamp(12px, 3.6vw, 16px); }
-  .ds-navbar.navbar nav > a:not(.nav-home) { padding: 10px 8px; }
-  .ds-navbar.navbar .nav-home { width: 32px; height: 32px; }
+  .ds-navbar.navbar { width: 100%; }
+  .ds-navbar nav > a:not(.nav-home) { display: none; }
 }
 
 @media (max-width: 420px) {

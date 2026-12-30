@@ -88,6 +88,7 @@
 
   const modal = document.createElement("div");
   modal.className = "motion-modal";
+  modal.dataset.theme = "light"; // dark backdrop in both themes
   modal.setAttribute("role", "dialog");
   modal.setAttribute("aria-modal", "true");
   modal.setAttribute("aria-label", "Video player");

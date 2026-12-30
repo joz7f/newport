@@ -196,7 +196,7 @@ html:has(.motion-page) {
   overflow: hidden;
   rotate: -1.5deg;
   background: var(--color-green-500);
-  color: var(--color-foundation-black);
+  color: var(--color-on-accent);
 }
 
 .mp-marquee-track {
@@ -423,8 +423,18 @@ html:has(.motion-page) {
     padding-top: 128px;
   }
 
-  .motion-page .hero-title {
-    font-size: 68px;
+  .motion-page .hero-heading {
+    --title-size: 56px;
+    --title-width: 150px; /* MOTION */
+    --longest-word: 4.3; /* "launches" */
+  }
+}
+
+@media (max-width: 350px) {
+
+  .motion-page .hero-heading {
+    --title-size: 48px;
+    --title-width: 129px;
   }
 }
 
@@ -434,7 +444,6 @@ html:has(.motion-page) {
 ----------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .word-ticker-track,
   .mp-timeline i,
   .mp-timeline b,
   .mp-marquee-track {

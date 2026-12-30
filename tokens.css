@@ -4,13 +4,27 @@
    Source: Figma design system
 ========================================= */
 
-:root {
+/* data-theme="light" on an element keeps it light inside a dark page */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
   /* =====================================
      COLORS
   ===================================== */
 
   --color-foundation-black: #161616;
   --color-foundation-white: #FFFFFF;
+
+  /* Same in both themes */
+  --color-on-accent: #161616; /* text on green */
+  --color-on-dark: #FFFFFF;   /* text on blue or navy */
+
+  /* Change with the theme */
+  --color-raised: var(--color-foundation-white); /* navbar, menus, floating panels */
+  --color-frame-line: #000000;
+  --color-link: #2458ED;
+  --color-fade: 255 255 255; /* page colour as RGB, for fades to transparent */
 
   /* Dark blue */
   --color-dark-blue-100: #CFD7E5;
@@ -66,6 +80,41 @@
   --color-grey-700: #7C7C7C;
   --color-grey-800: #525252;
   --color-grey-900: #292929;
+}
+
+/* Dark theme: neutrals swap ends, light tints become deep tints.
+   Brand colours (the 300 to 900 steps) stay as they are. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-foundation-black: #F4F4F5;
+  --color-foundation-white: #1B1C1F;
+
+  --color-raised: #27292D;
+  --color-frame-line: #55585E;
+  --color-link: #7996F7;
+  --color-fade: 27 28 31;
+
+  --color-dark-blue-900: #E6EBF5;
+  --color-green-100: #26331A;
+  --color-green-200: #3A5220;
+  --color-blue-100: #232C47;
+  --color-blue-200: #35446E;
+  --color-orange-100: #3A281C;
+  --color-orange-200: #5E3C24;
+
+  --color-grey-100: #25272A;
+  --color-grey-200: #32353A;
+  --color-grey-300: #3E4147;
+  --color-grey-400: #4A4D54;
+  --color-grey-500: #5B5F66;
+  --color-grey-600: #7B7F87;
+  --color-grey-700: #9A9EA6;
+  --color-grey-800: #BFC2C8;
+  --color-grey-900: #E6E7EA;
+}
+
+:root {
 
 
   /* =====================================

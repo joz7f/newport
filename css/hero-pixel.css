@@ -81,7 +81,7 @@
    (text column at 45% + heading width + 36px) */
 .hero-panel--inspect {
   --drift: 8px;
-  left: calc(45% + 435px + 36px);
+  left: calc(45% + 367px + 36px);
   top: 496px;
 }
 
@@ -89,9 +89,9 @@
 .hero-panel-box {
   box-sizing: border-box;
   padding: 12px;
-  border: 1px solid rgba(3, 11, 25, 0.08);
+  border: 1px solid var(--color-grey-200);
   border-radius: 14px;
-  background: var(--color-foundation-white);
+  background: var(--color-raised);
   box-shadow:
     0 1px 2px rgba(3, 11, 25, 0.06),
     0 16px 40px -8px rgba(3, 11, 25, 0.18);
@@ -226,7 +226,7 @@
   padding: 4px 10px;
   border-radius: 4px 12px 12px 12px;
   background: var(--color-blue-500);
-  color: var(--color-foundation-white);
+  color: var(--color-on-dark);
   font: var(--type-desktop-caption-medium);
   opacity: 0;
 }
@@ -285,7 +285,7 @@
 
 @media (max-width: 500px) {
   .hero-select {
-    --pad: 6px;
+    --pad: 10px;
   }
 
   .hero-cursor b {

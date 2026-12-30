@@ -10,9 +10,9 @@ permalink: /motion.html
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Motion Graphics — Joseph Thomas</title>
-  <meta name="description" content="Motion graphics and SaaS product videos by Joseph Thomas.">
+  <meta name="description" content="Product videos I've designed and animated. I'm Joseph, a UI/UX and motion designer.">
   <meta property="og:title" content="Motion Graphics — Joseph Thomas">
-  <meta property="og:description" content="Short product films that make SaaS products easier to understand.">
+  <meta property="og:description" content="I make short videos that show what a product does.">
   <meta property="og:image" content="https://josephthomas.online/assets/images/og-motion.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,6 +31,7 @@ permalink: /motion.html
     rel="stylesheet"
   >
 
+  <script src="/js/theme.js"></script>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="css/motion.css">
@@ -47,27 +48,26 @@ permalink: /motion.html
 
     <!-- 1. HERO -->
     <section class="mp-hero container">
-      <!-- Same heading as the homepage hero: heavy word + light ticker (style.css) -->
+      <!-- Same heading as the homepage hero: bold word + light phrase (style.css) -->
       <div class="hero-heading">
-        <h1 class="hero-title" aria-label="Motion that explains">MO<br>TION</h1>
-        <div class="hero-heading-secondary" aria-hidden="true">
-          <div class="word-ticker">
-            <div class="word-ticker-track">
-              <span>Launches</span>
-              <span>Explains</span>
-              <span>Delights</span>
-              <span>Launches</span>
-              <span>Explains</span>
-              <span>Delights</span>
-            </div>
-          </div>
+        <h1 class="hero-title" aria-label="Motion that explains, shows and sticks">MO<br>TION</h1>
+        <div class="hero-phrase" aria-hidden="true">
+          <span class="hero-phrase__that">that</span>
+          <span class="hero-phrase__window">
+            <span class="hero-phrase__track">
+              <span>explains</span>
+              <span>shows</span>
+              <span>sticks</span>
+              <span>explains</span>
+            </span>
+          </span>
         </div>
       </div>
 
       <div class="mp-hero-row">
         <p class="mp-lead">
-          Short films that make SaaS products easier to understand,
-          and harder to forget.
+          I make short videos that show what a product does.
+          I'm a UI/UX designer too, so I start with how it works.
         </p>
         <div class="mp-actions">
           <button type="button" class="button" data-watch-reel>Watch the reel</button>
@@ -86,13 +86,13 @@ permalink: /motion.html
     </section>
 
     <!-- 2. FEATURED REEL -->
-    <section class="mp-reel" aria-labelledby="mp-reel-title">
+    <section class="mp-reel" data-theme="light" aria-labelledby="mp-reel-title">
       <div class="mp-reel-inner">
         <div class="mp-reel-head" data-reveal>
           <div>
             <h2 class="mp-heading" id="mp-reel-title">Learnly <span>SaaS Animation</span></h2>
           </div>
-          <p>Concept product film for an adaptive learning platform that shapes every lesson around the student.</p>
+          <p>A concept video I made for a learning app that adapts each lesson to the student.</p>
         </div>
 
         <div data-reveal>
@@ -108,14 +108,14 @@ permalink: /motion.html
 
     <!-- 3. MARQUEE -->
     <div class="mp-marquee" aria-hidden="true">
-      <div class="mp-marquee-track"><span>Launch Films</span><span>Explainers</span><span>UI Animation</span><span>Logo Animation</span><span>Product Videos</span><span>Social Cuts</span><span>Launch Films</span><span>Explainers</span><span>UI Animation</span><span>Logo Animation</span><span>Product Videos</span><span>Social Cuts</span></div>
+      <div class="mp-marquee-track"><span>Script</span><span>Storyboard</span><span>Design</span><span>Animation</span><span>Music</span><span>Sound Effects</span><span>Script</span><span>Storyboard</span><span>Design</span><span>Animation</span><span>Music</span><span>Sound Effects</span></div>
     </div>
 
     <!-- 4. WORK -->
     <section class="mp-work container" aria-labelledby="mp-work-title">
       <div class="mp-work-head" data-reveal>
         <div>
-          <h2 class="mp-heading" id="mp-work-title">Selected <span>Work</span><sup data-count>2</sup></h2>
+          <h2 class="mp-heading" id="mp-work-title">More I've <span>animated</span><sup data-count>2</sup></h2>
         </div>
       </div>
 
@@ -130,7 +130,7 @@ permalink: /motion.html
           <div class="motion-info">
             <span class="mp-number" aria-hidden="true">01</span>
             <h3 class="motion-item-title">ReplyFlow <span>[Product Launch]</span></h3>
-            <p class="motion-item-desc">Concept launch film for an AI reply assistant. Designed in Figma, animated in After Effects.</p>
+            <p class="motion-item-desc">A concept launch video for an AI that helps you write replies. I designed it in Figma and animated it in After Effects.</p>
           </div>
         </article>
         <article class="motion-item mp-item" data-category="launch" data-reveal>
@@ -143,7 +143,7 @@ permalink: /motion.html
           <div class="motion-info">
             <span class="mp-number" aria-hidden="true">02</span>
             <h3 class="motion-item-title">Webora <span>[Product Video]</span></h3>
-            <p class="motion-item-desc">Concept launch video for an AI tool that makes websites accessible to everyone.</p>
+            <p class="motion-item-desc">A concept video for an AI tool that makes websites easier for everyone to use.</p>
           </div>
         </article>
       </div>
@@ -155,19 +155,19 @@ permalink: /motion.html
       <dl class="mp-offer-list" data-reveal>
         <div>
           <dt>Price</dt>
-          <dd><strong>From $300</strong> For a 30-second product video. You get a fixed quote before I start.</dd>
+          <dd><strong>From $300</strong> For a 30-second video. I'll give you a fixed price before I start.</dd>
         </div>
         <div>
           <dt>Included</dt>
-          <dd><strong>Script to sound</strong> Script, storyboard, design, animation, music and sound effects.</dd>
+          <dd><strong>Script to sound</strong> I do the script, storyboard, design, animation, music and sound effects.</dd>
         </div>
         <div>
           <dt>Delivery</dt>
-          <dd><strong>About 2 weeks</strong> You approve the storyboard before anything gets animated.</dd>
+          <dd><strong>About 2 weeks</strong> I'll show you the storyboard first. I only animate once you're happy with it.</dd>
         </div>
         <div>
           <dt>Changes</dt>
-          <dd><strong>2 rounds</strong> Then the final video, ready for your website and social posts.</dd>
+          <dd><strong>2 rounds</strong> After that, I'll send you the final video, ready for your website and social posts.</dd>
         </div>
       </dl>
     </section>
@@ -176,8 +176,8 @@ permalink: /motion.html
     <section class="contact-section" id="contact">
       <div class="contact-container">
         <div class="contact-header">
-          <h2>Got a product that needs to move?</h2>
-          <p>Tell me what you're launching. I'd love to help.</p>
+          <h2>So, what are you launching?</h2>
+          <p>Tell me about it. I'd love to hear what you have in mind.</p>
         </div>
         <a href="/home.html?project=video#contact" class="button">Let's Talk</a>
       </div>

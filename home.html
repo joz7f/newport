@@ -28,6 +28,7 @@ permalink: /home.html
   rel="stylesheet"
 />
 
+    <script src="/js/theme.js"></script>
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="css/hero-pixel.css">
@@ -89,22 +90,22 @@ permalink: /home.html
 
     <div class="hero-content">
 <div class="hero-heading">
-  <h1 class="hero-title">
-    UNI<br />
-    QUE
+  <h1 class="hero-title" aria-label="Design that works, clicks and moves">
+    DES<br />
+    IGN
   </h1>
 
-  <div class="hero-heading-secondary">
-    <div class="word-ticker">
-      <div class="word-ticker-track">
-        <span>Problems</span>
-        <span>Ideas</span>
-        <span>Experiences</span>
-        <span>Problems</span>
-        <span>Ideas</span>
-        <span>Experiences</span>
-      </div>
-    </div>
+  <!-- "that" stays put; only the last word changes -->
+  <div class="hero-phrase" aria-hidden="true">
+    <span class="hero-phrase__that">that</span>
+    <span class="hero-phrase__window">
+      <span class="hero-phrase__track">
+        <span>works</span>
+        <span>clicks</span>
+        <span>moves</span>
+        <span>works</span>
+      </span>
+    </span>
   </div>
 
   <!-- A cursor drags a selection around the heading -->
@@ -117,7 +118,7 @@ permalink: /home.html
 </div>
 
       <p class="hero-description">
-        I enjoy figuring out what people need and turning it into something simple and useful.
+        I’m a UI/UX and motion designer. I design the product, then bring it to life.
       </p>
 
       <div class="hero-actions">
@@ -145,7 +146,12 @@ permalink: /home.html
   
 <section class="projects container" id="projects">
 
-  <h2 class="projects-heading">PROJECTS</h2>
+  <header class="section-canvas">
+    <span class="section-canvas__icon" aria-hidden="true">
+      <svg viewBox="0 0 38 57"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>
+    </span>
+    <h2 class="section-canvas__heading">Things I’ve designed</h2>
+  </header>
 
   
 <div class="projects-grid">
@@ -289,9 +295,11 @@ permalink: /home.html
 <!-- MOTION GRAPHICS CAROUSEL -->
 <section class="motion-teaser" id="motion" aria-labelledby="motion-teaser-heading">
 
-  <header class="motion-teaser-header">
-    <h2 class="motion-teaser-heading" id="motion-teaser-heading">Products, explained in motion.</h2>
-    <p class="motion-teaser-text">Product films, explainers and UI animation for SaaS.</p>
+  <header class="section-canvas section-canvas--action">
+    <span class="section-canvas__icon" aria-hidden="true">
+      <svg viewBox="0 0 38 38"><rect width="38" height="38" rx="8" fill="#00005B"/><text x="19" y="26" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="20" font-weight="700" fill="#9999FF">Ae</text></svg>
+    </span>
+    <h2 class="section-canvas__heading" id="motion-teaser-heading">Things I’ve animated</h2>
     <a href="/motion.html" class="button">See all motion work <span class="icon-arrow" aria-hidden="true"></span></a>
   </header>
 
