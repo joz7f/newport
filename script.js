@@ -224,7 +224,7 @@ document.addEventListener("DOMContentLoaded", loadComponents, { once: true });
 
 
 /* =========================================
-   FLOATING CV CARD (every page)
+   FLOATING CV CARD (every page except motion, which is for clients)
 ========================================= */
 
 function addCvCard() {
@@ -243,7 +243,7 @@ function addCvCard() {
   document.body.append(link);
 }
 
-addCvCard();
+if (!document.body.classList.contains("motion-page")) addCvCard();
 
 
 /* =========================================
@@ -254,6 +254,11 @@ const contactForm = document.querySelector("#contact-form");
 const contactSubmit = contactForm?.querySelector(".contact-submit");
 const contactSuccess = document.querySelector("[data-fs-success]");
 const contactError = document.querySelector("[data-fs-error]");
+
+// Links from the motion page (?project=video) arrive with the type already chosen
+if (contactForm && new URLSearchParams(window.location.search).get("project") === "video") {
+  contactForm.querySelector("#project-type").value = "Product / Launch Video";
+}
 
 if (contactForm && contactSubmit) {
 
