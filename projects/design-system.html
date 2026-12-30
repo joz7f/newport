@@ -22,51 +22,58 @@
   <main>
     <div class="project ds-page">
 
-      <section class="project-hero">
-        <div class="project-hero__header">
-          <div class="project-hero__meta">
-            <time class="project-hero__date" datetime="2026">2026</time>
-            <div class="project-hero__tags">
-              <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
-              <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>Design System</span>
-            </div>
-          </div>
-          <div class="project-hero__intro">
-            <h1 class="project-hero__title">Portfolio Design System</h1>
-            <p class="project-hero__subtitle">The colours, type and components I built this website with</p>
-          </div>
-        </div>
-      </section>
+      <section class="project-hero project-hero--intro">
 
-      <!-- Hero visual, built from the real components -->
-      <div class="ds-board" aria-hidden="true">
-        <div class="ds-board__tile ds-board__tile--type">
-          <span class="ds-board__aa">Aa</span>
-          <span class="ds-board__font">Sora + DM Sans</span>
+        <h1 class="project-intro__title">
+          Design System <span>[Foundations]</span>
+        </h1>
+
+        <div class="project-intro__row">
+          <div>
+            <p class="project-intro__lead">
+              This site grows one page at a time.
+              So every page is built from the same parts.
+            </p>
+            <p class="project-intro__meta">
+              Design system case study, <time datetime="2026">2026</time>
+            </p>
+          </div>
+
+          <p class="film-note">
+            <span class="film-note__tag">Too lazy to scroll? Watch this.</span>
+            <svg class="film-note__cursor" viewBox="0 0 18 20" aria-hidden="true"><path d="M1.5 1.5 16 8.5 9.5 11 6.5 18z"/></svg>
+          </p>
         </div>
-        <div class="ds-board__tile ds-board__tile--colors">
-          <i data-theme="light" style="--swatch: var(--color-green-500)"></i>
-          <i data-theme="light" style="--swatch: var(--color-blue-500)"></i>
-          <i data-theme="light" style="--swatch: var(--color-orange-500)"></i>
-          <i data-theme="light" style="--swatch: var(--color-dark-blue-900)"></i>
-          <i data-theme="light" style="--swatch: var(--color-grey-300)"></i>
+
+        <div class="project-hero__visual">
+
+          <!-- Case study film: silent, the text tells the story. Built in After Effects -->
+          <div class="project-film" data-film="design-system-film">
+
+            <video
+              class="project-film__video"
+              poster="/assets/images/projects/design-system/film-poster.webp"
+              width="1920"
+              height="1080"
+              preload="none"
+              muted
+              loop
+              playsinline
+              aria-label="Silent video about the project. This site grows one page at a time, and it's easy to end up with five greens, so I picked one. One green has nine shades, and every colour follows the same rule. White text on green was hard to read at 1.43 to 1, so buttons use black text at 12.65 to 1. Sora is for headings and DM Sans for the rest, and sizes change on their own between desktop and mobile. Rounder means you can click it. New pages start with parts, and dark mode is one switch. 47 colours, 10 text styles, 2 typefaces."
+            ></video>
+
+            <button type="button" class="project-film__toggle" aria-label="Play video">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="project-film__play" d="M8 5l11 7-11 7z"/>
+                <path class="project-film__pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>
+              </svg>
+            </button>
+
+          </div>
+
         </div>
-        <div class="ds-board__tile ds-board__tile--tags">
-          <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
-          <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>UI Design</span>
-        </div>
-        <div class="ds-board__tile ds-board__tile--tabs">
-          <div class="project-tabs"><span class="project-tabs__tab" aria-selected="true">Case study</span><span class="project-tabs__tab">Prototype</span></div>
-        </div>
-        <div class="ds-board__tile ds-board__tile--buttons">
-          <span class="button">Let's Talk</span>
-          <span class="contact-submit">Submit</span>
-        </div>
-        <div class="ds-board__tile ds-board__tile--card insight-card insight-card--orange">
-          <span class="insight-card__label">Insight card</span>
-          <p class="ds-board__card-title">One system, many pages</p>
-        </div>
-      </div>
+
+      </section>
 
       <section class="project-details" aria-label="Project details">
         <div class="project-details__item"><h3>Role</h3><p>Product Designer</p></div>

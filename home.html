@@ -158,20 +158,21 @@ permalink: /home.html
 
   <!-- FULL WIDTH -->
     <a href="/projects/design-system/" class="project-card project-card--five">
-     <picture>
-    <!-- Mobile image (500px and below) -->
-    <source
-      media="(max-width: 600px)"
-      srcset="/assets/images/design-system_mobile.webp"
-    >
-
-    <!-- Desktop image -->
-    <img
-      src="/assets/images/design-system.webp" loading="lazy" fetchpriority="low" decoding="async"
-      alt="Design system preview showing type, colours and components"
-      class="project-image"
-    >
-  </picture>
+      <!-- Loop of the design system; js/smart-video.js plays it on screen, square on phones -->
+      <video
+        class="project-image"
+        data-poster="/assets/images/design-system-card.webp"
+        data-poster-mobile="/assets/images/design-system-card-square.webp"
+        width="2200"
+        height="1000"
+        preload="none"
+        muted
+        loop
+        playsinline
+        data-card-video="design-system-card"
+        data-card-video-mobile="design-system-card-square"
+        aria-label="The design system on a screen. The colours, the typeface, the buttons and the theme switch lift off, float, and settle back"
+      ></video>
 
       <span class="project-view-cursor" aria-hidden="true">
         <span class="cursor-text">View</span>
