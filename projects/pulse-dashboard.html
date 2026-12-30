@@ -20,24 +20,24 @@
   <div data-include="/components/nav.html"></div>
   <main>
     <div class="project">
-      <section class="project-hero">
-        <div class="project-hero__header">
-          <div class="project-hero__meta">
-            <time class="project-hero__date" datetime="2026">2026</time>
-            <div class="project-hero__tags">
-              <span class="project-tag project-tag--case-study"><span class="project-tag__dot"></span>Case Study</span>
-              <span class="project-tag project-tag--ui"><span class="project-tag__dot"></span>Dashboard Design</span>
-            </div>
-          </div>
-          <div class="project-hero__intro">
-            <h1 class="project-hero__title">Pulse Dashboard</h1>
-            <p class="project-hero__subtitle">Team performance, pending work and project progress in one place</p>
-          </div>
-        </div>
+      <section class="project-hero project-hero--intro">
+        <h1 class="project-intro__title">Pulse <span>[Dashboard]</span></h1>
 
-        <div class="project-tabs" role="tablist" aria-label="Project views">
-          <button type="button" class="project-tabs__tab" role="tab" id="tab-case-study" aria-controls="panel-case-study" aria-selected="true">Case study</button>
-          <button type="button" class="project-tabs__tab" role="tab" id="tab-prototype" aria-controls="panel-prototype" aria-selected="false" tabindex="-1">Live prototype</button>
+        <div class="project-intro__row">
+          <div>
+            <p class="project-intro__lead">
+              Checking on a team took too many pages.
+              So I put the answers on one screen.
+            </p>
+            <p class="project-intro__meta">
+              UX Design case study, <time datetime="2026">2026</time>
+            </p>
+          </div>
+
+          <div class="project-tabs" role="tablist" aria-label="Project views">
+            <button type="button" class="project-tabs__tab" role="tab" id="tab-case-study" aria-controls="panel-case-study" aria-selected="true">Case study</button>
+            <button type="button" class="project-tabs__tab" role="tab" id="tab-prototype" aria-controls="panel-prototype" aria-selected="false" tabindex="-1">Live prototype</button>
+          </div>
         </div>
       </section>
 
@@ -64,171 +64,112 @@
         <section class="section-block">
           <h2 class="section-block__title">The problem</h2>
           <div class="section-block__content">
-            <p>Help users understand team performance, identify pending tasks and track project progress <strong>without having to navigate through multiple pages.</strong></p>
+            <p>Three people look at the same work and need different answers from it. Getting them meant digging through several pages.</p>
           </div>
           <ul class="insight-grid insight-grid--three">
-            <li class="insight-card insight-card--green"><h3>How is the team doing?</h3><p>Understand performance at a glance.</p></li>
-            <li class="insight-card insight-card--orange"><h3>What is still pending?</h3><p>Find open, overdue and blocked tasks.</p></li>
-            <li class="insight-card insight-card--blue"><h3>Are projects on track?</h3><p>Follow progress before deadlines slip.</p></li>
+            <li class="insight-card insight-card--green"><span class="insight-card__label">Team Lead</span><h3>Arjun</h3><p>Who has too much work, and what is overdue?</p></li>
+            <li class="insight-card insight-card--blue"><span class="insight-card__label">Project Manager</span><h3>Priya</h3><p>Which projects will slip, and why?</p></li>
+            <li class="insight-card insight-card--orange"><span class="insight-card__label">Business Owner</span><h3>Rahul</h3><p>Is the business moving in the right direction?</p></li>
           </ul>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-block__title">Three people, three altitudes</h2>
-          <div class="section-block__content">
-            <p>I built a persona for each type of user. They look at the same work, but from very different heights.</p>
-          </div>
-          <ul class="insight-grid insight-grid--three">
-            <li class="insight-card insight-card--green">
-              <span class="insight-card__label">Team Lead</span>
-              <h3>Arjun Menon</h3>
-              <blockquote>“I want to know what's happening with my team without having to check everyone's individual task boards.”</blockquote>
-              <p><strong>Struggles with:</strong> pending tasks buried in long lists and uneven workloads.</p>
-            </li>
-            <li class="insight-card insight-card--blue">
-              <span class="insight-card__label">Project Manager</span>
-              <h3>Priya Nair</h3>
-              <blockquote>“I need to identify project risks early and understand exactly where things stand before deadlines become a problem.”</blockquote>
-              <p><strong>Struggles with:</strong> scattered information and constant status follow-ups.</p>
-            </li>
-            <li class="insight-card insight-card--orange">
-              <span class="insight-card__label">Business Owner</span>
-              <h3>Rahul Varma</h3>
-              <blockquote>“I don't need to know every task. I need to know whether the business is moving in the right direction.”</blockquote>
-              <p><strong>Struggles with:</strong> outdated reports and too much operational detail.</p>
-            </li>
-          </ul>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-block__title">Finding the common ground</h2>
-          <div class="section-block__content">
-            <p>I listed every job each persona needs to get done, then compared the three lists. The wording differed, but the same needs kept coming back. These became the backbone of the dashboard.</p>
-          </div>
-          <div class="research-table" role="region" aria-label="Shared needs across the three personas" tabindex="0">
-            <table>
-              <thead>
-                <tr><th scope="col">Shared need</th><th scope="col">Team Lead</th><th scope="col">Project Manager</th><th scope="col">Business Owner</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Spot trouble early</th><td>Overdue and blocked tasks</td><td>Delayed tasks and risks</td><td>Critical alerts and potential delays</td></tr>
-                <tr><th scope="row">Track progress</th><td>Daily and weekly progress</td><td>Milestones and completion %</td><td>Major project progress</td></tr>
-                <tr><th scope="row">Judge performance</th><td>Individuals and the team</td><td>Teams on assigned projects</td><td>Departments and the organization</td></tr>
-                <tr><th scope="row">Balance the work</th><td>Workload and support needed</td><td>Resource coordination</td><td>Resource allocation</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section class="section-block">
-          <h2 class="section-block__title">Structuring the product</h2>
-          <div class="section-block__content">
-            <p>I grouped all those jobs into seven sections and decided who can reach each one. Everyone shares one structure, so nobody has to learn a different product.</p>
-          </div>
-          <ol class="insight-grid insight-grid--two">
-            <li class="insight-card"><h3>Dashboard &amp; Performance</h3><p>Role-specific overview of projects, tasks and updates.</p><span class="insight-card__access">Owner · Project Manager · Team Lead</span></li>
-            <li class="insight-card"><h3>Project Management</h3><p>Assignments, milestones, timelines, dependencies and health.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (assigned)</span></li>
-            <li class="insight-card"><h3>Task Management</h3><p>Assignment, priorities, status, pending and overdue work.</p><span class="insight-card__access">Owner · Project Manager · Team Lead · Team Member</span></li>
-            <li class="insight-card"><h3>Team &amp; Resources</h3><p>Team performance, workload, departments and allocation.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (scoped)</span></li>
-            <li class="insight-card"><h3>Reports &amp; Analytics</h3><p>Performance, productivity trends, KPIs and insights.</p><span class="insight-card__access">Owner · Project Manager · Team Lead (scoped)</span></li>
-            <li class="insight-card"><h3>Notifications &amp; Communication</h3><p>Critical alerts, delays, risks and activity updates.</p><span class="insight-card__access">All roles</span></li>
-            <li class="insight-card"><h3>Organization &amp; Access</h3><p>Departments, user accounts, roles and permissions.</p><span class="insight-card__access">Owner · Admin</span></li>
-          </ol>
-
-          <div class="section-block__content">
-            <p>Within those sections, each role has its own focus. This told me what deserves space on screen and what can stay one click away.</p>
-          </div>
-          <dl class="focus-list">
-            <div><dt>Business Owner</dt><dd>Organizational health, business performance, project status and department productivity.</dd></div>
-            <div><dt>Project Manager</dt><dd>Project progress, deadlines, milestones, task status and project risks.</dd></div>
-            <div><dt>Team Lead</dt><dd>Team performance, task completion, pending work, workload and individual productivity.</dd></div>
-          </dl>
         </section>
 
         <section class="section-block decision">
           <h2 class="section-block__title">Design decisions</h2>
-          <div class="section-block__content">
-            <p>Every major choice on screen traces back to a need or a pain point from the research.</p>
-          </div>
 
           <article class="decision__item">
-            <h3>1. Four numbers answer “how are we doing?”</h3>
-            <p><strong>Need:</strong> Rahul wants direction, not detail.</p>
-            <p><strong>Decision:</strong> The overview opens with productivity, active projects, on-time delivery and employees. Each number carries context, such as a target or last month's change, and each card opens the page behind it.</p>
+            <h3>1. Problems come before charts</h3>
+            <p><strong>Need:</strong> Priya can’t tell which projects need her first.</p>
+            <p><strong>Decision:</strong> Four key numbers open the page, and the projects in trouble sit right under them. Each one shows its status, its owner and why it is stuck.</p>
             <figure class="decision__figure">
-              <img src="/assets/images/projects/pulse/metrics.webp" decoding="async" width="2004" height="552" alt="Four summary cards for productivity, active projects, on-time delivery and employees" loading="lazy">
+              <img src="/assets/images/projects/pulse/attention.webp" decoding="async" width="2004" height="429" alt="Needs attention panel showing a delayed project and an at-risk project with reasons" loading="lazy">
             </figure>
           </article>
 
           <article class="decision__item">
-            <h3>2. Problems come before charts</h3>
-            <p><strong>Need:</strong> Priya struggles to tell which projects need immediate attention.</p>
-            <p><strong>Decision:</strong> “Needs attention” sits directly under the numbers. It surfaces the most urgent projects with their status, owner, overdue tasks and the reason they are stuck, so nobody has to ask for an update first.</p>
-            <figure class="decision__figure">
-              <img src="/assets/images/projects/pulse/attention.webp" decoding="async" width="2004" height="560" alt="Needs attention panel showing a delayed project and an at-risk project with reasons" loading="lazy">
-            </figure>
-          </article>
-
-          <article class="decision__item">
-            <h3>3. Progress is compared with the plan</h3>
+            <h3>2. Progress is compared with the plan</h3>
             <p><strong>Need:</strong> “45% complete” does not say whether a project is late.</p>
-            <p><strong>Decision:</strong> The project list shows actual against expected progress, then health, overdue tasks and a next step. The rules behind On track, At risk and Delayed are explained inside the product.</p>
+            <p><strong>Decision:</strong> Actual progress sits next to planned progress, followed by overdue tasks and a next step.</p>
             <figure class="decision__figure">
-              <img src="/assets/images/projects/pulse/projects.webp" decoding="async" width="2004" height="672" alt="Project table comparing actual and expected progress with health and next step" loading="lazy">
+              <img src="/assets/images/projects/pulse/projects.webp" decoding="async" width="2004" height="810" alt="Project table comparing actual and planned progress with status and next step" loading="lazy">
             </figure>
           </article>
 
           <article class="decision__item">
-            <h3>4. Departments are compared side by side</h3>
-            <p><strong>Need:</strong> Rahul finds it difficult to compare department performance.</p>
-            <p><strong>Decision:</strong> Every department card follows the same layout: productivity, overdue tasks, capacity used, a plain-language summary and a link to act on it.</p>
+            <h3>3. Overload comes with a fix</h3>
+            <p><strong>Need:</strong> Arjun can’t see who has too much work until it is late.</p>
+            <p><strong>Decision:</strong> Full teams turn orange, and “Reassign work” sits beside the people who are free. Pick a task and a person, and you see what happens to both teams before you confirm.</p>
             <figure class="decision__figure">
-              <img src="/assets/images/projects/pulse/departments.webp" decoding="async" width="2004" height="1023" alt="Four department cards with productivity, overdue tasks and capacity used" loading="lazy">
+              <img src="/assets/images/projects/pulse/workload.webp" decoding="async" width="2004" height="626" alt="Capacity by department beside the people available for work and a reassign work button" loading="lazy">
+            </figure>
+            <figure class="decision__figure">
+              <img src="/assets/images/projects/pulse/reassign.webp" decoding="async" width="2004" height="1236" alt="Reassign work window moving a task from Development to Karan Patel in Sales, with Development dropping from 94% to 90%" loading="lazy">
             </figure>
           </article>
 
           <article class="decision__item">
-            <h3>5. Overload is visible, with a way to fix it</h3>
-            <p><strong>Need:</strong> Arjun cannot quickly identify workload imbalances.</p>
-            <p><strong>Decision:</strong> Capacity is charted by department, the stretched teams are called out in words, and “Reassign work” sits right beside the warning.</p>
-            <figure class="decision__figure">
-              <img src="/assets/images/projects/pulse/workload.webp" decoding="async" width="1458" height="822" alt="Capacity utilization by department with a warning and a reassign work action" loading="lazy">
-            </figure>
-          </article>
-
-          <article class="decision__item">
-            <h3>6. One product, a view for each role</h3>
-            <p><strong>Need:</strong> Too much operational detail slows an owner down, while a team lead depends on it.</p>
-            <p><strong>Decision:</strong> The navigation adapts to the role. In the prototype, open the profile menu and change “View as”.</p>
-            <div class="research-table" role="region" aria-label="Pages available to each role in the prototype" tabindex="0">
-              <table>
-                <thead><tr><th scope="col">Role</th><th scope="col">Pages in the prototype</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Owner</th><td>Overview, Projects, Tasks, Departments, Workforce, Reports</td></tr>
-                  <tr><th scope="row">Project Manager</th><td>Overview, Projects, Tasks, Reports</td></tr>
-                  <tr><th scope="row">Team Lead</th><td>Overview, Tasks, Departments, Workforce, Reports</td></tr>
-                  <tr><th scope="row">Team Member</th><td>Tasks</td></tr>
-                </tbody>
-              </table>
-            </div>
+            <h3>4. Only the pages you need</h3>
+            <p><strong>Need:</strong> Detail that helps a team lead slows an owner down.</p>
+            <p><strong>Decision:</strong> The menu changes with the role. An owner sees all six pages, and a team member sees only Tasks. In the prototype, open the profile menu and change “View as”.</p>
           </article>
         </section>
 
-        <section class="project-contributions">
-          <h2 class="project-contributions__title">Keeping it easy to read</h2>
-          <ul class="project-contributions__list">
-            <li><strong>Colour means status.</strong> Green is healthy and orange needs attention, always paired with a text label.</li>
-            <li><strong>One consistent system.</strong> Sora for headings, DM Sans for reading, and the same cards, chips and progress bars on every page.</li>
-            <li><strong>Definitions where they are needed.</strong> Health and productivity rules can be opened next to the numbers they explain.</li>
-            <li><strong>Works on smaller screens.</strong> The side navigation moves to the bottom and layouts stack into a single column.</li>
-          </ul>
+        <section class="section-block">
+          <h2 class="section-block__title">What I took out</h2>
+          <div class="section-block__content">
+            <p>My first version tried to say everything at once. Anything that didn't help someone decide what to do next had to go.</p>
+          </div>
+
+          <article class="decision__item">
+            <h3>Overview: only the numbers stayed</h3>
+            <p>Every number came with an icon, a tiny chart or a coloured shape. None of it told you anything new.</p>
+            <div class="compare">
+              <figure>
+                <figcaption>Before</figcaption>
+                <img src="/assets/images/projects/pulse/before-overview.webp" loading="lazy" decoding="async" width="1440" height="960" alt="First overview, with four decorated number cards and two boxed project warnings">
+              </figure>
+              <figure>
+                <figcaption>After</figcaption>
+                <img src="/assets/images/projects/pulse/after-overview.webp" loading="lazy" decoding="async" width="1440" height="960" alt="Current overview, with one plain strip of numbers and a simple list of projects that need attention">
+              </figure>
+            </div>
+          </article>
+
+          <article class="decision__item">
+            <h3>Projects: one way to filter</h3>
+            <p>There were three ways to filter by status. Now there is one, and the project list starts higher up the page.</p>
+            <div class="compare">
+              <figure>
+                <figcaption>Before</figcaption>
+                <img src="/assets/images/projects/pulse/before-projects.webp" loading="lazy" decoding="async" width="1440" height="960" alt="First projects page, with two rows of filters above four cards and a crowded table">
+              </figure>
+              <figure>
+                <figcaption>After</figcaption>
+                <img src="/assets/images/projects/pulse/after-projects.webp" loading="lazy" decoding="async" width="1440" height="960" alt="Current projects page, with a search box and two filters above a simple table">
+              </figure>
+            </div>
+          </article>
+
+          <article class="decision__item">
+            <h3>Departments: one table, not four cards</h3>
+            <p>Comparing teams meant reading back and forth between cards. Now the same number sits in the same column.</p>
+            <div class="compare">
+              <figure>
+                <figcaption>Before</figcaption>
+                <img src="/assets/images/projects/pulse/before-departments.webp" loading="lazy" decoding="async" width="1440" height="960" alt="First departments page, with four separate department cards">
+              </figure>
+              <figure>
+                <figcaption>After</figcaption>
+                <img src="/assets/images/projects/pulse/after-departments.webp" loading="lazy" decoding="async" width="1440" height="960" alt="Current departments page, with all four departments in one table">
+              </figure>
+            </div>
+          </article>
         </section>
 
         <section class="project-payoff">
           <h2 class="project-payoff__title">The outcome</h2>
           <div class="project-payoff__content">
-            <p>Pulse starts each person with the answer they came for: how things are going, what needs attention, and where to act next. The detail is still there, one step deeper.</p>
-            <p>The prototype runs on sample data, and some areas, such as settings and access management, are still to be designed. The next step is to put it in front of team leads, project managers and owners and learn what they reach for first.</p>
+            <p>Pulse opens with how things are going, what needs attention and where to act. The detail is one step deeper.</p>
+            <p>It still runs on sample data. Next, I want to watch real team leads, project managers and owners use it, and see where they get stuck.</p>
           </div>
           <button type="button" class="button project-cta" data-open-tab="tab-prototype">Try the prototype</button>
         </section>
@@ -248,6 +189,7 @@
             <li>Open a project under <strong>Needs attention</strong>.</li>
             <li>Go to <strong>Projects</strong>, filter by status, or switch between List, Board and Timeline.</li>
             <li>Tick off a task, or add a new one under <strong>Tasks</strong>.</li>
+            <li>Go to <strong>Workforce</strong> and choose <strong>Reassign work</strong> to take work off a full team.</li>
             <li>Click the profile name and change <strong>View as</strong> to see another role.</li>
           </ul>
         </section>

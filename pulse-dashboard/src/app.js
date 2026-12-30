@@ -44,11 +44,27 @@ let activeRole = "Owner";
 const overviewPeriod = document.getElementById("overview-period");
 if (overviewPeriod) overviewPeriod.textContent = new Intl.DateTimeFormat("en", { month: "long", day: "numeric", year: "numeric" }).format(new Date());
 
-function showToast(message) {
+// Sample dates sit relative to today, so the prototype never goes stale.
+const DAY = 86400000;
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const dayFromToday = (offset) => { const date = new Date(today); date.setDate(date.getDate() + offset); return date; };
+const shortDate = (date) => date.toLocaleDateString("en", { month: "short", day: "numeric" });
+const daysUntil = (date) => Math.round((date - today) / DAY);
+const plural = (count, noun) => `${count} ${noun}${count === 1 ? "" : "s"}`;
+function relativeDay(days) {
+  if (days < 0) return `${plural(-days, "day")} overdue`;
+  return days === 0 ? "Today" : days === 1 ? "Tomorrow" : `In ${days} days`;
+}
+
+function showToast(message, undo) {
   toast.textContent = message;
+  if (undo) {
+    const button = document.createElement("button"); button.type = "button"; button.textContent = "Undo";
+    button.addEventListener("click", () => { undo(); showToast("Undone"); }); toast.append(button);
+  }
   toast.classList.add("visible");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2500);
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), undo ? 8000 : 2500);
 }
 
 navItems.forEach((button) => button.addEventListener("click", () => {
@@ -102,15 +118,14 @@ document.getElementById("profile-button").addEventListener("click", () => {
     showToast(`Previewing ${role} workspace`);
   });
 });
-document.getElementById("view-milestones").addEventListener("click", () => showToast("Showing the next three milestones"));
 document.querySelector(".settings-button").addEventListener("click", () => showToast("Settings are coming soon"));
 
 const projectRows = document.getElementById("project-rows");
 const searchInput = document.getElementById("project-search");
 const departmentFilter = document.getElementById("department-filter");
 const statusFilter = document.getElementById("status-filter");
-let healthFilter = "all";
-let mineOnly = false;
+const TOTAL_PROJECTS = 50;
+const SAMPLE_ROWS = projectRows.rows.length;
 function filterProjects() {
   const query = searchInput.value.trim().toLowerCase();
   const department = departmentFilter.value;
@@ -119,254 +134,194 @@ function filterProjects() {
   [...projectRows.rows].forEach((row) => {
     const matchesQuery = row.textContent.toLowerCase().includes(query);
     const matchesDepartment = department === "all" || row.dataset.department === department;
-    const matchesStatus = status === "all" || row.dataset.status === status;
-    const matchesHealth = healthFilter === "all" || (healthFilter === "attention" ? ["risk", "delayed"].includes(row.dataset.health) : row.dataset.health === healthFilter);
-    const matchesMine = !mineOnly || row.cells[2].textContent.toLowerCase().includes("rahul");
-    row.hidden = !(matchesQuery && matchesDepartment && matchesStatus && matchesHealth && matchesMine);
+    const matchesStatus = status === "all" || (status === "attention" ? ["At risk", "Delayed"].includes(row.dataset.status) : row.dataset.status === status);
+    row.hidden = !(matchesQuery && matchesDepartment && matchesStatus);
     if (!row.hidden) visible += 1;
   });
   document.getElementById("empty-state").hidden = visible > 0;
-  const count = document.getElementById("project-result-count");
-  if (count) count.textContent = `Showing ${visible} of ${projectRows.rows.length} project examples`;
-  if (typeof renderProjectViews === "function") renderProjectViews();
+  document.querySelector(".project-table").hidden = visible === 0 || document.querySelector("[data-project-view].active").dataset.projectView !== "list";
+  document.getElementById("project-result-count").textContent = visible ? `Showing ${visible} of ${TOTAL_PROJECTS + projectRows.rows.length - SAMPLE_ROWS} projects` : "";
+  document.querySelectorAll(".health-filter").forEach((item) => { const selected = item.dataset.health === status; item.classList.toggle("selected", selected); item.setAttribute("aria-pressed", String(selected)); });
+  renderProjectViews();
+}
+function showProjects({ query = "", department = "all", status = "all" } = {}) {
+  navItems.find((item) => item.dataset.page === "projects").click();
+  searchInput.value = query; departmentFilter.value = department; statusFilter.value = status;
+  filterProjects();
 }
 searchInput.addEventListener("input", filterProjects);
 departmentFilter.addEventListener("change", filterProjects);
-statusFilter.addEventListener("change", () => { healthFilter = "all"; document.querySelectorAll(".health-filter").forEach((item) => { item.classList.remove("selected"); item.setAttribute("aria-pressed", "false"); }); filterProjects(); });
+statusFilter.addEventListener("change", filterProjects);
+document.querySelectorAll(".health-filter").forEach((button) => button.addEventListener("click", () => {
+  statusFilter.value = statusFilter.value === button.dataset.health ? "all" : button.dataset.health;
+  filterProjects();
+}));
 
 const projectDepartmentOptions = ["Design", "Development", "Marketing", "Sales"];
 const projectDepartmentSelect = document.querySelector('#project-form select[name="department"]');
 projectDepartmentSelect.replaceChildren(...projectDepartmentOptions.map((department) => new Option(department, department)));
-projectRows.querySelectorAll("tr").forEach((row) => {
-  const projectName = row.cells[0].querySelector("b").textContent;
-  if (projectName === "CRM Platform" || projectName === "Mobile Application") {
-    row.dataset.department = "Development";
-    row.cells[1].textContent = "Development";
-  }
-});
 
 const projectContext = {
-  "Website Redesign": { expected: "Expected 72% · 6 pp ahead", overdue: "0 overdue tasks · Review next milestone", deadlineDate: "Nov 30", updated: "Nov 16" },
-  "CRM Platform": { expected: "Expected 55% · 10 pp behind", overdue: "4 overdue tasks · Review sprint scope", deadlineDate: "Dec 15", updated: "Nov 15" },
-  "Mobile Application": { expected: "Expected 50% · 18 pp behind", overdue: "8 overdue tasks · Replan milestone", deadlineDate: "Dec 10", updated: "Nov 16" },
-  "Marketing Automation": { expected: "Expected 100% · On plan", overdue: "0 overdue tasks · Archived", deadlineDate: "Nov 05", updated: "Nov 06" },
+  "Website Redesign": { planned: 72, overdue: 0, next: "Review next milestone", due: 14 },
+  "CRM Platform": { planned: 55, overdue: 4, next: "Review sprint scope", due: 29 },
+  "Mobile Application": { planned: 50, overdue: 8, next: "Replan milestone", due: 24 },
+  "Marketing Automation": { planned: 100, overdue: 0, next: "", due: -11 },
 };
-const projectHeaders = projectRows.closest("table").tHead.rows[0].cells;
-["Project Owner", "Actual / expected", "Health / next step", "Deadline / updated"].forEach((label, index) => { projectHeaders[index + 2].textContent = label; });
-[...projectRows.rows].forEach((row) => {
-  ["Project Owner", "Actual / expected", "Health / next step", "Deadline / updated"].forEach((label, index) => { row.cells[index + 2].dataset.label = label; });
-  const name = row.cells[0].querySelector("b").textContent;
-  const context = projectContext[name];
-  if (!context) return;
-  const addDetail = (cell, content) => { const node = document.createElement("small"); node.className = "table-subtext"; node.textContent = content; cell.append(node); };
-  const progressText = row.cells[3].querySelector(".progress-value");
-  const actual = Number.parseInt(progressText.textContent, 10);
-  addDetail(row.cells[3], context.expected); addDetail(row.cells[4], context.overdue);
-  const deadlineDate = new Date(`${context.deadlineDate}, ${new Date().getFullYear()} 23:59:59`);
-  const daysRemaining = Math.ceil((deadlineDate - new Date()) / 86400000);
-  const deadlineCopy = daysRemaining < 0 ? `Delivered · Updated ${context.updated}` : `${daysRemaining} days left · Updated ${context.updated}`;
-  addDetail(row.cells[5], deadlineCopy);
-  const deadlineNode = row.cells[5].querySelector(".deadline");
-  deadlineNode.title = `${context.deadlineDate}, ${new Date().getFullYear()}`;
-  const calendarIcon = deadlineNode.querySelector("svg"); const relativeLabel = document.createElement("span");
-  relativeLabel.textContent = daysRemaining < 0 ? actual === 100 ? "Delivered" : `${Math.abs(daysRemaining)} days overdue` : daysRemaining === 0 ? "Due today" : daysRemaining === 1 ? "Tomorrow" : `In ${daysRemaining} days`;
-  deadlineNode.replaceChildren(calendarIcon, relativeLabel);
-  row.cells[5].querySelector(".table-subtext").textContent = `Due ${context.deadlineDate}, ${new Date().getFullYear()} · Updated ${context.updated}`;
-  const expected = Number.parseInt(context.expected.match(/Expected (\d+)/)?.[1] || actual, 10);
-  const overdueCount = Number.parseInt(context.overdue.match(/(\d+)/)?.[1] || "0", 10);
-  const completed = row.dataset.status === "Completed";
-  const deadlineMissed = daysRemaining < 0 && actual < 100;
-  row.dataset.health = completed || (actual >= expected && overdueCount === 0) ? "healthy" : (expected - actual > 15 || overdueCount > 5 || deadlineMissed) ? "delayed" : "risk";
-  if (!completed) {
-    row.dataset.status = row.dataset.health === "healthy" ? "On track" : row.dataset.health === "delayed" ? "Delayed" : "At risk";
-    const chip = row.cells[4].querySelector(".status-chip");
-    chip.className = `status-chip ${row.dataset.health === "healthy" ? "status-green" : row.dataset.health === "delayed" ? "status-delayed" : "status-orange"}`;
-    chip.lastChild.textContent = row.dataset.status;
-  }
-  const statusIcon = row.cells[4].querySelector(".status-chip i"); statusIcon.textContent = row.dataset.health === "healthy" ? "✓" : row.dataset.health === "risk" ? "!" : "×"; statusIcon.setAttribute("aria-hidden", "true");
-});
+const statusClass = (status) => `status-chip ${({ "At risk": "is-risk", Delayed: "is-delayed", Completed: "is-done", "Needs baseline": "is-neutral" })[status] || ""}`.trim();
+const addDetail = (cell, content) => { const node = document.createElement("small"); node.className = "table-subtext"; node.textContent = content; cell.append(node); };
+function setDeadline(row, date) {
+  const cell = row.cells[5];
+  row.dataset.deadline = date ? String(date.getTime()) : "";
+  cell.querySelector(".deadline").textContent = date ? shortDate(date) : "Not set";
+  if (date) addDetail(cell, row.dataset.status === "Completed" ? "Delivered" : relativeDay(daysUntil(date)));
+}
 const drawer = document.getElementById("project-drawer");
 function openProjectDrawer(row) {
   const name = row.cells[0].querySelector("b").textContent;
-  const context = projectContext[name] || { expected: "Baseline not set", overdue: "No risk data yet" };
-  const owner = row.cells[2].textContent.trim();
-  const progress = row.cells[3].querySelector(".progress-value")?.textContent || "0%";
+  const context = projectContext[name];
   document.getElementById("project-drawer-title").textContent = name;
-  const content = document.getElementById("project-drawer-content"); content.replaceChildren();
+  const list = document.createElement("dl");
   const details = [
-    ["Health", row.dataset.status], ["Owner", owner], ["Actual progress", progress], ["Schedule baseline", context.expected], ["Task risk", context.overdue],
+    ["Status", row.dataset.status],
+    ["Owner", row.cells[2].textContent.trim()],
+    ["Department", row.dataset.department],
+    ["Progress", `${row.cells[3].querySelector(".progress-value").textContent}${context ? `, ${context.planned}% planned` : ""}`],
+    ["Overdue tasks", context ? String(context.overdue) : "None yet"],
+    ["Deadline", row.cells[5].querySelector(".deadline").textContent],
   ];
-  details.forEach(([label, value]) => { const item = document.createElement("p"); const key = document.createElement("b"); key.textContent = `${label}: `; item.append(key, document.createTextNode(value)); content.append(item); });
-  const timeline = document.createElement("div"); timeline.className = "drawer-timeline"; timeline.innerHTML = `<b>Timeline & risks</b><p>Current schedule variance and overdue tasks determine project health.</p><p>${context.overdue}</p><b>Next action</b><p>${context.overdue.split("·").at(-1).trim()}</p>`; content.append(timeline);
+  if (context?.next) details.push(["Next step", context.next]);
+  details.forEach(([label, value]) => { const key = document.createElement("dt"); const node = document.createElement("dd"); key.textContent = label; node.textContent = value; list.append(key, node); });
+  document.getElementById("project-drawer-content").replaceChildren(list);
   drawer.showModal();
 }
 document.querySelectorAll("[data-close-drawer]").forEach((button) => button.addEventListener("click", () => drawer.close()));
-[...projectRows.rows].forEach((row) => {
+function makeRowOpenable(row) {
   row.tabIndex = 0; row.setAttribute("aria-label", `Open ${row.cells[0].querySelector("b").textContent} details`);
-  const symbol = row.cells[0].querySelector(".project-symbol"); symbol.classList.add("project-initial"); symbol.textContent = row.cells[0].querySelector("b").textContent.trim().charAt(0);
-  const select = document.createElement("input"); select.type = "checkbox"; select.className = "project-select-checkbox"; select.setAttribute("aria-label", `Select ${row.cells[0].querySelector("b").textContent}`); select.addEventListener("change", updateBulkActions); row.cells[0].prepend(select);
-  const menu = document.createElement("details"); menu.className = "row-menu"; menu.innerHTML = `<summary aria-label="Project actions">⋯</summary><button type="button" data-menu-open>Open details</button><button type="button" data-menu-copy>Copy project name</button>`;
-  menu.querySelector("[data-menu-open]").addEventListener("click", () => openProjectDrawer(row));
-  menu.querySelector("[data-menu-copy]").addEventListener("click", async () => { await navigator.clipboard?.writeText(row.cells[0].querySelector("b").textContent); showToast("Project name copied"); menu.open = false; });
-  row.cells[5].append(menu);
-  row.addEventListener("click", (event) => { if (!event.target.closest("button,input,select,details,a")) openProjectDrawer(row); });
-  row.addEventListener("keydown", (event) => { if ((event.key === "Enter" || event.key === " ") && !event.target.closest("button,input,select,details,a")) { event.preventDefault(); openProjectDrawer(row); } });
+  row.addEventListener("click", () => openProjectDrawer(row));
+  row.addEventListener("keydown", (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openProjectDrawer(row); } });
+}
+[...projectRows.rows].forEach((row) => {
+  const context = projectContext[row.cells[0].querySelector("b").textContent];
+  const chip = row.cells[4].querySelector(".status-chip");
+  chip.className = statusClass(row.dataset.status);
+  if (row.dataset.status !== "Completed") {
+    addDetail(row.cells[3], `${context.planned}% planned`);
+    addDetail(row.cells[4], context.overdue ? `${context.overdue} overdue. ${context.next}` : context.next);
+  }
+  setDeadline(row, dayFromToday(context.due));
+  makeRowOpenable(row);
 });
 document.querySelectorAll(".project-table thead th").forEach((header, index) => {
   const label = header.textContent; const sort = document.createElement("button"); sort.type = "button"; sort.className = "sort-trigger"; sort.textContent = label; sort.setAttribute("aria-label", `Sort projects by ${label}`); header.replaceChildren(sort);
+  const value = (row) => index === 3 ? Number.parseInt(row.cells[3].querySelector(".progress-value").textContent, 10) : index === 5 ? Number(row.dataset.deadline) : row.cells[index].textContent.trim().toLowerCase();
   sort.addEventListener("click", () => {
-    const rows = [...projectRows.rows]; const ascending = sort.dataset.direction !== "asc"; sort.dataset.direction = ascending ? "asc" : "desc";
-    rows.sort((a, b) => {
-      let left = a.cells[index].textContent.trim().toLowerCase(); let right = b.cells[index].textContent.trim().toLowerCase();
-      if (index === 3) { left = Number.parseInt(a.cells[index].querySelector(".progress-value")?.textContent || "0", 10); right = Number.parseInt(b.cells[index].querySelector(".progress-value")?.textContent || "0", 10); }
-      return (left > right ? 1 : left < right ? -1 : 0) * (ascending ? 1 : -1);
-    }); rows.forEach((row) => projectRows.append(row));
+    const ascending = sort.dataset.direction !== "asc"; sort.dataset.direction = ascending ? "asc" : "desc";
+    [...projectRows.rows].sort((a, b) => (value(a) > value(b) ? 1 : value(a) < value(b) ? -1 : 0) * (ascending ? 1 : -1)).forEach((row) => projectRows.append(row));
   });
 });
-function updateBulkActions() {
-  const selected = [...document.querySelectorAll(".project-select-checkbox:checked")];
-  document.getElementById("bulk-actions").hidden = selected.length === 0;
-  document.getElementById("selected-project-count").textContent = `${selected.length} selected`;
-}
-document.getElementById("select-all-projects").addEventListener("change", (event) => {
-  [...projectRows.rows].filter((row) => !row.hidden).forEach((row) => { row.querySelector(".project-select-checkbox").checked = event.target.checked; }); updateBulkActions();
-});
-document.getElementById("bulk-clear").addEventListener("click", () => { document.querySelectorAll(".project-select-checkbox").forEach((input) => { input.checked = false; }); updateBulkActions(); });
-document.getElementById("bulk-export").addEventListener("click", () => { const names = [...document.querySelectorAll(".project-select-checkbox:checked")].map((input) => input.closest("tr").cells[0].querySelector("b").textContent); showToast(`Prepared ${names.length} selected projects`); });
-document.querySelectorAll("[data-project-health]").forEach((button) => button.addEventListener("click", () => {
-  mineOnly = false; statusFilter.value = "all"; healthFilter = button.dataset.projectHealth;
-  document.querySelectorAll("[data-project-health]").forEach((item) => item.classList.toggle("active", item === button)); filterProjects();
-}));
-document.querySelector("[data-attention-view]").addEventListener("click", () => {
-  mineOnly = false; statusFilter.value = "all"; healthFilter = "attention";
-  document.querySelectorAll("[data-project-health]").forEach((item) => item.classList.toggle("active", item.dataset.projectHealth === "all"));
-  filterProjects();
-});
-document.getElementById("saved-project-view").addEventListener("change", (event) => {
-  mineOnly = event.target.value === "mine"; healthFilter = event.target.value === "attention" ? "attention" : "all"; statusFilter.value = "all";
-  document.querySelectorAll("[data-project-health]").forEach((item) => item.classList.toggle("active", item.dataset.projectHealth === healthFilter)); filterProjects();
-});
+document.querySelector("[data-attention-view]").addEventListener("click", () => showProjects({ status: "attention" }));
 document.querySelectorAll("[data-project-view]").forEach((button) => button.addEventListener("click", () => {
   const view = button.dataset.projectView; document.querySelectorAll("[data-project-view]").forEach((item) => item.classList.toggle("active", item === button));
-  document.querySelector(".project-table").hidden = view !== "list";
   document.getElementById("project-board").hidden = view !== "board";
   document.getElementById("project-timeline").hidden = view !== "timeline";
-  renderProjectViews();
+  filterProjects();
 }));
 function renderProjectViews() {
   const board = document.getElementById("project-board"); const timeline = document.getElementById("project-timeline");
   board.replaceChildren(); timeline.replaceChildren();
+  const visibleRows = [...projectRows.rows].filter((row) => !row.hidden);
+  const nameOf = (row) => row.cells[0].querySelector("b").textContent;
   ["Needs baseline", "On track", "At risk", "Delayed", "Completed"].forEach((status) => {
-    const matchingRows = [...projectRows.rows].filter((row) => row.dataset.status === status && !row.hidden);
+    const matchingRows = visibleRows.filter((row) => row.dataset.status === status);
     if (!matchingRows.length) return;
-    const column = document.createElement("section"); column.className = "project-board-column";
-    const heading = document.createElement("h3"); heading.textContent = status; column.append(heading);
+    const column = document.createElement("section"); column.className = "board-column";
+    const heading = document.createElement("h3"); heading.className = statusClass(status); heading.textContent = status; column.append(heading);
     matchingRows.forEach((row) => {
-      const name = row.cells[0].querySelector("b").textContent.trim();
-      const progress = row.cells[3].querySelector(".progress-value")?.textContent.trim() || "0%";
-      const card = document.createElement("button"); card.type = "button"; card.className = "board-project";
-      card.setAttribute("aria-label", `${name}, ${progress} complete, ${status}`);
-      const top = document.createElement("span"); top.className = "board-project-top";
-      const title = document.createElement("b"); title.textContent = name;
-      const badge = row.cells[4].querySelector(".status-chip").cloneNode(true);
-      badge.classList.add("board-project-status"); top.append(title, badge);
-      const track = document.createElement("span"); track.className = "board-project-track";
-      const fill = document.createElement("i"); fill.style.setProperty("--progress", progress); track.append(fill);
-      const meta = document.createElement("small"); meta.textContent = `${progress} complete · ${row.cells[1].textContent.trim()}`;
-      card.append(top, track, meta); card.addEventListener("click", () => openProjectDrawer(row)); column.append(card);
+      const card = document.createElement("button"); card.type = "button"; card.className = "board-card";
+      const title = document.createElement("b"); title.textContent = nameOf(row);
+      const meta = document.createElement("small"); meta.textContent = `${row.cells[3].querySelector(".progress-value").textContent} done · due ${row.cells[5].querySelector(".deadline").textContent}`;
+      card.append(title, meta); card.addEventListener("click", () => openProjectDrawer(row)); column.append(card);
     });
     board.append(column);
   });
-  if (!board.children.length) { const empty = document.createElement("p"); empty.className = "empty-state board-empty-state"; empty.textContent = "No projects match these filters."; board.append(empty); }
-  [...projectRows.rows].filter((row) => !row.hidden).sort((a, b) => a.cells[5].textContent.localeCompare(b.cells[5].textContent)).forEach((row) => { const item = document.createElement("button"); item.className = "timeline-project"; item.textContent = `${row.cells[5].querySelector(".deadline").textContent} · ${row.cells[0].querySelector("b").textContent} · ${row.dataset.status}`; item.addEventListener("click", () => openProjectDrawer(row)); timeline.append(item); });
-}
-document.querySelectorAll(".health-legend span").forEach((legend) => {
-  const button = document.createElement("button"); button.type = "button"; button.className = "health-filter"; button.innerHTML = legend.innerHTML;
-  const label = legend.textContent.toLowerCase(); button.dataset.health = label.includes("healthy") ? "healthy" : label.includes("at risk") ? "risk" : "delayed";
-  button.setAttribute("aria-pressed", "false");
-  legend.replaceWith(button);
-  button.addEventListener("click", () => {
-    healthFilter = healthFilter === button.dataset.health ? "all" : button.dataset.health;
-    document.querySelectorAll(".health-filter").forEach((item) => { const selected = item.dataset.health === healthFilter; item.classList.toggle("selected", selected); item.setAttribute("aria-pressed", String(selected)); });
-    statusFilter.value = healthFilter === "healthy" ? "all" : healthFilter === "risk" ? "At risk" : healthFilter === "delayed" ? "Delayed" : "all";
-    filterProjects();
+  visibleRows.sort((a, b) => Number(a.dataset.deadline) - Number(b.dataset.deadline)).forEach((row) => {
+    const item = document.createElement("button"); item.type = "button"; item.className = "timeline-project";
+    [["span", row.cells[5].querySelector(".deadline").textContent], ["b", nameOf(row)], ["span", row.dataset.status]].forEach(([tag, text], index) => { const node = document.createElement(tag); node.textContent = text; if (index === 2) node.className = statusClass(text); item.append(node); });
+    item.addEventListener("click", () => openProjectDrawer(row)); timeline.append(item);
   });
-});
+}
+filterProjects();
 
 const taskFilter = document.getElementById("task-filter");
-const taskStatusClasses = { "Up next": "status-green", "In progress": "status-blue", Blocked: "status-orange", Overdue: "status-orange", Complete: "status-pale" };
-function setTaskStatus(row, status) {
-  const chip = row.querySelector(".status-chip");
-  chip.className = `status-chip ${taskStatusClasses[status] || "status-green"}`;
-  chip.lastChild.textContent = status;
-  row.classList.toggle("task-done", status === "Complete");
+const taskRows = [...document.querySelectorAll(".task-row")];
+const taskStatus = (row) => row.querySelector(".task-state").value;
+function setTaskDone(row, done) {
+  row.classList.toggle("task-done", done);
+  row.querySelector(".task-check").setAttribute("aria-pressed", String(done));
 }
-if (taskFilter) {
-  let taskRows = [...document.querySelectorAll(".task-row")];
-  taskRows.forEach((row, index) => {
-    row.dataset.dueGroup = row.classList.contains("overdue-task") ? "overdue" : index === 0 ? "today" : "upcoming";
-    const due = row.querySelector(".task-due");
-    const priority = document.createElement("span"); priority.className = "task-priority"; priority.textContent = index === 1 ? "High" : index === 0 ? "Medium" : "Low"; due.after(priority);
-    const assignee = document.createElement("small"); assignee.className = "task-assignee"; assignee.textContent = ["Rahul", "Arjun Mehta", "Priya Shah", "Ananya Rao"][index]; row.dataset.assignee = assignee.textContent; priority.after(assignee);
-    const currentStatus = row.querySelector(".status-chip").textContent.trim();
-    const action = document.createElement("select"); action.className = "task-state"; action.setAttribute("aria-label", "Update task status");
-    [currentStatus, ...["Up next", "In progress", "Blocked", "Overdue", "Complete"].filter((status) => status !== currentStatus)].forEach((status) => action.add(new Option(status, status)));
-    action.value = currentStatus; row.append(action); setTaskStatus(row, currentStatus);
-    action.addEventListener("change", () => { setTaskStatus(row, action.value); showToast(`Task updated: ${action.value}`); renderTaskBoard(); });
+function setupTask(row, dueDate) {
+  const days = daysUntil(dueDate);
+  const due = row.querySelector(".task-due");
+  due.textContent = days < 0 ? `${plural(-days, "day")} overdue` : days === 0 ? "Today" : days === 1 ? "Tomorrow" : shortDate(dueDate);
+  row.dataset.dueGroup = days < 0 ? "overdue" : days === 0 ? "today" : "upcoming";
+  row.classList.toggle("overdue-task", days < 0);
+  const state = row.querySelector(".task-state");
+  state.addEventListener("change", () => { setTaskDone(row, state.value === "Complete"); renderTaskBoard(); });
+  row.querySelector(".task-check").addEventListener("click", () => {
+    state.value = state.value === "Complete" ? "Up next" : "Complete";
+    state.dispatchEvent(new Event("change"));
+    showToast(state.value === "Complete" ? "Task marked complete" : "Task reopened");
   });
-  window.applyTaskFilter = (employee = null) => {
-    taskRows.forEach((row) => {
-      const matchesAssignee = employee ? row.dataset.assignee === employee : taskFilter.value !== "my" || row.dataset.assignee === "Rahul";
-      const matchesDue = !["overdue", "today", "upcoming"].includes(taskFilter.value) || row.dataset.dueGroup === taskFilter.value;
-      row.hidden = !matchesAssignee || !matchesDue;
-    });
-    const empty = document.getElementById("task-empty"); if (empty) empty.hidden = taskRows.some((row) => !row.hidden);
-    renderTaskBoard();
-  };
-  window.addTaskToList = ({ name, project, due, priority: taskPriority, assignee }) => {
-    const row = document.createElement("div"); row.className = "task-row";
-    row.innerHTML = `<button class="task-check" aria-label="Mark task complete"></button><span><b></b><small></small></span><time class="task-due"></time><span class="task-priority"></span><small class="task-assignee"></small><span class="status-chip status-green"><i aria-hidden="true">✓</i>Up next</span><select class="task-state" aria-label="Update task status"><option>Up next</option><option>In progress</option><option>Blocked</option><option>Complete</option></select>`;
-    row.querySelector("span:nth-child(2) b").textContent = name; row.querySelector("span:nth-child(2) small").textContent = project;
-    const dueDate = new Date(`${due}T00:00:00`); const today = new Date(); today.setHours(0, 0, 0, 0); const diff = Math.round((dueDate - today) / 86400000);
-    row.dataset.dueGroup = diff < 0 ? "overdue" : diff === 0 ? "today" : "upcoming"; row.dataset.assignee = assignee; row.dataset.dueDate = due;
-    if (diff < 0) row.classList.add("overdue-task");
-    row.querySelector(".task-due").textContent = diff < 0 ? `${Math.abs(diff)} days overdue` : diff === 0 ? "Due today" : diff === 1 ? "Tomorrow" : `In ${diff} days`;
-    row.querySelector(".task-priority").textContent = taskPriority; row.querySelector(".task-assignee").textContent = assignee;
-    row.querySelector(".task-check").addEventListener("click", (event) => { row.classList.toggle("task-done"); event.currentTarget.setAttribute("aria-pressed", String(row.classList.contains("task-done"))); });
-    row.querySelector(".task-state").addEventListener("change", (event) => { setTaskStatus(row, event.target.value); renderTaskBoard(); });
-    document.getElementById("task-list").append(row); taskRows.push(row); taskFilter.value = "all"; window.applyTaskFilter();
-  };
-  taskFilter.addEventListener("change", () => window.applyTaskFilter()); window.applyTaskFilter();
 }
+taskRows.forEach((row) => setupTask(row, dayFromToday(Number(row.dataset.offset))));
+function applyTaskFilter(employee = null) {
+  const filter = taskFilter.value;
+  taskRows.forEach((row) => {
+    const matchesAssignee = employee ? row.dataset.assignee === employee : filter !== "my" || row.dataset.assignee === "Rahul";
+    const matchesDue = !["overdue", "today", "upcoming"].includes(filter) || row.dataset.dueGroup === filter;
+    row.hidden = !matchesAssignee || !matchesDue;
+  });
+  document.getElementById("task-empty").hidden = taskRows.some((row) => !row.hidden);
+  renderTaskBoard();
+}
+function addTaskToList({ name, project, due, priority, assignee }) {
+  const row = taskRows[0].cloneNode(true); row.className = "task-row"; row.dataset.assignee = assignee; ["team", "hours", "skill"].forEach((key) => delete row.dataset[key]);
+  row.querySelector(".task-name b").textContent = name; row.querySelector(".task-name small").textContent = project;
+  row.querySelector(".task-priority").textContent = priority; row.querySelector(".task-assignee").textContent = assignee;
+  row.querySelector(".task-check").setAttribute("aria-label", `Mark ${name} complete`);
+  const state = row.querySelector(".task-state"); state.setAttribute("aria-label", `Status of ${name}`); state.value = "Up next";
+  setTaskDone(row, false); setupTask(row, new Date(`${due}T00:00:00`));
+  document.getElementById("task-empty").before(row); taskRows.push(row); taskFilter.value = "all"; applyTaskFilter();
+}
+taskFilter.addEventListener("change", () => applyTaskFilter());
 function renderTaskBoard() {
-  const board = document.getElementById("task-board"); if (!board) return;
-  board.replaceChildren();
-  ["Up next", "In progress", "Blocked", "Complete", "Overdue"].forEach((status) => {
-    const column = document.createElement("section"); column.className = "task-board-column";
+  const board = document.getElementById("task-board"); board.replaceChildren();
+  ["Up next", "In progress", "Blocked", "Complete"].forEach((status) => {
+    const column = document.createElement("section"); column.className = "board-column";
     const heading = document.createElement("h3"); heading.textContent = status; column.append(heading);
-    const matchingRows = [...document.querySelectorAll(".task-row")].filter((row) => {
-      const currentStatus = row.querySelector(".status-chip").textContent.trim();
-      return !row.hidden && (currentStatus === status || (status === "Overdue" && currentStatus !== "Complete" && row.dataset.dueGroup === "overdue"));
-    });
+    const matchingRows = taskRows.filter((row) => !row.hidden && taskStatus(row) === status);
     matchingRows.forEach((row) => {
-      const card = document.createElement("article"); card.className = "task-board-card"; card.innerHTML = `<b></b><small></small><span></span><button type="button">Mark complete</button>`;
-      card.querySelector("b").textContent = row.querySelector("span:nth-child(2) b").textContent; card.querySelector("small").textContent = row.querySelector("span:nth-child(2) small").textContent; card.querySelector("span").textContent = `${row.querySelector(".task-priority")?.textContent || "Medium"} priority · ${row.dataset.assignee || "Rahul"}`;
-      const action = card.querySelector("button");
-      if (row.querySelector(".status-chip").textContent.trim() === "Complete") { action.textContent = "Completed"; action.disabled = true; card.classList.add("is-complete"); }
-      else action.addEventListener("click", () => { const state = row.querySelector(".task-state"); if (state) { state.value = "Complete"; state.dispatchEvent(new Event("change", { bubbles: true })); } row.querySelector(".task-check")?.click(); });
+      const card = document.createElement("article"); card.className = "board-card";
+      const title = document.createElement("b"); title.textContent = row.querySelector(".task-name b").textContent;
+      const meta = document.createElement("small"); meta.textContent = `${row.dataset.assignee} · ${row.querySelector(".task-due").textContent}`;
+      card.append(title, meta);
+      if (status !== "Complete") {
+        const action = document.createElement("button"); action.type = "button"; action.className = "text-button"; action.textContent = "Mark complete";
+        action.addEventListener("click", () => row.querySelector(".task-check").click()); card.append(action);
+      }
       column.append(card);
     });
-    if (!matchingRows.length) { const empty = document.createElement("p"); empty.className = "task-board-empty"; empty.textContent = "No tasks"; column.append(empty); }
+    if (!matchingRows.length) { const empty = document.createElement("p"); empty.className = "board-empty"; empty.textContent = "No tasks"; column.append(empty); }
     board.append(column);
   });
 }
+applyTaskFilter();
 document.querySelectorAll("[data-task-view]").forEach((button) => button.addEventListener("click", () => {
   const boardView = button.dataset.taskView === "board"; document.querySelectorAll("[data-task-view]").forEach((item) => item.classList.toggle("active", item === button));
-  document.getElementById("task-list").hidden = boardView; document.getElementById("task-board").hidden = !boardView; renderTaskBoard();
+  document.getElementById("task-list").hidden = boardView; document.getElementById("task-board").hidden = !boardView;
 }));
 document.querySelectorAll("[data-view-employee]").forEach((button) => button.addEventListener("click", () => {
-  taskFilter.value = "all";
-  window.applyTaskFilter?.(button.dataset.viewEmployee);
+  taskFilter.value = "all"; applyTaskFilter(button.dataset.viewEmployee);
 }));
 
 const departmentCards = [...document.querySelectorAll(".department-detail")];
@@ -375,154 +330,200 @@ function sortDepartmentCards(by = "productivity") {
   departmentCards.sort((a, b) => departmentMetrics[b.dataset.team][by === "headcount" ? "people" : by === "capacity" ? "capacity" : "score"] - departmentMetrics[a.dataset.team][by === "headcount" ? "people" : by === "capacity" ? "capacity" : "score"]).forEach((card) => card.parentElement.append(card));
 }
 document.getElementById("department-sort")?.addEventListener("change", (event) => sortDepartmentCards(event.target.value));
-document.getElementById("department-compare-toggle")?.addEventListener("click", (event) => {
-  const comparison = document.getElementById("department-comparison"); comparison.hidden = !comparison.hidden; event.currentTarget.textContent = comparison.hidden ? "Compare departments" : "Hide comparison";
-  if (!comparison.hidden) {
-    const rows = document.getElementById("department-comparison-rows"); rows.replaceChildren();
-    [...departmentCards].sort((a, b) => departmentMetrics[b.dataset.team].score - departmentMetrics[a.dataset.team].score).forEach((card) => {
-      const team = card.dataset.team; const values = departmentMetrics[team]; const row = document.createElement("div"); row.className = "department-compare-row";
-      row.innerHTML = `<b></b><div class="progress-track"><i></i></div><strong></strong>`; row.querySelector("b").textContent = `${team} · ${values.people} people`; row.querySelector("i").style.setProperty("--progress", `${values.score}%`); row.querySelector("strong").textContent = `${values.score}%`; rows.append(row);
-    });
-  }
-});
-departmentCards.forEach((card) => {
-  const action = document.createElement("button"); action.type = "button"; action.className = "text-button team-people-link"; action.textContent = "View people →"; action.dataset.team = card.dataset.team; card.append(action);
-  action.addEventListener("click", () => { navItems.find((item) => item.dataset.page === "workforce")?.click(); const filter = document.getElementById("employee-department-filter"); filter.value = card.dataset.team; filter.dispatchEvent(new Event("change")); });
-});
+document.querySelectorAll("[data-team-projects]").forEach((button) => button.addEventListener("click", () => showProjects({ department: button.dataset.teamProjects })));
+document.querySelectorAll("[data-team-people]").forEach((button) => button.addEventListener("click", () => {
+  navItems.find((item) => item.dataset.page === "workforce").click();
+  employeeSearch.value = ""; employeeDepartment.value = button.dataset.teamPeople; filterEmployees();
+  document.getElementById("employee-panel").scrollIntoView({ block: "center" });
+}));
 
-const employeeRows = [...document.querySelectorAll("#employee-list > div")];
-employeeRows.forEach((row) => {
-  const name = row.querySelector("b").textContent; const department = row.querySelector("span").textContent;
-  const allocation = row.querySelector("span:nth-of-type(2) strong")?.textContent || "0%";
-  const productivity = row.querySelector("span:nth-of-type(3) strong")?.textContent || "0%";
-  row.dataset.department = department; row.dataset.allocation = Number.parseInt(allocation, 10); row.dataset.name = name.toLowerCase();
-  const avatar = document.createElement("i"); avatar.className = "employee-avatar"; avatar.textContent = name.split(" ").map((part) => part[0]).join(""); row.prepend(avatar);
-  const role = document.createElement("small"); role.className = "employee-role"; role.textContent = ({ Design: "Product designer", Development: "Software engineer", Marketing: "Marketing manager", Sales: "Account manager" })[department] || "Team member"; row.querySelector("span").append(role);
-  const allocationValue = row.querySelector("span:nth-of-type(2)"); const bar = document.createElement("span"); bar.className = "employee-mini-bar"; bar.innerHTML = "<i></i>"; bar.querySelector("i").style.setProperty("--progress", allocation); allocationValue.append(bar);
-  row.setAttribute("aria-label", `${name}, ${department}, ${allocation} allocated, ${productivity} productivity`);
-});
+const employeeRows = [...document.querySelectorAll("#employee-list > [data-department]")];
+const employeeSearch = document.getElementById("employee-search");
+const employeeDepartment = document.getElementById("employee-department-filter");
 function filterEmployees() {
-  const query = document.getElementById("employee-search").value.toLowerCase().trim(); const department = document.getElementById("employee-department-filter").value; const availability = document.getElementById("employee-availability-filter").value; const skill = document.getElementById("employee-skill-filter").value;
-  employeeRows.forEach((row) => { const text = row.textContent.toLowerCase(); row.hidden = !(text.includes(query) && (department === "all" || row.dataset.department === department) && (skill === "all" || row.dataset.skill === skill) && (availability === "all" || availability === "allocated")); });
-  document.getElementById("available-team").hidden = availability === "allocated";
+  const query = employeeSearch.value.toLowerCase().trim(); const department = employeeDepartment.value;
+  employeeRows.forEach((row) => { row.hidden = !(`${row.textContent} ${row.dataset.skill}`.toLowerCase().includes(query) && (department === "all" || row.dataset.department === department)); });
+  const visible = employeeRows.filter((row) => !row.hidden).length;
+  document.getElementById("employee-empty").hidden = visible > 0;
+  document.getElementById("employee-count").textContent = `Showing ${visible} of 50 people`;
 }
-["employee-search", "employee-department-filter", "employee-availability-filter", "employee-skill-filter"].forEach((id) => document.getElementById(id)?.addEventListener(id === "employee-search" ? "input" : "change", filterEmployees));
-document.getElementById("view-all-employees")?.addEventListener("click", () => { document.getElementById("employee-availability-filter").value = "all"; filterEmployees(); showToast("Showing the workforce directory sample and availability roster"); });
-document.getElementById("reassign-work")?.addEventListener("click", () => { document.getElementById("employee-availability-filter").value = "available"; filterEmployees(); document.getElementById("available-team").scrollIntoView({ behavior: "smooth", block: "center" }); });
+employeeSearch.addEventListener("input", filterEmployees);
+employeeDepartment.addEventListener("change", filterEmployees);
+filterEmployees();
 
+// Reassigning work: one set of hours drives every capacity number on the page.
+const WEEK = 40;
+const FULL = 90;
+const teams = { Marketing: 365, Sales: 389, Development: 677, Design: 294 };
+const people = {
+  "Priya Shah": { team: "Design", hours: 36.8 },
+  "Arjun Mehta": { team: "Development", hours: 37.6 },
+  Rahul: { team: "Development", hours: 28.8 },
+  "Meera Iyer": { team: "Marketing", hours: 0, skills: ["Visual design", "User research"], free: true },
+  "Karan Patel": { team: "Sales", hours: 6, skills: ["Testing", "Data"], free: true },
+};
+const OTHERS_OVER_CAPACITY = 6;
+const teamLoad = (team, change = 0) => Math.round(((teams[team] + change) / (departmentMetrics[team].people * WEEK)) * 100);
+const personLoad = (name, change = 0) => Math.round(((people[name].hours + change) / WEEK) * 100);
+const fullTeams = () => Object.keys(teams).filter((team) => teamLoad(team) > FULL).sort((a, b) => teamLoad(b) - teamLoad(a));
+const roomNotes = { Development: "Has some room now. Two projects are at risk.", Design: "Has some room now, but overdue work is building up." };
+document.querySelectorAll(".department-detail").forEach((card) => { card.dataset.note = card.querySelector(".dept-name p").textContent; });
+
+function renderCapacity() {
+  Object.keys(teams).forEach((team) => {
+    const load = teamLoad(team); const high = load > FULL;
+    departmentMetrics[team].capacity = load;
+    const row = document.querySelector(`[data-capacity="${team}"]`);
+    row.querySelector("b").textContent = `${load}%`;
+    row.querySelector("i").style.setProperty("--progress", `${load}%`); row.querySelector("i").classList.toggle("capacity-high", high);
+    const week = document.querySelector(`[data-week="${team}"] td`); week.textContent = `${load}%`; week.classList.toggle("is-high", high);
+    const card = document.querySelector(`.department-detail[data-team="${team}"]`);
+    const used = card.querySelector('[data-label="Capacity used"] b'); used.textContent = `${load}%`; used.classList.toggle("is-high", high);
+    card.querySelector(".dept-name p").textContent = !high && roomNotes[team] ? roomNotes[team] : card.dataset.note;
+  });
+  Object.entries(people).forEach(([name, person]) => {
+    const load = personLoad(name);
+    if (person.free) { document.querySelector(`[data-person="${name}"] > span`).textContent = `${load}% assigned`; return; }
+    const cell = document.querySelector(`[data-view-employee="${name}"]`).closest("[data-department]").querySelector('[data-label="Allocated"] b');
+    cell.textContent = `${load}%`; cell.classList.toggle("is-high", load > FULL);
+  });
+  const full = fullTeams();
+  document.getElementById("over-capacity").textContent = OTHERS_OVER_CAPACITY + Object.values(people).filter((person) => person.hours / WEEK > FULL / 100).length;
+  document.getElementById("over-capacity-teams").textContent = full.length ? full.join(" and ") : "Across all teams";
+  document.getElementById("capacity-note").textContent = `${full.length ? `${full.join(" and ")} ${full.length > 1 ? "are" : "is"} nearly full.` : "Every team has room now."} 10 people can take on more.`;
+  document.getElementById("reassign-work").hidden = !full.length;
+}
+
+const reassignDialog = document.getElementById("reassign-dialog");
+const reassignTeam = document.getElementById("reassign-team");
+const reassignTasks = document.getElementById("reassign-tasks");
+const reassignPeople = document.getElementById("reassign-people");
+const reassignSubmit = document.getElementById("reassign-submit");
+const taskTitle = (row) => row.querySelector(".task-name b").textContent;
+const movableTasks = (team) => taskRows.filter((row) => row.dataset.team === team && row.dataset.hours && taskStatus(row) !== "Complete");
+const pickedTask = () => movableTasks(reassignTeam.value)[reassignTasks.querySelector("input:checked")?.value];
+const pickedPerson = () => reassignPeople.querySelector("input:checked")?.value;
+
+function choice(group, { value, title, detail, side, disabled, checked }) {
+  const label = document.createElement("label"); label.className = "choice";
+  label.innerHTML = '<input type="radio" /><span><b></b><small></small></span><span class="choice-side"></span>';
+  const input = label.querySelector("input"); input.name = group; input.value = value; input.disabled = Boolean(disabled); input.checked = Boolean(checked);
+  label.querySelector("b").textContent = title; label.querySelector("small").textContent = detail; label.querySelector(".choice-side").textContent = side;
+  return label;
+}
+function renderReassignTasks() {
+  const tasks = movableTasks(reassignTeam.value);
+  reassignTasks.replaceChildren(...tasks.map((row, index) => choice("reassign-task", { value: index, title: taskTitle(row), detail: `${row.querySelector(".task-name small").textContent}, ${row.dataset.assignee}`, side: `${row.dataset.hours} hours`, checked: index === 0 })));
+  if (!tasks.length) { const empty = document.createElement("p"); empty.className = "panel-note"; empty.textContent = "This team has no tasks that can move right now."; reassignTasks.append(empty); }
+  renderReassignPeople();
+}
+function renderReassignPeople() {
+  const task = pickedTask(); const hours = Number(task?.dataset.hours || 0);
+  const options = Object.entries(people).filter(([, person]) => person.free).map(([name, person]) => ({ name, person, fits: person.skills.includes(task?.dataset.skill), hasTime: person.hours + hours <= WEEK }));
+  options.sort((a, b) => Number(b.hasTime) - Number(a.hasTime) || Number(b.fits) - Number(a.fits));
+  reassignPeople.replaceChildren(...options.map(({ name, person, fits, hasTime }, index) => choice("reassign-person", {
+    value: name, title: name, detail: `${person.team}, ${!hasTime ? "not enough time this week" : fits ? "has the skills" : "hasn't done this before"}`,
+    side: hasTime && task ? `${personLoad(name)}% to ${personLoad(name, hours)}%` : `${personLoad(name)}%`, disabled: !hasTime || !task, checked: index === 0 && hasTime && task,
+  })));
+  renderReassignResult();
+}
+function renderReassignResult() {
+  const task = pickedTask(); const name = pickedPerson(); const result = document.getElementById("reassign-result");
+  reassignSubmit.disabled = !task || !name; result.hidden = !task || !name; result.replaceChildren();
+  if (!task || !name) return;
+  const hours = Number(task.dataset.hours);
+  [[reassignTeam.value, -hours], [people[name].team, hours]].forEach(([team, change]) => {
+    const row = document.createElement("p"); row.innerHTML = '<span></span><span class="progress-track"><i></i></span><b></b>';
+    const after = teamLoad(team, change);
+    row.querySelector("span").textContent = team; row.querySelector("b").textContent = `${teamLoad(team)}% to ${after}%`;
+    row.querySelector("i").style.setProperty("--progress", `${after}%`); row.querySelector("i").classList.toggle("capacity-high", after > FULL);
+    result.append(row);
+  });
+}
+function moveTask(row, name) {
+  const hours = Number(row.dataset.hours); const from = row.dataset.assignee; const to = people[name];
+  people[from].hours -= hours; teams[people[from].team] -= hours;
+  to.hours += hours; teams[to.team] += hours;
+  row.dataset.assignee = name; row.dataset.team = to.team; row.querySelector(".task-assignee").textContent = name;
+  renderCapacity(); applyTaskFilter();
+}
+document.getElementById("reassign-work").addEventListener("click", () => {
+  reassignTeam.replaceChildren(...fullTeams().map((team) => new Option(`${team}, ${teamLoad(team)}% full`, team)));
+  renderReassignTasks(); reassignDialog.showModal();
+});
+document.querySelectorAll("[data-close-reassign]").forEach((button) => button.addEventListener("click", () => reassignDialog.close()));
+reassignTeam.addEventListener("change", renderReassignTasks);
+reassignTasks.addEventListener("change", renderReassignPeople);
+reassignPeople.addEventListener("change", renderReassignResult);
+document.getElementById("reassign-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const task = pickedTask(); const name = pickedPerson(); const previous = task.dataset.assignee;
+  moveTask(task, name); reassignDialog.close();
+  showToast(`${taskTitle(task)} moved to ${name}`, () => moveTask(task, previous));
+});
+renderCapacity();
+const nextMonday = (8 - today.getDay()) % 7 || 7;
+document.querySelectorAll(".week-table thead th:not(:first-child)").forEach((cell, index) => { cell.textContent = shortDate(dayFromToday(nextMonday + index * 7)); });
+
+const reportFrom = document.getElementById("report-from"); const reportTo = document.getElementById("report-to");
+const reportDepartment = document.getElementById("report-department");
+const inputDate = (date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+reportFrom.value = inputDate(dayFromToday(-182)); reportTo.value = inputDate(today);
+const reportScore = () => reportDepartment.value === "all" ? "84%" : `${departmentMetrics[reportDepartment.value].score}%`;
 function downloadReportCsv() {
-  const from = document.getElementById("report-from").value; const to = document.getElementById("report-to").value;
-  const compare = document.getElementById("report-compare").value;
-  const selectedDepartment = reportDepartment?.value || "all";
-  const productivity = selectedDepartment === "all" ? "84%" : `${({ Marketing: 92, Development: 80, Design: 75, Sales: 88 })[selectedDepartment]}%`;
-  const report = [["Metric", "Value", "Department", "From", "To", "Comparison"], ["Productivity", productivity, selectedDepartment, from, to, compare], ["Project completion", "68%", "Organization", from, to, compare], ["On-time delivery", "89%", "Organization", from, to, compare], ["Task completion", "94%", "Organization", from, to, compare]].map((line) => line.join(",")).join("\n");
+  const from = reportFrom.value; const to = reportTo.value;
+  const report = [["Metric", "Value", "Department", "From", "To"], ["Productivity", reportScore(), reportDepartment.value === "all" ? "Organization" : reportDepartment.value, from, to], ["Project completion", "68%", "Organization", from, to], ["On-time delivery", "89%", "Organization", from, to], ["Task completion", "94%", "Organization", from, to]].map((line) => line.join(",")).join("\n");
   const link = document.createElement("a"); link.href = URL.createObjectURL(new Blob([report], { type: "text/csv" })); link.download = "pulse-report.csv"; link.click(); URL.revokeObjectURL(link.href);
 }
-const reportFrom = document.getElementById("report-from"); const reportTo = document.getElementById("report-to");
-const reportDepartment = document.getElementById("report-department"); const reportCompare = document.getElementById("report-compare");
 function updateReportContext() {
-  if (!reportFrom || !reportTo || !reportDepartment || !reportCompare) return;
   reportTo.min = reportFrom.value;
   if (reportTo.value < reportFrom.value) reportTo.value = reportFrom.value;
-  const fromLabel = new Date(`${reportFrom.value}T00:00:00`).toLocaleDateString("en", { month: "short", year: "numeric" });
-  const toLabel = new Date(`${reportTo.value}T00:00:00`).toLocaleDateString("en", { month: "short", year: "numeric" });
-  const departmentScores = { Marketing: 92, Development: 80, Design: 75, Sales: 88 };
-  const selected = reportDepartment.value;
-  const scope = selected === "all" ? "All departments" : `${selected} · ${departmentScores[selected]}% productivity`;
-  document.getElementById("report-period-summary").textContent = selected === "all" ? `Showing ${scope} · ${fromLabel}–${toLabel} · compared with ${reportCompare.value.toLowerCase()}.` : `Productivity comparison: ${scope}. Project, delivery and task cards remain organization-wide.`;
-  const periodLabel = document.querySelector(".report-card small");
-  if (periodLabel) periodLabel.textContent = `${fromLabel}–${toLabel} · selected period`;
-  const productivityCard = document.querySelector(".report-card");
-  if (productivityCard) {
-    productivityCard.querySelector("strong").textContent = selected === "all" ? "84%" : `${departmentScores[selected]}%`;
-    productivityCard.querySelector("p").textContent = selected === "all" ? "Organization average · up 5 percentage points from prior month (79%)." : `${selected} productivity for the selected period.`;
-    productivityCard.querySelector(".report-spark").hidden = selected !== "all";
-  }
+  const selected = reportDepartment.value; const card = document.getElementById("report-productivity");
+  card.querySelector("strong").textContent = reportScore();
+  card.querySelector("p").textContent = selected === "all" ? "Up from 79%" : `${selected} only`;
+  const scope = document.getElementById("report-scope"); scope.hidden = selected === "all";
+  scope.textContent = "The other three numbers cover the whole organization.";
 }
-[reportFrom, reportTo, reportDepartment, reportCompare].forEach((control) => control?.addEventListener("change", updateReportContext));
+[reportFrom, reportTo, reportDepartment].forEach((control) => control.addEventListener("change", updateReportContext));
 updateReportContext();
 const previewDialog = document.getElementById("report-preview");
-function openReportPreview(template = "Organization performance") {
-  document.getElementById("preview-title").textContent = template;
-  document.getElementById("preview-period").textContent = `${reportFrom.value} to ${reportTo.value} · ${reportDepartment.value === "all" ? "All departments" : reportDepartment.value} · ${reportCompare.value}`;
+function openReportPreview(title = "Organization performance") {
+  document.getElementById("preview-title").textContent = title;
+  document.getElementById("preview-period").textContent = `${shortDate(new Date(`${reportFrom.value}T00:00:00`))} to ${shortDate(new Date(`${reportTo.value}T00:00:00`))} · ${reportDepartment.value === "all" ? "All departments" : reportDepartment.value}`;
+  document.querySelector(".preview-metrics strong").textContent = reportScore();
   previewDialog.showModal();
 }
-document.getElementById("preview-report")?.addEventListener("click", () => openReportPreview());
-document.getElementById("export-report")?.addEventListener("click", () => openReportPreview("CSV report preview"));
-document.getElementById("export-pdf")?.addEventListener("click", () => openReportPreview("PDF report preview"));
+document.getElementById("export-report").addEventListener("click", () => openReportPreview());
 document.getElementById("download-preview-csv")?.addEventListener("click", () => { downloadReportCsv(); previewDialog.close(); });
 document.getElementById("download-preview")?.addEventListener("click", () => window.print());
 document.querySelectorAll("[data-close-preview]").forEach((button) => button.addEventListener("click", () => previewDialog.close()));
-document.querySelectorAll("[data-template]").forEach((button) => button.addEventListener("click", () => openReportPreview(`${button.dataset.template} report preview`)));
 document.querySelectorAll("[data-report-open]").forEach((button) => button.addEventListener("click", () => openReportPreview(button.dataset.reportOpen)));
-document.getElementById("schedule-report")?.addEventListener("submit", (event) => { event.preventDefault(); showToast("Weekly report schedule saved for this workspace"); event.currentTarget.reset(); });
-document.querySelectorAll(".report-card").forEach((card, index) => {
-  const targetPage = ["departments", "projects", "projects", "tasks"][index];
-  const action = document.createElement("button"); action.type = "button"; action.className = "text-button report-drilldown"; action.textContent = "Explore details →";
-  action.addEventListener("click", () => navItems.find((item) => item.dataset.page === targetPage)?.click());
-  card.append(action);
-});
-
-document.querySelectorAll("[data-project]").forEach((button) => button.addEventListener("click", () => {
-  navItems.find((item) => item.dataset.page === "projects").click();
-  searchInput.value = button.dataset.project;
-  filterProjects();
-}));
+document.getElementById("schedule-report")?.addEventListener("submit", (event) => { event.preventDefault(); showToast("Report scheduled"); event.currentTarget.reset(); });
+document.querySelectorAll("[data-project]").forEach((button) => button.addEventListener("click", () => showProjects({ query: button.dataset.project })));
 document.querySelectorAll("[data-task-filter]").forEach((button) => button.addEventListener("click", () => {
   navItems.find((item) => item.dataset.page === "tasks").click();
-  taskFilter.value = button.dataset.taskFilter;
-  window.applyTaskFilter?.();
+  taskFilter.value = button.dataset.taskFilter; applyTaskFilter();
 }));
-
 document.querySelectorAll(".milestone-row").forEach((row) => {
-  const [, month, day] = row.querySelector(".milestone-date").textContent.match(/(\w+)\s*(\d+)/) || [];
-  if (!month || !day) return;
-  const year = new Date().getFullYear(); const date = new Date(`${month} ${day}, ${year} 00:00:00`);
-  const today = new Date(); today.setHours(0, 0, 0, 0);
-  const daysUntil = Math.round((date - today) / 86400000);
-  const tag = row.querySelector(".milestone-tag");
-  if (daysUntil < 0) { tag.textContent = "Overdue"; tag.className = "milestone-tag tag-orange"; }
-  else if (daysUntil <= 2) { tag.textContent = "Due soon"; tag.className = "milestone-tag tag-orange"; }
-  else { tag.textContent = "Upcoming"; tag.className = "milestone-tag tag-green"; }
-  row.dataset.sortDate = String(date.getTime()); row.querySelector(".milestone-date").title = `${month} ${day}, ${year}`;
-  const relative = document.createElement("small"); relative.className = "milestone-relative"; relative.textContent = daysUntil < 0 ? `${Math.abs(daysUntil)} days ago` : daysUntil === 0 ? "Today" : daysUntil === 1 ? "Tomorrow" : `In ${daysUntil} days`;
-  row.querySelector(".milestone-copy").append(relative);
-  const projectName = row.querySelector(".milestone-copy span").textContent;
-  const ownerName = projectName === "Website Redesign" ? "Priya" : projectName === "CRM Platform" ? "Arjun" : "Rahul";
-  const avatar = document.createElement("i"); avatar.className = "avatar milestone-owner"; avatar.textContent = ownerName[0]; avatar.title = `Owner: ${ownerName}`; row.append(avatar);
+  const date = dayFromToday(Number(row.dataset.offset));
+  row.querySelector(".milestone-date").textContent = shortDate(date);
 });
-const milestoneList = document.querySelector(".milestone-list");
-[...milestoneList.children].sort((a, b) => Number(a.dataset.sortDate) - Number(b.dataset.sortDate)).forEach((row) => milestoneList.append(row));
 
-document.querySelectorAll(".task-check").forEach((button) => button.addEventListener("click", () => {
-  const row = button.closest(".task-row");
-  row.classList.toggle("task-done");
-  button.setAttribute("aria-pressed", String(row.classList.contains("task-done")));
-  showToast(row.classList.contains("task-done") ? "Task marked complete" : "Task reopened");
-}));
 const taskDialog = document.getElementById("task-dialog");
 document.getElementById("add-task-button").addEventListener("click", () => taskDialog.showModal());
 document.querySelectorAll("[data-close-task]").forEach((button) => button.addEventListener("click", () => taskDialog.close()));
 document.getElementById("task-form").addEventListener("submit", (event) => {
   event.preventDefault(); const values = new FormData(event.currentTarget);
-  window.addTaskToList({ name: String(values.get("name")).trim(), project: String(values.get("project")), due: String(values.get("due")), priority: String(values.get("priority")), assignee: String(values.get("assignee")) });
+  addTaskToList({ name: String(values.get("name")).trim(), project: String(values.get("project")), due: String(values.get("due")), priority: String(values.get("priority")), assignee: String(values.get("assignee")) });
   taskDialog.close(); event.currentTarget.reset(); showToast("Task added to your list");
 });
 
 const dialog = document.getElementById("project-dialog");
-document.getElementById("create-project-button").addEventListener("click", () => dialog.showModal());
 document.getElementById("global-create-project-button").addEventListener("click", () => dialog.showModal());
 document.querySelectorAll("[data-close-project]").forEach((button) => button.addEventListener("click", () => dialog.close()));
 const projectError = document.getElementById("project-form-error");
-document.getElementById("project-form").addEventListener("invalid", (event) => { projectError.textContent = `${event.target.labels?.[0]?.textContent.trim() || "This field"} is required. Please check the highlighted field.`; projectError.hidden = false; }, true);
+document.getElementById("project-form").addEventListener("invalid", (event) => { projectError.textContent = `${event.target.labels?.[0]?.firstChild.textContent.trim() || "This field"} is required. Please check the highlighted field.`; projectError.hidden = false; }, true);
 document.getElementById("project-form").addEventListener("input", () => { projectError.hidden = true; });
-const ownerSelect = document.querySelector('#project-form select[name="manager"]');
-const ownerPicker = document.createElement("div"); ownerPicker.className = "people-picker"; ownerPicker.setAttribute("aria-label", "Choose project owner");
-[...ownerSelect.options].filter((option) => option.value).forEach((option) => {
-  const choice = document.createElement("button"); choice.type = "button"; choice.className = "people-choice"; choice.setAttribute("aria-label", `Assign to ${option.value}`); choice.innerHTML = `<i class="avatar">${option.value.charAt(0)}</i><span></span>`; choice.querySelector("span").textContent = option.value;
-  choice.addEventListener("click", () => { ownerSelect.value = option.value; ownerPicker.querySelectorAll("button").forEach((item) => item.classList.toggle("selected", item === choice)); }); ownerPicker.append(choice);
-});
-ownerSelect.after(ownerPicker);
 const searchDialog = document.getElementById("search-dialog");
 const searchBox = document.getElementById("global-search-input");
 const searchResults = document.getElementById("search-results");
@@ -535,8 +536,8 @@ searchBox.addEventListener("input", () => {
   const query = searchBox.value.trim().toLowerCase(); searchResults.replaceChildren();
   if (!query) return;
   const matches = [
-    ...[...projectRows.rows].map((row) => ({ label: row.cells[0].textContent.trim(), type: "Project", page: "projects" })),
-    ...[...document.querySelectorAll(".task-row")].map((row) => ({ label: row.querySelector("span:nth-child(2) b").textContent, type: "Task", page: "tasks" })),
+    ...[...projectRows.rows].map((row) => ({ label: row.cells[0].querySelector("b").textContent, type: "Project", page: "projects" })),
+    ...[...document.querySelectorAll(".task-row")].map((row) => ({ label: row.querySelector(".task-name b").textContent, type: "Task", page: "tasks" })),
     ...["Marketing", "Development", "Design", "Sales"].map((label) => ({ label, type: "Department", page: "departments" })),
     ...navItems.map((item) => ({ label: item.querySelector(".nav-label").textContent, type: "Page", page: item.dataset.page })),
   ].filter((item) => item.label.toLowerCase().includes(query)).slice(0, 8);
@@ -558,7 +559,7 @@ document.querySelectorAll("[data-range]").forEach((button) => button.addEventLis
     "12M": { values: [68, 72, 75, 73, 78, 76, 80, 79, 83, 81, 89, 84], labels: ["Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"] },
   }[range];
   const xs = trendData.values.map((_, index) => 54 + (614 * index) / (trendData.values.length - 1));
-  const ys = trendData.values.map((value) => 156 - ((value - 60) / 40) * 132);
+  const ys = trendData.values.map((value) => 216 - ((value - 60) / 40) * 192);
   document.querySelector(".chart-line").setAttribute("points", xs.map((x, index) => `${x},${ys[index]}`).join(" "));
   const pointGroup = document.querySelector(".chart-points"); pointGroup.replaceChildren();
   trendData.values.forEach((value, index) => {
@@ -568,9 +569,9 @@ document.querySelectorAll("[data-range]").forEach((button) => button.addEventLis
     const title = document.createElementNS("http://www.w3.org/2000/svg", "title"); title.textContent = `${trendData.labels[index]} · ${value}%${index ? ` · ${value - trendData.values[index - 1] >= 0 ? "+" : ""}${value - trendData.values[index - 1]} points from previous` : ""}`; point.append(title); pointGroup.append(point);
   });
   const labelGroup = document.querySelector(".chart-x-labels"); labelGroup.replaceChildren();
-  trendData.labels.forEach((label, index) => { const textNode = document.createElementNS("http://www.w3.org/2000/svg", "text"); textNode.setAttribute("x", xs[index]); textNode.setAttribute("y", "183"); textNode.setAttribute("text-anchor", "middle"); textNode.textContent = label === "Now" ? "Nov (MTD)" : label; labelGroup.append(textNode); });
+  trendData.labels.forEach((label, index) => { const textNode = document.createElementNS("http://www.w3.org/2000/svg", "text"); textNode.setAttribute("x", xs[index]); textNode.setAttribute("y", "243"); textNode.setAttribute("text-anchor", "middle"); textNode.textContent = label; labelGroup.append(textNode); });
   const latest = trendData.values.at(-1);
-  document.querySelector(".trend-current-label").textContent = `${({ "30D": "Last 30 days", "90D": "Last 90 days", "6M": "Last 6 months", "12M": "Last 12 months" })[range]} · ${latest}%`;
+  document.querySelector(".trend-current-label").textContent = `${({ "30D": "Last 30 days", "90D": "Last 90 days", "6M": "Last 6 months", "12M": "Last 12 months" })[range]} · now ${latest}%`;
 }));
 document.querySelector('[data-range="6M"]').click();
 document.getElementById("project-form").addEventListener("submit", (event) => {
@@ -580,24 +581,12 @@ document.getElementById("project-form").addEventListener("submit", (event) => {
   const department = String(formData.get("department"));
   const managerName = String(formData.get("manager") || "Rahul").trim();
   const deadlineRaw = String(formData.get("deadline") || "");
-  const deadline = deadlineRaw ? new Date(`${deadlineRaw}T00:00:00`).toLocaleDateString("en", { month: "short", day: "2-digit" }) : "—";
   const row = document.createElement("tr");
-  row.tabIndex = 0; row.classList.add("project-row");
-  row.dataset.department = department;
-  row.dataset.status = "Needs baseline"; row.dataset.health = "pending"; row.dataset.owner = managerName;
-  row.innerHTML = `<td data-label="Project Name"><span class="project-symbol">◎</span><b></b></td><td data-label="Department"></td><td data-label="Project Manager"><span class="manager"><i class="avatar avatar-green"></i></span></td><td data-label="Progress"><span class="table-progress"><i style="--progress:0%"></i></span><span class="progress-value">0%</span></td><td data-label="Status"><span class="status-chip status-green"><i></i>On track</span></td><td data-label="Deadline"><span class="deadline">${icon("calendar")}<span></span></span></td>`;
-  row.querySelector("td:nth-child(1) b").textContent = name;
-  row.querySelector(".project-symbol").textContent = name.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase();
-  row.querySelector("td:nth-child(2)").textContent = department;
-  row.querySelector(".status-chip").className = "status-chip status-neutral";
-  row.querySelector(".status-chip").lastChild.textContent = "Needs baseline";
-  const baselineNote = document.createElement("small"); baselineNote.className = "table-subtext"; baselineNote.textContent = "Baseline needed"; row.cells[3].append(baselineNote);
-  row.querySelector(".manager i").textContent = managerName.charAt(0).toUpperCase();
-  row.querySelector(".manager").append(document.createTextNode(managerName));
-  row.querySelector(".deadline span:last-child").textContent = deadline;
-  projectRows.prepend(row);
-  row.addEventListener("click", (clickEvent) => { if (!clickEvent.target.closest("button,input,select,a")) openProjectDrawer(row); });
-  row.addEventListener("keydown", (keyEvent) => { if (keyEvent.key === "Enter" || keyEvent.key === " ") { keyEvent.preventDefault(); openProjectDrawer(row); } });
+  row.dataset.department = department; row.dataset.status = "Needs baseline";
+  row.innerHTML = `<td data-label="Project"><b></b></td><td data-label="Department"></td><td data-label="Owner"></td><td data-label="Progress"><span class="table-progress"><i style="--progress:0%"></i></span><span class="progress-value">0%</span></td><td data-label="Status"><span class="${statusClass("Needs baseline")}">Needs baseline</span></td><td data-label="Deadline"><span class="deadline"></span></td>`;
+  row.cells[0].querySelector("b").textContent = name; row.cells[1].textContent = department; row.cells[2].textContent = managerName;
+  setDeadline(row, deadlineRaw ? new Date(`${deadlineRaw}T00:00:00`) : null);
+  projectRows.prepend(row); makeRowOpenable(row);
   event.currentTarget.reset();
   dialog.close();
   filterProjects();

@@ -10,7 +10,7 @@
   overflow-x: clip;
 }
 
-/* The tilted marquee is wider than the screen; don't let phones zoom out to it */
+/* The hero grid reaches past the screen edges; don't let phones zoom out to it */
 html:has(.motion-page) {
   overflow-x: clip;
 }
@@ -47,7 +47,55 @@ html:has(.motion-page) {
 ----------------------------------------- */
 
 .mp-hero {
-  padding-top: 184px;
+  padding-top: 176px;
+}
+
+/* MOTION runs the full width of the timeline, with the phrase under it */
+.mp-headline {
+  position: relative;
+  container-type: inline-size;
+}
+
+/* The homepage grid. 20 columns, so every second line lands on a long
+   timeline tick; it reaches 2 columns past each side before fading out. */
+.mp-headline::before {
+  --cell: 5cqw;
+  content: "";
+  position: absolute;
+  top: calc(var(--cell) * -2);
+  left: calc(var(--cell) * -2);
+  width: calc(var(--cell) * 24 + 1px);
+  height: calc(var(--cell) * 11 + 1px);
+  background:
+    linear-gradient(var(--color-grey-300) 1px, transparent 1px) 0 0 / var(--cell) var(--cell),
+    linear-gradient(90deg, var(--color-grey-300) 1px, transparent 1px) 0 0 / var(--cell) var(--cell);
+  -webkit-mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  mask-image: radial-gradient(closest-side, #000 40%, transparent);
+  pointer-events: none;
+}
+
+.mp-title {
+  position: relative; /* above the grid */
+  margin: 0 0 0 -0.068em; /* cancels the space built into the M */
+  font: 900 22.69cqw/0.8 'Sora', sans-serif; /* the letters measure exactly 100cqw */
+  white-space: nowrap;
+  color: var(--color-green-500);
+}
+
+.mp-headline .hero-phrase {
+  --word-size: min(60px, 14cqw);
+  --row: calc(var(--word-size) * 1.1);
+  --step: calc(var(--row) * 1.3);
+  top: 0;
+  flex-direction: row;
+  font-size: var(--word-size); /* style.css shrinks it on phones */
+  gap: 0.28em;
+  margin-top: 24px;
+}
+
+/* The hero row and timeline sit above the grid's lower edge */
+.mp-hero-row {
+  position: relative;
 }
 
 .mp-hero-row {
@@ -187,16 +235,11 @@ html:has(.motion-page) {
    3. MARQUEE
 ----------------------------------------- */
 
+/* Flat strip closed by a hairline, with the hero timeline's diamonds */
 .mp-marquee {
-  position: relative;
-  z-index: 1;
-  width: 104%;
-  margin: -20px 0 0 -2%;
-  padding: 10px 0;
+  padding: 16px 0;
   overflow: hidden;
-  rotate: -1.5deg;
-  background: var(--color-green-500);
-  color: var(--color-on-accent);
+  border-bottom: 1px solid var(--color-grey-300);
 }
 
 .mp-marquee-track {
@@ -208,22 +251,24 @@ html:has(.motion-page) {
 .mp-marquee-track span {
   display: inline-flex;
   align-items: center;
-  gap: 40px;
-  padding-right: 40px;
-  font: var(--type-desktop-paragraph-large-bold);
+  gap: 32px;
+  padding-right: 32px;
+  font: 300 16px/24px var(--font-heading); /* well below the section headings */
   white-space: nowrap;
+  color: var(--color-grey-800);
 }
 
 .mp-marquee-track span::after {
   content: "";
-  width: 12px;
-  height: 12px;
-  background: currentColor;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--color-green-700);
+  background: var(--color-green-500);
   rotate: 45deg;
 }
 
 @keyframes mp-marquee {
-  to { transform: translateX(-50%); }
+  to { transform: translateX(-25%); } /* one of the four copies of the list */
 }
 
 
@@ -423,18 +468,8 @@ html:has(.motion-page) {
     padding-top: 128px;
   }
 
-  .motion-page .hero-heading {
-    --title-size: 56px;
-    --title-width: 150px; /* MOTION */
-    --longest-word: 4.3; /* "launches" */
-  }
-}
-
-@media (max-width: 350px) {
-
-  .motion-page .hero-heading {
-    --title-size: 48px;
-    --title-width: 129px;
+  .mp-headline .hero-phrase {
+    margin-top: 12px;
   }
 }
 

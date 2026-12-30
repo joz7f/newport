@@ -159,6 +159,7 @@
 /* Tablets: keep the tag clear of the floating CV card */
 @media (601px <= width <= 960px) {
   .project-intro__row .film-note { margin-right: 80px; }
+  .project-intro__row:has(.project-tabs) { flex-direction: column; align-items: flex-start; gap: 24px; }
 }
 
 .project-intro__meta {
@@ -171,6 +172,14 @@
   flex-shrink: 0;
   margin-bottom: -40px;
 }
+
+/* Case study / prototype switch, in the spot the film tag takes on other pages */
+.project-intro__row .project-tabs {
+  flex-shrink: 0;
+  margin-inline: 0;
+}
+
+.project-hero--intro + .project-panel:has(> .project-hero__visual) { margin-top: -80px; } /* cancels the section gap */
 
 /* Cursor tag pointing at the film, same style as the homepage hero */
 
@@ -1125,6 +1134,23 @@
 .decision__item p { margin: 0 0 12px; }
 .decision__figure { margin: 24px 0 0; }
 .decision__figure img { display: block; width: 100%; height: auto; border-radius: 16px; }
+
+/* Before and after: two screens side by side, wider than the text */
+.compare {
+  --compare-width: min(1240px, 100vw - 64px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: var(--compare-width);
+  margin: 24px 0 0 calc(50% - var(--compare-width) / 2);
+}
+.compare figure { margin: 0; }
+.compare figcaption { margin-bottom: 8px; font: var(--type-desktop-paragraph-small-regular); color: var(--color-grey-700); }
+.compare img { display: block; width: 100%; height: auto; border: 1px solid var(--color-grey-300); border-radius: 12px; box-sizing: border-box; }
+
+@media (max-width: 760px) {
+  .compare { grid-template-columns: minmax(0, 1fr); width: auto; margin-left: 0; }
+}
 
 .project-cta { margin-top: 28px; cursor: pointer; font: var(--type-desktop-paragraph-medium-medium); }
 
