@@ -1,11 +1,24 @@
 
 <header class="navbar container">
   <nav aria-label="Main navigation">
-    <a href="/home.html#hero" class="nav-link nav-home">JT</a>
-    <a href="/home.html#projects" class="nav-link">Projects</a>
-    <a href="/about.html" class="nav-link">About</a>
-    <a href="/home.html#contact"  class="nav-link">Contact</a>
-    <a href="/blog/index.html" class="nav-link">Blog</a>
-    
+    <a href="/home.html#hero" class="nav-link nav-home nav-home--logo" aria-label="Joseph Thomas, home">
+      <svg viewBox="0 0 100 100" width="48" height="48" fill="currentColor" aria-hidden="true" focusable="false">
+        <g transform="translate(50 50) scale(.39) translate(-511.75 -287.5)">
+          <path d="M540 244.5L569 215.5V298.5A30 30 0 0 1 539.5 328.5Z"/>
+          <path d="M454.5 317L483.5 288A42.5 42.5 0 0 0 539.5 328.5A43 43 0 0 1 454.5 317Z"/>
+        </g>
+      </svg>
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+      <span class="nav-toggle__label">Menu</span>
+      <span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <div class="nav-menu" id="nav-menu">
+      <a href="/home.html#projects" class="nav-link">Projects</a>
+      <a href="/motion.html" class="nav-link">Motion</a>
+      <a href="/about.html" class="nav-link">About</a>
+      <a href="/home.html#contact" class="nav-link">Contact</a>
+      <a href="/blog/index.html" class="nav-link">Blog</a>
+    </div>
   </nav>
 </header>

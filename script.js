@@ -194,6 +194,32 @@ const sectionLinks = [
   }
 }
 
+// Mobile menu. Delegated from the document because the nav is often included
+// after this script runs.
+function setMenuOpen(open) {
+  document.querySelector(".nav-toggle")?.setAttribute("aria-expanded", String(open));
+}
+
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest(".nav-toggle");
+  if (toggle) setMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+  // Following a link or tapping outside the menu closes it.
+  else if (event.target.closest(".navbar a") || !event.target.closest(".nav-menu")) setMenuOpen(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  const toggle = document.querySelector('.nav-toggle[aria-expanded="true"]');
+  if (event.key !== "Escape" || !toggle) return;
+  setMenuOpen(false);
+  toggle.focus();
+});
+
+document.addEventListener("focusin", (event) => {
+  if (!event.target.closest(".navbar")) setMenuOpen(false);
+});
+
+window.matchMedia("(min-width: 601px)").addEventListener("change", () => setMenuOpen(false));
+
 document.addEventListener("DOMContentLoaded", loadComponents, { once: true });
 
 
@@ -211,7 +237,7 @@ function addCvCard() {
   link.innerHTML = `
     <span class="cv-card__paper">
       <span class="cv-card__badge">JT</span>
-      <span class="cv-card__title">CV <span class="cv-card__arrow" aria-hidden="true">↗</span></span>
+      <span class="cv-card__title">CV <span class="cv-card__arrow icon-arrow icon-arrow--up-right" aria-hidden="true"></span></span>
       <span class="cv-card__lines" aria-hidden="true"><i></i><i></i><i></i></span>
     </span>`;
   document.body.append(link);

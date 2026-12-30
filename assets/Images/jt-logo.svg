@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="J">
+  <circle cx="50" cy="50" r="50" fill="#90F02A"/>
+  <g transform="translate(50 50) scale(.39) translate(-511.75 -287.5)">
+    <path fill="#161616" d="M540 244.5L569 215.5V298.5A30 30 0 0 1 539.5 328.5Z"/>
+    <path fill="#161616" d="M454.5 317L483.5 288A42.5 42.5 0 0 0 539.5 328.5A43 43 0 0 1 454.5 317Z"/>
+  </g>
+</svg>

@@ -1,7 +1,8 @@
 /* =========================================
    HERO — 8-BIT MODE
    Every 2 seconds the ID photo flickers to a pixel avatar and back.
-   Design + development pieces come out from behind the card with it.
+   Around it: a cursor selects the heading, and a panel with its styles
+   arrives once and stays.
 ========================================= */
 
 /* Wrapper that swings, so the photo, avatar and card move together */
@@ -55,215 +56,262 @@
 }
 
 
-/* ---------- Floating pieces ---------- */
+/* ---------- Heading panel ---------- */
 
-.pixel-bits {
+.hero {
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-curve: cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+.hero-panels {
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2; /* in front of the ID card */
   pointer-events: none;
 }
 
-.pixel-bit {
-  /* --x / --y: resting spot as % of the hero. Pieces start behind the card
-     (the card's centre sits 274px across and 442px down). */
+/* Outer: position + drift with the mouse (--px / --py from js/hero-pixel.js) */
+.hero-panel {
   position: absolute;
-  left: 274px;
-  top: 442px;
+  translate: calc(var(--px, 0) * var(--drift)) calc(var(--py, 0) * var(--drift));
+  transition: translate 1.2s var(--ease-arrive);
+}
 
-  translate: -50% -50%;
-  scale: 0.3;
-  rotate: 0deg;
+/* Under the cursor's name tag, 24px right of the selection
+   (text column at 45% + heading width + 36px) */
+.hero-panel--inspect {
+  --drift: 8px;
+  left: calc(45% + 435px + 36px);
+  top: 496px;
+}
+
+/* Inner: the look + the entrance */
+.hero-panel-box {
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid rgba(3, 11, 25, 0.08);
+  border-radius: 14px;
+  background: var(--color-foundation-white);
+  box-shadow:
+    0 1px 2px rgba(3, 11, 25, 0.06),
+    0 16px 40px -8px rgba(3, 11, 25, 0.18);
+  color: var(--color-grey-900);
+  font: var(--type-desktop-caption-medium);
+
   opacity: 0;
-  visibility: hidden;
-
-  transition:
-    left 0.35s steps(6),
-    top 0.35s steps(6),
-    scale 0.35s steps(6),
-    rotate 0.35s steps(6),
-    opacity 0.35s steps(4),
-    visibility 0s 0.35s;
+  transform: translateY(24px) scale(0.96);
+  transition: opacity 0.6s ease, transform 1.1s var(--ease-arrive);
 }
 
-.hero.is-pixel-mode .pixel-bit {
-  /* clamp keeps edge pieces from running off narrow screens */
-  left: clamp(64px, var(--x), 100% - 64px);
-  top: var(--y);
-  scale: 1;
-  rotate: var(--r, 0deg);
+.hero.is-ready .hero-panel-box {
   opacity: 1;
-  visibility: visible;
-
-  transition:
-    left 0.6s steps(9) var(--delay, 0s),
-    top 0.6s steps(9) var(--delay, 0s),
-    scale 0.6s steps(9) var(--delay, 0s),
-    rotate 0.6s steps(9) var(--delay, 0s),
-    opacity 0.2s steps(3) var(--delay, 0s),
-    visibility 0s var(--delay, 0s);
+  transform: none;
 }
 
-/* Inner element carries the look and the idle bobbing */
-.pixel-bit > span {
+.hero.is-ready .hero-panel--inspect .hero-panel-box { transition-delay: 0.85s; }
+
+.hero-panel-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 12px;
+}
+
+.hero-panel-head em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-grey-700);
+}
+
+/* Heading styles */
+.hero-panel--inspect .hero-panel-box {
+  width: 188px;
+}
+
+.inspect {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.inspect div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+}
+
+.inspect dt {
+  color: var(--color-grey-700);
+}
+
+.inspect dd {
   display: flex;
   align-items: center;
   gap: 8px;
-
-  padding: 8px 12px;
-  background: var(--color-foundation-white);
-  color: var(--color-foundation-black);
-  border: 2px solid var(--color-foundation-black);
-  box-shadow: 4px 4px 0 var(--color-foundation-black);
-
-  font: 500 14px/1.2 "Pixelify Sans", monospace;
-  white-space: nowrap;
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--color-grey-100);
+  font-variant-numeric: tabular-nums;
 }
 
-.hero.is-pixel-mode .pixel-bit > span {
-  animation: pixel-bob 1.6s steps(4) infinite alternate;
-  animation-delay: calc(var(--delay, 0s) * -6);
-}
-
-@keyframes pixel-bob {
-  from { transform: translateY(-4px); }
-  to   { transform: translateY(4px); }
-}
-
-.pixel-bit > .bit-code {
-  background: var(--color-foundation-black);
-  color: var(--color-green-500);
-  box-shadow: 4px 4px 0 var(--color-green-500);
-}
-
-.pixel-bit > .bit-green {
+.inspect-fill {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
   background: var(--color-green-500);
 }
 
-.pixel-bit > .bit-blue {
-  background: var(--color-blue-500);
-  color: var(--color-foundation-white);
-}
 
-/* Colour swatches */
-.pixel-bit > .bit-swatches {
-  gap: 0;
-  padding: 4px;
-}
+/* ---------- Selection around the heading ---------- */
 
-.bit-swatches i {
-  width: 22px;
-  height: 22px;
-  background: var(--swatch);
-}
-
-/* Selected design frame with resize handles */
-.pixel-bit > .bit-frame {
+.hero-heading {
   position: relative;
-  padding: 10px 18px;
-  border-color: var(--color-blue-500);
-  box-shadow: none;
-  font-size: 32px;
 }
 
-.bit-frame::before {
+/* Grows from the top-left corner; the cursor rides the bottom-right one */
+.hero-select {
+  --pad: 12px;
+  position: absolute;
+  top: calc(var(--pad) * -1);
+  left: calc(var(--pad) * -1);
+  width: 0;
+  height: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--color-blue-500);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero.is-ready .hero-select {
+  width: calc(100% + var(--pad) * 2);
+  height: calc(100% + var(--pad) * 2);
+  opacity: 1;
+  transition: opacity 0.2s, width 1s var(--ease-curve), height 1s var(--ease-curve);
+}
+
+/* Corner handles */
+.hero-select::before {
   content: "";
   position: absolute;
-  inset: -6px;
+  inset: -4px;
   --handle: linear-gradient(var(--color-blue-500) 0 0);
   background:
     var(--handle) top left,
     var(--handle) top right,
     var(--handle) bottom left,
     var(--handle) bottom right;
-  background-size: 10px 10px;
+  background-size: 7px 7px;
   background-repeat: no-repeat;
 }
 
-/* Pen tool path */
-.pixel-bit > .bit-icon {
-  padding: 6px;
+.hero-cursor {
+  position: absolute;
+  top: 100%;
+  left: 100%;
 }
 
-.bit-icon svg {
+.hero-cursor svg {
   display: block;
-  width: 56px;
-  height: 40px;
+  width: 18px;
+  height: 20px;
+  fill: var(--color-blue-500);
+  stroke: var(--color-foundation-white);
+  stroke-width: 1.5;
+}
+
+.hero-cursor b {
+  position: absolute;
+  top: 16px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 4px 12px 12px 12px;
+  background: var(--color-blue-500);
+  color: var(--color-foundation-white);
+  font: var(--type-desktop-caption-medium);
+  opacity: 0;
+}
+
+/* The name appears once the drag has finished */
+.hero.is-ready .hero-cursor b {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.9s;
+}
+
+/* Hug the words, which run wider than the text column */
+@media (min-width: 501px) {
+  .hero-heading {
+    width: max-content;
+  }
 }
 
 
 /* ---------- Responsive ---------- */
 
-/* Stacked layout: pieces surround the card only, above the text */
+/* Not enough room there: keep it inside the hero's right edge */
+@media (min-width: 1081px) and (max-width: 1270px) {
+  .hero-panel--inspect {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Stacked layout: the panel sits beside the card */
 @media (max-width: 1080px) {
-  .pixel-bits {
+  /* Same wrap as desktop, so the cursor's name tag stays clear of the text */
+  .hero-description {
+    max-width: 370px;
+  }
+
+  .hero-panels {
     --card-width: min(90vw, 525px);
     top: -130px;
     bottom: auto;
     height: calc(var(--card-width) * 707 / 525);
   }
 
-  .pixel-bit {
-    left: calc(50% + var(--card-width) * 0.06);
-    top: 64%;
+  .hero-panel--inspect {
+    left: auto;
+    right: calc(50% - var(--card-width) * 0.62);
+    top: 38%;
   }
+}
 
-  .hero.is-pixel-mode .pixel-bit {
-    left: clamp(54px, var(--mx), 100% - 54px);
-    top: var(--my);
+/* Small screens: no room beside the card, so just the selection */
+@media (max-width: 767px) {
+  .hero-panel {
+    display: none;
   }
 }
 
 @media (max-width: 500px) {
-  /* The hero gains 110px of top padding here */
-  .pixel-bits {
-    top: -20px;
-  }
-}
-
-@media (max-width: 600px) {
-  .pixel-bit > span {
-    padding: 5px 8px;
-    font-size: 11px;
-    box-shadow: 3px 3px 0 var(--color-foundation-black);
+  .hero-select {
+    --pad: 6px;
   }
 
-  .pixel-bit > .bit-code {
-    box-shadow: 3px 3px 0 var(--color-green-500);
-  }
-
-  .pixel-bit > .bit-swatches {
-    padding: 3px;
-  }
-
-  .bit-swatches i {
-    width: 14px;
-    height: 14px;
-  }
-
-  .pixel-bit > .bit-frame {
-    padding: 6px 10px;
-    font-size: 20px;
-    box-shadow: none;
-  }
-
-  .bit-icon svg {
-    width: 40px;
-    height: 28px;
-  }
-
-  /* Fewer pieces on phones */
-  .pixel-bit--wide {
+  .hero-cursor b {
     display: none;
+  }
+
+  .hero-cursor {
+    translate: -6px -6px;
   }
 }
 
 
 /* ---------- Reduced motion ---------- */
 
-/* The photo stays put: js/hero-pixel.js does not start the loop */
+/* The photo stays put (js/hero-pixel.js does not start the loop) and the
+   selection + panel simply appear */
 @media (prefers-reduced-motion: reduce) {
   .id-card {
     animation: none;
+  }
+
+  .hero-panel,
+  .hero-panel-box,
+  .hero.is-ready .hero-panel-box,
+  .hero.is-ready .hero-select,
+  .hero.is-ready .hero-cursor b {
+    transition: none;
   }
 }

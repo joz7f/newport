@@ -1,0 +1,505 @@
+/* =========================================
+   MOTION GRAPHICS
+   Used by: motion.html (full page) and home.html (teaser section)
+   Depends on: tokens.css, style.css
+   Load order: tokens.css → style.css → css/motion.css
+========================================= */
+
+/* -----------------------------------------
+   4. VIDEO CARD
+   Thumbnail → short silent loop plays by itself → full player on click.
+   Mirrors .project-card: same overlay, info panel, cursor and shadow.
+----------------------------------------- */
+
+.motion-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.motion-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  background: var(--color-dark-blue-900);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Thumbnail — use YouTube's 16:9 maxresdefault.jpg (hqdefault has black bars) */
+.motion-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 0.4s ease, opacity 0.3s ease;
+}
+
+/* Preview clip sits above the thumbnail and fades in once it is playing */
+.motion-preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.motion-preview video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.motion-card.is-previewing .motion-preview {
+  opacity: 1;
+}
+
+/* Gradient overlay — same recipe as .project-card::after */
+.motion-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.motion-card:hover::after,
+.motion-card:focus-visible::after,
+.motion-card.is-previewing::after {
+  opacity: 0;
+}
+
+.motion-card:hover {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+}
+
+.motion-card:hover .motion-thumb {
+  transform: scale(1.03);
+}
+
+.motion-card:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+/* Play badge — hidden while the preview runs, back on hover / focus */
+.motion-play {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.3);
+
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: opacity 0.3s ease, scale 0.3s ease, background-color 0.3s ease;
+}
+
+.motion-play svg {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  fill: #fff;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+}
+
+.motion-card:hover .motion-play {
+  background: var(--color-green-500);
+  scale: 1.08;
+}
+
+.motion-card:hover .motion-play svg {
+  fill: var(--color-foundation-black);
+  filter: none;
+}
+
+.motion-card.is-previewing:not(:hover, :focus-visible) .motion-play {
+  opacity: 0;
+  scale: 0.7;
+}
+
+/* Duration chip */
+.motion-duration {
+  position: absolute;
+  z-index: 3;
+  right: 12px;
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--color-grey-900);
+  font: var(--type-desktop-caption-medium);
+}
+
+/* Small play mark, so a moving card still reads as "tap for the full video" */
+.motion-duration::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 8px;
+  margin-right: 6px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Caption under each card */
+.motion-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.motion-item-title {
+  margin: 0;
+  font: var(--type-desktop-h6-medium);
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.motion-item-title span {
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--color-grey-700);
+}
+
+.motion-item-desc {
+  margin: 0;
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--color-grey-800);
+}
+
+.motion-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.motion-tag {
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--text-primary);
+}
+
+.motion-tag + .motion-tag::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 12px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--color-green-500);
+}
+
+
+/* -----------------------------------------
+   5. LIGHTBOX PLAYER
+----------------------------------------- */
+
+.motion-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100; /* above navbar (1000) and CV card (900) */
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(3, 11, 25, 0.82);
+}
+
+.motion-modal.is-open {
+  display: flex;
+}
+
+.motion-modal-inner {
+  position: relative;
+  width: min(1100px, 100%);
+}
+
+.motion-modal-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--color-dark-blue-900);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+.motion-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.motion-modal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.motion-modal-title {
+  margin: 0;
+  font: var(--type-desktop-h6-medium);
+}
+
+.motion-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.motion-modal-link,
+.motion-modal-close {
+  min-height: 40px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  background: transparent;
+  color: #fff;
+  font: var(--type-desktop-paragraph-medium-regular);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.motion-modal-link:hover,
+.motion-modal-close:hover {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+  color: var(--text-primary);
+}
+
+.motion-modal-link:focus-visible,
+.motion-modal-close:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+
+/* -----------------------------------------
+   6. HOMEPAGE CAROUSEL SECTION
+   Centred intro, then the cards on a concave arc (js/motion-carousel.js).
+----------------------------------------- */
+
+.motion-teaser {
+  width: 100%;
+  padding-block: 20px 100px;
+  scroll-margin-top: 100px;
+  overflow: clip; /* outer cards run off the screen edges */
+}
+
+.motion-teaser-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: min(640px, calc(100% - 40px));
+  margin-inline: auto;
+  text-align: center;
+}
+
+.motion-teaser-header p {
+  margin: 0;
+}
+
+.motion-teaser-heading {
+  margin: 0;
+  font: var(--type-desktop-h3-bold);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.motion-teaser-text {
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--color-grey-800);
+}
+
+.motion-teaser-header .button {
+  width: auto;
+  gap: 12px;
+  margin-top: 8px;
+  padding: 0 24px;
+}
+
+/* ---------- Arc ---------- */
+
+.motion-carousel {
+  --slide-width: clamp(220px, 19vw, 320px);
+  margin-top: 24px;
+}
+
+.motion-stage {
+  position: relative;
+  height: calc(var(--slide-width) * 1.35);
+  transform-style: preserve-3d;
+  touch-action: pan-y; /* vertical swipes still scroll the page */
+  cursor: grab;
+  user-select: none;
+
+  /* Cards dissolve into the page at both screen edges */
+  --edge-fade: 18%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+}
+
+.motion-carousel.is-dragging .motion-stage,
+.motion-carousel.is-dragging .motion-card {
+  cursor: grabbing;
+}
+
+.motion-slide {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--slide-width);
+}
+
+.motion-slide .motion-card {
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+}
+
+/* ---------- Controls ---------- */
+
+.motion-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: calc(100% - 40px);
+  margin: 16px auto 0;
+}
+
+.motion-current {
+  width: min(360px, 100%);
+  margin: 0;
+  text-align: center;
+  font: var(--type-desktop-paragraph-medium-regular);
+}
+
+.motion-current strong {
+  display: block;
+  font: var(--type-desktop-h6-medium);
+}
+
+.motion-current span {
+  color: var(--color-grey-700);
+}
+
+.motion-arrow {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-grey-800);
+  border-radius: 50%;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font: var(--type-desktop-paragraph-large-regular);
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.motion-arrow:hover {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+}
+
+.motion-arrow:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+
+/* -----------------------------------------
+   6b. FRAME LINE ABOVE THE CONTACT BLOCK
+   style.css extends the contact block's vertical line 120px upward.
+   After motion content it dangles (or cuts into the button), so
+   start it at the horizontal rule instead.
+----------------------------------------- */
+
+.motion-teaser + .contact-section .contact-container::after {
+  top: 0;
+  height: 100%;
+}
+
+
+/* -----------------------------------------
+   8. MOBILE
+----------------------------------------- */
+
+@media (max-width: 600px) {
+  .motion-teaser {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 500px) {
+  .motion-modal {
+    padding: 12px;
+  }
+
+  .motion-modal-bar {
+    flex-wrap: wrap;
+  }
+}
+
+
+/* -----------------------------------------
+   9. TOUCH — no hover to clear the white overlay, so drop it.
+----------------------------------------- */
+
+@media (hover: none) {
+  .motion-card::after {
+    opacity: 0;
+  }
+}
+
+
+/* -----------------------------------------
+   10. REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-thumb,
+  .motion-preview,
+  .motion-play,
+  .motion-card::after {
+    transition: none;
+  }
+}

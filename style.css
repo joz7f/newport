@@ -28,6 +28,7 @@
 
 html {
    scroll-behavior: smooth;
+   overflow-x: clip; /* 100vw lines include the scrollbar's width; don't scroll to it */
 }
 
 body {
@@ -36,6 +37,7 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body), sans-serif;
   position: relative;
+  overflow-x: clip;
 }
 
 
@@ -112,8 +114,8 @@ a {
   left: 50%;
   transform: translateX(-50%);
 
-  width: min(420px, calc(100% - 26px));
-  max-width: 420px;
+  width: min(500px, calc(100% - 26px));
+  max-width: 500px;
   height: 72px;
 
   display: flex;
@@ -160,14 +162,57 @@ a {
   flex-shrink: 0;
 }
 
-/* JT stays circular; section links use padded rounded rectangles. */
-.nav-home.active,
-.navbar nav > a:not(.nav-home).active {
+/* Logo states, green and black only: the circle is the link, the letters follow `color`. */
+.navbar a.nav-home--logo {
+  background-color: var(--color-foundation-black);
+  color: var(--color-green-500);
+}
+
+.nav-home--logo svg {
+  width: 48px;
+  height: 48px;
+}
+
+@media (hover: hover) {
+  .navbar a.nav-home--logo:hover {
+    background-color: var(--color-green-300);
+    color: var(--color-foundation-black);
+  }
+}
+
+.navbar a.nav-home--logo.active,
+.navbar a.nav-home--logo.active:hover {
   background-color: var(--color-green-500);
   color: var(--color-foundation-black);
 }
 
-.navbar nav > a:not(.nav-home).active {
+/* Desktop: the pill hugs its content, so the spacing is the same at any width */
+@media (width > 600px) {
+  .navbar:has(.nav-home--logo) {
+    width: max-content;
+    max-width: calc(100% - 26px);
+    /* match each end to the space above and below the item beside it */
+    padding: 0 15px 0 11px;
+  }
+
+  .navbar:has(.nav-home--logo) nav {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  .navbar a.nav-home--logo {
+    margin-right: 16px;
+  }
+}
+
+/* JT stays circular; section links use padded rounded rectangles. */
+.nav-home.active,
+.navbar nav a:not(.nav-home).active {
+  background-color: var(--color-green-500);
+  color: var(--color-foundation-black);
+}
+
+.navbar nav a:not(.nav-home).active {
   border-radius: 14px;
 }
 
@@ -176,22 +221,140 @@ a {
               color 0.3s ease;
 }
 
-.navbar nav > a.active:hover {
+.navbar nav a.active:hover {
   background-color: var(--color-green-400);
 }
 
-.navbar nav > a:not(.nav-home) {
+.navbar nav a:not(.nav-home) {
   padding: 10px 12px;
   border-radius: 16px;
 }
 
-.navbar nav > a:not(.nav-home):hover {
+.navbar nav a:not(.nav-home):hover {
   color: var(--color-green-700, #438d0e);
 }
 
 .navbar a:focus-visible {
   outline: 2px solid var(--hero-accent);
   outline-offset: 4px;
+}
+
+
+/* Desktop: the menu wrapper is layout-transparent and the toggle is unused */
+.nav-menu {
+  display: contents;
+}
+
+.nav-toggle {
+  display: none;
+}
+
+/* Mobile: compact bar with a drop-down menu */
+@media (max-width: 600px) {
+  .navbar:has(.nav-toggle) {
+    top: 12px;
+    width: calc(100% - 24px);
+    height: 64px;
+    padding: 0 7px;
+  }
+
+  .navbar:has(.nav-toggle) nav {
+    padding: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 48px;
+    padding: 0 16px 0 18px;
+    border: 0;
+    border-radius: 24px;
+    background: var(--color-grey-100);
+    color: var(--color-foundation-black);
+    font: var(--type-desktop-paragraph-medium-medium);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-toggle:focus-visible {
+    outline: 2px solid var(--hero-accent);
+    outline-offset: 2px;
+  }
+
+  .nav-toggle[aria-expanded="true"] {
+    background: var(--color-foundation-black);
+    color: var(--color-foundation-white);
+  }
+
+  /* Two bars that cross into an X when open */
+  .nav-toggle__icon {
+    position: relative;
+    width: 18px;
+    height: 12px;
+  }
+
+  .nav-toggle__icon::before,
+  .nav-toggle__icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: top 0.2s ease, transform 0.2s ease;
+  }
+
+  .nav-toggle__icon::before { top: 1px; }
+  .nav-toggle__icon::after { top: 9px; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__icon::before { top: 5px; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle__icon::after { top: 5px; transform: rotate(-45deg); }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--surface-primary);
+    border: 1px solid var(--color-grey-200, #eeeeee);
+    border-radius: 32px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s 0.2s;
+  }
+
+  .nav-toggle[aria-expanded="true"] + .nav-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .navbar nav .nav-menu a.nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: 24px;
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-menu,
+  .nav-toggle__icon::before,
+  .nav-toggle__icon::after {
+    transition: none;
+  }
 }
 
 
@@ -401,6 +564,42 @@ a {
   color: var(--text-primary);
 }
 
+/* Main action: green at rest, black on hover */
+.button--primary {
+  background: var(--hero-accent);
+  border-color: var(--hero-accent);
+}
+
+.button--primary:hover {
+  background: var(--color-foundation-black);
+  border-color: var(--color-foundation-black);
+  color: var(--color-foundation-white);
+}
+
+
+/* Shared button arrow: thin line, open head. Takes the text colour.
+   Direction uses `rotate` so it never clashes with transform effects. */
+.icon-arrow {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  vertical-align: -0.25em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  --icon-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6'%3E%3Cpath d='M2 12h20M13.5 3.5 22 12l-8.5 8.5'/%3E%3C/svg%3E");
+}
+
+.icon-arrow--left { rotate: 180deg; }
+.icon-arrow--up { rotate: -90deg; }
+.icon-arrow--up-right { rotate: -45deg; }
+
+.motion-arrow .icon-arrow { width: 24px; height: 24px; vertical-align: middle; }
+.scroll-to-top .icon-arrow { width: 1em; height: 1em; }
+.cv-card__arrow.icon-arrow { width: 1em; height: 1em; vertical-align: -0.05em; }
+.prototype__action .icon-arrow { margin-left: 0.35em; }
+
 
 /* =========================================
    7b. HERO ACTIONS + RESUME BUTTON
@@ -501,6 +700,11 @@ a {
   .hero-actions { margin-top: 28px; gap: 12px; }
 }
 
+/* Two buttons side by side: keep the labels clear of the edges */
+@media (max-width: 380px) {
+  .hero-actions .button { font: var(--type-desktop-caption-regular); font-size: 14px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .resume-button:hover .resume-arrow,
   .resume-button:focus-visible .resume-arrow { animation: none; }
@@ -570,33 +774,6 @@ a {
     gap : 4px;
   }
 
-  .navbar {
-    top: 16px;
-    width: calc(100% - 20px);
-    max-width: 420px;
-    height: 72px;
-    padding: 12px;
-  }
-
-  .navbar nav {
-    width: 100%;
-    gap: 4px;
-    padding: 0 12px 0 4px;
-  }
-
-  .navbar a {
-    font-size: clamp(0.86rem, 3.8vw, 1rem);
-    line-height: 1.2;
-    white-space: nowrap;
-  }
-
-  .nav-home {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-  }
-
-  
    .hero-content {
     box-sizing: border-box;
     width: 100%;
@@ -636,6 +813,18 @@ a {
     max-width: 100%;
   }
 
+}
+
+/* Heading and words share one row: size the words so the longest
+   ("Experiences", about 6.1em) fits beside UNIQUE (151px + 8px gap) */
+@media (min-width: 381px) and (max-width: 500px) {
+  .hero-heading {
+    container-type: inline-size;
+  }
+
+  .hero-heading-secondary {
+    font-size: min(34px, (100cqw - 162px) / 6.1);
+  }
 }
 
 @media (max-width: 380px) {
@@ -796,6 +985,7 @@ a {
  margin: 0;
   font: var(--type-desktop-h5-medium);
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: 4px;
 }
@@ -1008,36 +1198,44 @@ a {
   align-items: start;
 }
 
-/* Independent columns */
+/* Side-by-side columns, always the same height */
 .projects-column {
+  align-self: stretch;
   display: flex;
   flex-direction: column;
   gap: 20px;
   min-width: 0;
 }
 
-/* Cards 1 and 3 — same square size */
+/* NewAgeSysIT — square */
 .projects-column .project-card {
   width: 100%;
   aspect-ratio: 1 / 1;
 }
 
-/* Card 2 — taller */
+/* Scan.X — fills its column, so it ends level with the text box.
+   The image is absolute so it can't set the height itself. */
 .projects-column .project-card--two {
-  aspect-ratio: 0.72 / 1;
+  flex: 1;
+  aspect-ratio: auto;
 }
 
-/* Card 4 — text box */
+.project-card--two .project-image {
+  position: absolute;
+  inset: 0;
+}
+
+/* Text box */
 .project-text-box {
+  box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 1.6 / 1;
+  aspect-ratio: 2 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 30px;
   background: #f5f5f5;
-  border: 1px solid #999;
-  overflow: hidden;
+  border: 1px solid #999; /* no overflow: hidden, so the box grows with its text */
 }
 
 .project-text-box h2 span1 {
@@ -1062,7 +1260,7 @@ a {
   color: var(--color-grey-700);
   font: var(--type-desktop-h3-bold);
 }
-/* Card 5 — full width */
+/* Design System and Pulse — full width */
 .project-card--five {
   grid-column: 1 / -1;
   width: 100%;
@@ -1093,6 +1291,7 @@ a {
 
   .projects-column .project-card,
   .projects-column .project-card--two {
+    flex: none;
     aspect-ratio: 1 / 1;
   }
 
@@ -1599,7 +1798,7 @@ a {
 }
 
 @media (max-width: 600px) {
-  .cv-card { top: auto; bottom: 84px; } /* clear of the scroll-to-top button */
+  .cv-card { top: 84px; } /* just under the navbar: clear of the hero text and buttons */
 
   .cv-card__paper {
     width: 58px;

@@ -1,0 +1,415 @@
+/* =========================================
+   MOTION PAGE (motion.html)
+   Depends on: tokens.css, style.css, css/motion.css (cards + player)
+   Order: hero → featured reel → marquee → work → call to action
+========================================= */
+
+.motion-page {
+  --mp-space: 80px;
+  --mp-width: 820px;
+  overflow-x: clip;
+}
+
+/* The tilted marquee is wider than the screen; don't let phones zoom out to it */
+html:has(.motion-page) {
+  overflow-x: clip;
+}
+
+/* Bold green word + light word, like the hero */
+.mp-heading {
+  margin: 0;
+  font: var(--type-desktop-h4-extra-bold);
+  color: var(--color-green-500);
+}
+
+.mp-heading span {
+  font-weight: 200;
+  color: var(--color-dark-blue-900);
+}
+
+.motion-page .mp-hero,
+.motion-page .mp-work {
+  max-width: var(--mp-width);
+}
+
+
+
+.mp-actions .button {
+  width: auto;
+  margin-top: 0;
+  padding: 0 24px;
+  cursor: pointer;
+}
+
+
+/* -----------------------------------------
+   1. HERO
+----------------------------------------- */
+
+.mp-hero {
+  padding-top: 184px;
+}
+
+.mp-hero-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.mp-lead {
+  max-width: 370px;
+  margin: 0;
+  font: var(--type-desktop-paragraph-medium-regular);
+}
+
+.mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Editing timeline with a running playhead */
+.mp-timeline {
+  position: relative;
+  height: 56px;
+  margin-top: 40px;
+  border-top: 1px solid var(--color-grey-700);
+  background:
+    repeating-linear-gradient(90deg, var(--color-grey-600) 0 1px, transparent 1px 10%) top / 100% 16px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-grey-400) 0 1px, transparent 1px 2%) top / 100% 8px no-repeat;
+}
+
+.mp-timeline i {
+  position: absolute;
+  top: 30px;
+  left: var(--at);
+  width: 12px;
+  height: 12px;
+  translate: -50% 0;
+  rotate: 45deg;
+  border: 1px solid var(--color-grey-800);
+  background: var(--surface-primary);
+  animation: mp-key 8s linear infinite;
+  animation-delay: var(--delay);
+}
+
+.mp-timeline b {
+  position: absolute;
+  top: -6px;
+  left: 0;
+  width: 2px;
+  height: 56px;
+  background: var(--color-green-500);
+  animation: mp-playhead 8s linear infinite;
+}
+
+.mp-timeline b::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--color-green-500);
+}
+
+@keyframes mp-playhead {
+  from { left: 0; }
+  to   { left: 100%; }
+}
+
+/* A diamond lights up as the playhead passes it */
+@keyframes mp-key {
+  0%, 8%    { background: var(--color-green-500); border-color: var(--color-green-700); scale: 1.3; }
+  16%, 100% { background: var(--surface-primary); border-color: var(--color-grey-800); scale: 1; }
+}
+
+
+/* -----------------------------------------
+   2. FEATURED REEL — dark stage
+----------------------------------------- */
+
+.mp-reel {
+  margin-top: 24px;
+  padding: var(--mp-space) 0;
+  background: var(--color-dark-blue-900);
+  color: var(--color-foundation-white);
+}
+
+.mp-reel-inner {
+  width: min(var(--mp-width), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.mp-reel .mp-heading span {
+  color: var(--color-foundation-white);
+}
+
+.mp-reel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.mp-reel-head > p {
+  max-width: 300px;
+  margin: 0;
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--color-grey-500);
+}
+
+.mp-reel .motion-card {
+  aspect-ratio: 16 / 9;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+}
+
+.mp-reel .motion-card::after {
+  display: none;
+}
+
+
+
+/* Keep the play button while the reel auto-previews, so it reads as clickable */
+.mp-reel .motion-card.is-previewing .motion-play {
+  opacity: 1;
+  scale: 1;
+}
+
+
+
+
+/* -----------------------------------------
+   3. MARQUEE
+----------------------------------------- */
+
+.mp-marquee {
+  position: relative;
+  z-index: 1;
+  width: 104%;
+  margin: -20px 0 0 -2%;
+  padding: 10px 0;
+  overflow: hidden;
+  rotate: -1.5deg;
+  background: var(--color-green-500);
+  color: var(--color-foundation-black);
+}
+
+.mp-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mp-marquee 30s linear infinite;
+}
+
+.mp-marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 40px;
+  padding-right: 40px;
+  font: var(--type-desktop-paragraph-large-bold);
+  white-space: nowrap;
+}
+
+.mp-marquee-track span::after {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+@keyframes mp-marquee {
+  to { transform: translateX(-50%); }
+}
+
+
+/* -----------------------------------------
+   4. WORK — filters + varied grid
+----------------------------------------- */
+
+.mp-work {
+  margin-top: var(--mp-space);
+}
+
+.mp-work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mp-work-head sup {
+  margin-left: 8px;
+  font: var(--type-desktop-paragraph-medium-regular);
+  color: var(--color-grey-700);
+}
+
+.mp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-filter {
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--color-grey-800);
+  border-radius: 20px;
+  background: var(--surface-primary);
+  color: var(--text-primary);
+  font: var(--type-desktop-paragraph-medium-regular);
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.mp-filter:hover {
+  border-color: var(--color-grey-800);
+}
+
+.mp-filter[aria-pressed="true"] {
+  background: var(--color-foundation-black);
+  border-color: var(--color-foundation-black);
+  color: var(--color-foundation-white);
+}
+
+.mp-filter:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 4px;
+}
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 20px;
+  margin-top: 40px;
+}
+
+.mp-item {
+  min-width: 0;
+}
+
+.mp-item[hidden] {
+  display: none;
+}
+
+.mp-grid .motion-card {
+  aspect-ratio: 16 / 10;
+}
+
+.mp-item .motion-info {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 16px;
+}
+
+.mp-number {
+  grid-row: span 3;
+  padding-top: 4px;
+  font: var(--type-desktop-paragraph-medium-bold);
+  color: var(--color-grey-600);
+  transition: color 0.3s ease;
+}
+
+.mp-item:hover .mp-number {
+  color: var(--color-green-600);
+}
+
+
+/* -----------------------------------------
+   5. CALL TO ACTION — the site's contact section
+----------------------------------------- */
+
+.motion-page .contact-section {
+  margin-top: var(--mp-space);
+}
+
+/* Start the frame line at the rule instead of 120px above it */
+.motion-page .contact-container::after {
+  top: 0;
+  height: 100%;
+}
+
+
+/* -----------------------------------------
+   6. SCROLL REVEAL (classes added by js/motion-page.js)
+----------------------------------------- */
+
+.mp-reveal {
+  opacity: 0;
+  translate: 0 32px;
+  transition: opacity 0.7s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mp-reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+
+/* -----------------------------------------
+   7. RESPONSIVE
+----------------------------------------- */
+
+@media (max-width: 820px) {
+
+  .mp-hero-row,
+  .mp-reel-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .mp-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 500px) {
+
+  .motion-page {
+    --mp-space: 50px;
+  }
+
+  .mp-hero {
+    padding-top: 180px; /* clear of the CV card */
+  }
+
+  .motion-page .hero-title {
+    font-size: 68px;
+  }
+}
+
+
+/* -----------------------------------------
+   8. REDUCED MOTION
+----------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .word-ticker-track,
+  .mp-timeline i,
+  .mp-timeline b,
+  .mp-marquee-track {
+    animation: none;
+  }
+
+  .mp-reveal {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+
+/* The site's white top fade looks like haze over the dark reel */
+body.motion-page::before {
+  display: none;
+}

@@ -1,6 +1,8 @@
 /* =========================================
    HERO — 8-BIT MODE
    Starts as the pixel avatar, then swaps with the photo every 2 seconds.
+   Also brings in the selection + heading panel once (is-ready), and lets the
+   panel drift slightly with the mouse.
 ========================================= */
 
 (() => {
@@ -23,9 +25,6 @@
     timers = [];
     pixel = !pixel;
 
-    // Pieces move once per swap
-    hero.classList.toggle("is-pixel-mode", pixel);
-
     // Photo flickers: new look, old look, then settle on the new one
     hero.classList.add("is-glitching");
     show(pixel);
@@ -40,8 +39,6 @@
   function start() {
     pixel = true;
     show(true);
-    // Short pause so the pieces animate out from behind the card
-    later(() => hero.classList.add("is-pixel-mode"), 50);
     later(swap, INTERVAL);
   }
 
@@ -49,7 +46,7 @@
     timers.forEach(clearTimeout);
     timers = [];
     pixel = false;
-    hero.classList.remove("is-pixel-mode", "is-showing-pixel", "is-glitching");
+    hero.classList.remove("is-showing-pixel", "is-glitching");
   }
 
   // Run only while the hero can be seen and motion is allowed
@@ -68,4 +65,20 @@
   document.addEventListener("visibilitychange", update);
   reducedMotion.addEventListener("change", update);
   update();
+
+  /* ---------- Selection + panel: arrive once, then stay ---------- */
+
+  setTimeout(() => hero.classList.add("is-ready"), 300);
+
+  // -1 to 1 from the centre of the hero; the CSS transition smooths it
+  hero.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || reducedMotion.matches) return;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty("--px", ((e.clientX - box.left) / box.width * 2 - 1).toFixed(3));
+    hero.style.setProperty("--py", ((e.clientY - box.top) / box.height * 2 - 1).toFixed(3));
+  });
+  hero.addEventListener("pointerleave", () => {
+    hero.style.removeProperty("--px");
+    hero.style.removeProperty("--py");
+  });
 })();
