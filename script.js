@@ -86,9 +86,18 @@ function initializeSite() {
     requestAnimationFrame(raf);
   }
 
+  // One page can have several addresses: /about.html and /about, /blog/index.html
+  // and /blog/, or / and /home. The host also shortens links, so compare this form.
+  const normalizePath = (path) => {
+    const short = decodeURIComponent(path)
+      .replace(/\/index(\.html)?$/, "/")
+      .replace(/\.html$/, "")
+      .replace(/\/+$/, "");
+    return short || "/home";
+  };
+
   document.querySelectorAll('.navbar a[href$="#contact"]').forEach((link) => {
     const target = new URL(link.href);
-    const normalizePath = (path) => path.endsWith("/") ? `${path}index.html` : path;
     if (normalizePath(target.pathname) !== normalizePath(window.location.pathname)) return;
     link.addEventListener("click", (event) => {
       const section = document.querySelector("#contact");
@@ -100,41 +109,21 @@ function initializeSite() {
     });
   });
 
-const normalizeSectionPath = (path) => {
-  if (path === "/" || path === "/index.html" || path === "/home") {
-    return "/home.html";
-  }
-
-  return path.replace(/\/$/, "");
-};
-
 const sectionLinks = [
   ...document.querySelectorAll('.navbar a[href*="#"]')
 ].filter((link) => {
   const path = new URL(link.href).pathname;
 
-  return normalizeSectionPath(path) ===
-    normalizeSectionPath(window.location.pathname);
+  return normalizePath(path) ===
+    normalizePath(window.location.pathname);
 });
 
-
-  const normalizeNavPath = (path) => {
-    const normalized = decodeURIComponent(path).replace(/\/+$/, "");
-    return normalized || "/";
-  };
 
   document.querySelectorAll(".navbar a.nav-link").forEach((link) => {
   const target = new URL(link.href);
   if (target.hash) return;
 
-  const currentPath = normalizeNavPath(window.location.pathname);
-  const targetPath = normalizeNavPath(target.pathname);
-
-  const isHome =
-    (currentPath === "/" || currentPath === "/home.html") &&
-    (targetPath === "/" || targetPath === "/home.html");
-
-  const isCurrentPage = isHome || targetPath === currentPath;
+  const isCurrentPage = normalizePath(target.pathname) === normalizePath(window.location.pathname);
 
   link.classList.toggle("active", isCurrentPage);
   if (isCurrentPage) link.setAttribute("aria-current", "page");
