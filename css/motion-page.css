@@ -1,7 +1,7 @@
 /* =========================================
    MOTION PAGE (motion.html)
    Depends on: tokens.css, style.css, css/motion.css (cards + player)
-   Order: hero → featured reel → marquee → work → offer → call to action
+   Order: hero with featured video → work → offer → contact form
 ========================================= */
 
 .motion-page {
@@ -41,7 +41,8 @@
    1. HERO
 ----------------------------------------- */
 
-/* Text left, four day tiles right, like the About page */
+/* Text left on the page column, featured video right. The video runs past the
+   column on wide screens so it is large enough to judge. */
 .mp-hero {
   display: flex;
   align-items: center;
@@ -84,142 +85,58 @@
   margin-top: 32px;
 }
 
-.mp-days {
-  display: grid;
-  grid-template-columns: repeat(2, 140px);
-  gap: 10px;
+.mp-hero-text {
+  flex: none;
 }
 
-.mp-days span {
+.mp-byline {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
-  aspect-ratio: 1;
-  border: 1px solid var(--color-grey-300);
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.mp-byline img {
+  flex: none;
   border-radius: 29%;
-  background: var(--color-raised);
-  box-shadow: 0 8px 20px rgba(3, 11, 25, 0.10);
-  font: var(--type-desktop-paragraph-small-regular);
+}
+
+.mp-byline p {
+  max-width: 260px;
+  margin: 0;
+  font: var(--type-desktop-paragraph-medium-regular);
   color: var(--color-grey-800);
 }
 
-.mp-days b {
-  font: var(--type-desktop-h3-extra-light);
-  color: var(--color-dark-blue-900);
+.mp-byline strong {
+  display: block;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-/* Delivery day */
-.mp-days span:last-child {
-  border-color: var(--color-green-500);
-  background: var(--color-green-500);
+.mp-feature {
+  flex: 1;
+  min-width: 0;
+  margin-right: calc(-1 * clamp(0px, (100vw - var(--mp-width)) / 2 - 40px, 200px));
 }
 
-.mp-days span:last-child,
-.mp-days span:last-child b {
-  color: var(--color-on-accent);
+.mp-feature .motion-item-title {
+  margin-top: 16px;
 }
 
-
-/* -----------------------------------------
-   2. FEATURED REEL — dark stage
------------------------------------------ */
-
-.mp-reel {
-  margin-top: var(--mp-space);
-  padding: var(--mp-space) 0;
-  background: var(--color-dark-blue-900);
-  color: var(--color-foundation-white);
+.mp-feature .motion-item-desc {
+  margin-top: 6px;
 }
 
-.mp-reel-inner {
-  width: min(var(--mp-width), calc(100% - 40px));
-  margin-inline: auto;
-}
-
-.mp-reel .mp-heading span {
-  color: var(--color-foundation-white);
-}
-
-.mp-reel-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 32px;
-}
-
-.mp-reel-head > p {
-  max-width: 300px;
-  margin: 0;
-  font: var(--type-desktop-paragraph-medium-regular);
-  color: var(--color-grey-500);
-}
-
-.mp-reel .motion-card {
-  aspect-ratio: 16 / 9;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
-}
-
-.mp-reel .motion-card::after {
-  display: none;
-}
-
-
-
-/* Keep the play button while the reel auto-previews, so it reads as clickable */
-.mp-reel .motion-card.is-previewing .motion-play {
+/* Keep the play button while the video previews, so it reads as clickable */
+.mp-feature .motion-card.is-previewing .motion-play {
   opacity: 1;
   scale: 1;
 }
 
 
-
-
 /* -----------------------------------------
-   3. MARQUEE
------------------------------------------ */
-
-/* Flat strip closed by a hairline, with keyframe diamonds */
-.mp-marquee {
-  padding: 16px 0;
-  overflow: hidden;
-  border-bottom: 1px solid var(--color-grey-300);
-}
-
-.mp-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: mp-marquee 30s linear infinite;
-}
-
-.mp-marquee-track span {
-  display: inline-flex;
-  align-items: center;
-  gap: 32px;
-  padding-right: 32px;
-  font: 300 16px/24px var(--font-heading); /* well below the section headings */
-  white-space: nowrap;
-  color: var(--color-grey-800);
-}
-
-.mp-marquee-track span::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--color-green-700);
-  background: var(--color-green-500);
-  rotate: 45deg;
-}
-
-@keyframes mp-marquee {
-  to { transform: translateX(-25%); } /* one of the four copies of the list */
-}
-
-
-/* -----------------------------------------
-   4. WORK — filters + varied grid
+   2. WORK — filters + varied grid
 ----------------------------------------- */
 
 .mp-work {
@@ -312,7 +229,7 @@
 
 
 /* -----------------------------------------
-   5. OFFER
+   3. OFFER
 ----------------------------------------- */
 
 .motion-page .mp-offer {
@@ -481,10 +398,11 @@
 
 
 /* -----------------------------------------
-   6. CALL TO ACTION — the site's contact section
+   4. CONTACT — the site's contact section
 ----------------------------------------- */
 
 .motion-page .contact-section {
+  scroll-margin-top: 40px; /* keeps the heading clear of the menu bar */
   margin-top: var(--mp-space);
 }
 
@@ -496,7 +414,7 @@
 
 
 /* -----------------------------------------
-   7. SCROLL REVEAL (classes added by js/motion-page.js)
+   5. SCROLL REVEAL (classes added by js/motion-page.js)
 ----------------------------------------- */
 
 .mp-reveal {
@@ -512,19 +430,10 @@
 
 
 /* -----------------------------------------
-   8. RESPONSIVE
+   6. RESPONSIVE
 ----------------------------------------- */
 
-@media (max-width: 820px) {
-
-  .mp-reel-head {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-}
-
-/* Stacked hero: the days become one row */
+/* Stacked hero: the video goes under the text */
 @media (max-width: 760px) {
 
   .mp-hero {
@@ -532,8 +441,8 @@
     align-items: stretch;
   }
 
-  .mp-days {
-    grid-template-columns: repeat(4, minmax(0, 120px));
+  .mp-feature {
+    margin-right: 0;
   }
 }
 
@@ -569,14 +478,10 @@
 
 
 /* -----------------------------------------
-   9. REDUCED MOTION
+   7. REDUCED MOTION
 ----------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .mp-marquee-track {
-    animation: none;
-  }
-
   .mp-schedule::details-content,
   .mp-schedule summary::after {
     transition: none;
@@ -587,10 +492,4 @@
     translate: 0 0;
     transition: none;
   }
-}
-
-
-/* The site's white top fade looks like haze over the dark reel */
-body.motion-page::before {
-  display: none;
 }

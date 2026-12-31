@@ -1,12 +1,20 @@
 /* =========================================
-   MOTION PAGE — reel button, category filters, scroll reveal
+   MOTION PAGE — reel button, contact link, category filters, scroll reveal
 ========================================= */
 
 (() => {
   /* "Watch the reel" opens the featured video in the player */
-  const featured = document.querySelector(".mp-reel .motion-card");
+  const featured = document.querySelector("[data-reel]");
   document.querySelector("[data-watch-reel]")
     ?.addEventListener("click", () => featured?.click());
+
+  /* This page has its own form, so the menu's Contact link stays here
+     instead of going to the home page */
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest('.navbar a[href$="#contact"]')) return;
+    event.preventDefault();
+    window.location.hash = "contact";
+  });
 
   /* ---------- Filters ---------- */
 

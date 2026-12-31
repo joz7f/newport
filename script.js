@@ -248,11 +248,6 @@ const contactSubmit = contactForm?.querySelector(".contact-submit");
 const contactSuccess = document.querySelector("[data-fs-success]");
 const contactError = document.querySelector("[data-fs-error]");
 
-// Links from the motion page (?project=video) arrive with the type already chosen
-if (contactForm && new URLSearchParams(window.location.search).get("project") === "video") {
-  contactForm.querySelector("#project-type").value = "Product / Launch Video";
-}
-
 if (contactForm && contactSubmit) {
 
   contactForm.addEventListener("submit", async (event) => {
