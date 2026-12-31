@@ -1,8 +1,7 @@
 /* =========================================
    HERO — 8-BIT MODE
    Starts as the pixel avatar, then swaps with the photo every 2 seconds.
-   Also brings in the selection + heading panel once (is-ready), and lets the
-   panel drift slightly with the mouse.
+   Also brings in the heading selection once (is-ready).
 ========================================= */
 
 (() => {
@@ -66,19 +65,7 @@
   reducedMotion.addEventListener("change", update);
   update();
 
-  /* ---------- Selection + panel: arrive once, then stay ---------- */
+  /* ---------- Selection: arrives once, then stays ---------- */
 
   setTimeout(() => hero.classList.add("is-ready"), 300);
-
-  // -1 to 1 from the centre of the hero; the CSS transition smooths it
-  hero.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || reducedMotion.matches) return;
-    const box = hero.getBoundingClientRect();
-    hero.style.setProperty("--px", ((e.clientX - box.left) / box.width * 2 - 1).toFixed(3));
-    hero.style.setProperty("--py", ((e.clientY - box.top) / box.height * 2 - 1).toFixed(3));
-  });
-  hero.addEventListener("pointerleave", () => {
-    hero.style.removeProperty("--px");
-    hero.style.removeProperty("--py");
-  });
 })();
